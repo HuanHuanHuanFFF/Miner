@@ -25,7 +25,9 @@
 
 - `route-affine/`：中央域两种对齐分块全量检查排除低位宽仿射哈希查表（即使额外异或仿射修正）；仿射索引以外的算法仍开放。
 - `route-piecewise/`：分区直接返回的乐观整包代理为 `8.6904`，仍高于目标；另有双表交叉差证书，30 个主体指数区间中 26 个区间的一张稠密表即超过 64 KiB。两者只排除相应实现族。
+- `route-piecewise/MICROBLOCK.md`：共享 32/64 字差分形状虽高度重复，但正 sigmoid 与 tanh 的最佳所测显式微块 ID 仍要约 1.28 MB（不含字典、绝对基点、最低差分、等差块识别等）。排除直接 ID 表，不排除能直接计算 ID 的表示。
 - `route-exp-quadratic/`：两次低字乘法、解析守卫和域内零差异均成立；[目标评测 48656875231](https://github.com/HuanHuanHuanFFF/Miner/actions/runs/48656875231)（独立试验种子 `1440117401`）得 **38.7536132583**，对同输入 #50 的 **33.8941201441** 退化 **14.34%**。目标抽样通过、未跑全域检查，不晋升。原始产物 `measurement/artifact-48656875231.zip` SHA-256 `cb58c893fff183c63214b3ef4afc0f6e531cde1925880b9344b3241679b1b768`。
 - `route-logistic-short/`：中心段共用舍入前 logistic 坐标覆盖正 sigmoid 与正负 tanh，原生差分零差异；[48657732946](https://github.com/HuanHuanHuanFFF/Miner/actions/runs/48657732946)（独立试验种子 `1163864013`）静态及目标抽样通过，综合 **46.8082304454** 对同输入 #50 **33.9865747755**，退化 **37.73%**，不晋升。原始产物 `measurement/artifact-48657732946.zip` SHA-256 `c7b46f656ce357868d1b5bca52f081c8f1e7adb4c1fb08ee7ca0ea90159ba33a`。
-- `measurement/profile_targets.py`：新开发网格分别对两目标、每函数、符号与 binade 记录 #50 和三份候选的逐字差分。只用于定位成本，不使用正式计分种子或改评测器。
+- [逐字探针 48658457439](https://github.com/HuanHuanHuanFFF/Miner/actions/runs/48658457439)：开发网格共 37,632 个目标／函数／字组合，对每个都跑 #50 与三份冻结候选，零输出差异。即使免费逐字选择最快实现，测得的节省也是 **0 条**。双乘 exp 接受路径的 M0+ 平均由 `41` 增至 `51`，共享 tanh 由 `35.43` 增至 `52`；因此缩宽守卫或只移除退回不能挽救现有实现。范围外的包装成本另计。原始产物 `measurement/artifact-48658457439.zip` SHA-256 `b71163ebedfc568075a63045044510f6ff865946db1cdc4a069a04083acd56a7`，分类结果见 `measurement/profile-attribution.json`。只用于定位成本，不使用正式计分种子或改动计分器。
+- `route-fused-dispatch/`：在 #50 内部重排已有的近零出口，避免额外包装与表，用于检验小幅可保留收益，不作为五倍路线。
 - 路线级模型 token、缓存等尚无可归因记录，记 UNKNOWN。

@@ -1,0 +1,137 @@
+{
+  "claim": "Conditional envelopes, not universal instruction lower bounds.",
+  "seed": 664217976,
+  "input_sha256": "6c2fd53a155205bf43ecf890dcf6cdd85fa44e00913977f89ec76251407da026",
+  "report_sha256": {
+    "baseline": "8ef06ae7b527fb6aeb4b22fde662461e73d395d2f18682f47e3fe1ba007281c1",
+    "candidate": "01cedc8bcc5092076927da088317a488501a56ad0a26ba496edc4f866bfbb988"
+  },
+  "overall_target_strict": 6.557081889669365,
+  "overall_base_candidate": [
+    33.863913005465704,
+    47.37614993903009
+  ],
+  "by_target": {
+    "rv32im": {
+      "base": 28.43400501514444,
+      "candidate": 37.42889795297538,
+      "code_and_table_bytes": [
+        18960,
+        35760
+      ],
+      "base_function_means_including_tail_factor": {
+        "sigmoid": 25.107234170181947,
+        "tanh": 22.051814260987673,
+        "exp": 28.361982111347185
+      },
+      "exp_groups_mean_base_candidate": {
+        "typical": [
+          30.3825,
+          70.2035
+        ],
+        "wide": [
+          24.842,
+          30.908
+        ],
+        "hard": [
+          41.42666666666667,
+          47.346666666666664
+        ],
+        "uniform": [
+          13.81,
+          17.901
+        ]
+      }
+    },
+    "thumbv6m": {
+      "base": 40.330744945390656,
+      "candidate": 59.967022963523725,
+      "code_and_table_bytes": [
+        20500,
+        37264
+      ],
+      "base_function_means_including_tail_factor": {
+        "sigmoid": 34.44324875235708,
+        "tanh": 31.90829781062993,
+        "exp": 39.68264083719874
+      },
+      "exp_groups_mean_base_candidate": {
+        "typical": [
+          42.761,
+          169.3745
+        ],
+        "wide": [
+          34.12,
+          51.086
+        ],
+        "hard": [
+          57.443333333333335,
+          74.10666666666667
+        ],
+        "uniform": [
+          20.604,
+          30.363
+        ]
+      }
+    }
+  },
+  "across_target_baseline_function_geomeans": {
+    "sigmoid": 29.407052079514134,
+    "tanh": 26.526135351842928,
+    "exp": 33.54814971880932
+  },
+  "conditional_budgets_equal_size_both_targets": {
+    "0": {
+      "geomean_across_other_two_functions_max_if_one_retains_base": {
+        "sigmoid": 3.096279560681285,
+        "tanh": 3.260084977672268,
+        "exp": 2.898889258102739
+      },
+      "third_function_max_if_each_other_costs_four": 17.620240823713644
+    },
+    "8192": {
+      "geomean_across_other_two_functions_max_if_one_retains_base": {
+        "sigmoid": 2.834495514418878,
+        "tanh": 2.984451521490892,
+        "exp": 2.653794154517912
+      },
+      "third_function_max_if_each_other_costs_four": 14.76668654528943
+    },
+    "16384": {
+      "geomean_across_other_two_functions_max_if_one_retains_base": {
+        "sigmoid": 2.619133624834212,
+        "tanh": 2.7576961374119433,
+        "exp": 2.452161757931498
+      },
+      "third_function_max_if_each_other_costs_four": 12.608018003756989
+    }
+  },
+  "across_targets_and_functions_baseline_group_geomeans": {
+    "typical": 33.21556389895743,
+    "wide": 23.25733370439905,
+    "hard": 48.2602084005795,
+    "uniform": 14.147002709257324
+  },
+  "one_group_only_all_other_means_fixed": {
+    "typical": {
+      "overall_with_one_instruction": 4.323745454272366,
+      "overall_with_two_instructions": 6.330333872510091,
+      "uniform_replacement_mean_needed": 2.132156462365801
+    },
+    "wide": {
+      "overall_with_one_instruction": 11.551278041764405,
+      "overall_with_two_instructions": 14.221291428112051,
+      "uniform_replacement_mean_needed": 0.1514497519937724
+    },
+    "hard": {
+      "overall_with_one_instruction": 20.148331864765602,
+      "overall_with_two_instructions": 21.594447407030156,
+      "uniform_replacement_mean_needed": 1.3326469800491608e-05
+    },
+    "uniform": {
+      "overall_with_one_instruction": 26.00547513574939,
+      "overall_with_two_instructions": 26.92255623587043,
+      "uniform_replacement_mean_needed": 1.0787387751351311e-12
+    }
+  }
+}

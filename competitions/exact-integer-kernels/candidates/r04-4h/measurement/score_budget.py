@@ -83,6 +83,27 @@ def main():
             },
             "third_function_max_if_each_other_costs_four": budget / 16,
         }
+    group_columns = {
+        group: geometric([
+            bm["targets"][target]["functions"][fn][group]["mean"]
+            for target in TARGETS for fn in FUNCTIONS
+        ])
+        for group in GROUPS
+    }
+    fixed_groups = {
+        group: math.prod(mean ** GROUPS[k] for k, mean in group_columns.items() if k != group)
+        for group in GROUPS
+    }
+    # Optimistically ignore all code size and slow-tail effects. A uniform
+    # replacement costs the same mean on each function and each target.
+    group_replacements = {
+        group: {
+            "overall_with_one_instruction": group_factor,
+            "overall_with_two_instructions": group_factor * 2**GROUPS[group],
+            "uniform_replacement_mean_needed": (GOAL / group_factor) ** (1 / GROUPS[group]),
+        }
+        for group, group_factor in fixed_groups.items()
+    }
     print(json.dumps({
         "claim": "Conditional envelopes, not universal instruction lower bounds.",
         "seed": baseline["seed"],
@@ -93,6 +114,8 @@ def main():
         "by_target": boards,
         "across_target_baseline_function_geomeans": cost,
         "conditional_budgets_equal_size_both_targets": alternatives,
+        "across_targets_and_functions_baseline_group_geomeans": group_columns,
+        "one_group_only_all_other_means_fixed": group_replacements,
     }, indent=2))
 
 
