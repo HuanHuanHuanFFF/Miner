@@ -164,5 +164,15 @@ if [[ "$BASELINE_ONLY" == true ]]; then
   done
 fi
 
+# Separate signed-binade diagnostic on the r04 comparison branch. The
+# official compare above, its corpus, and its pinned kit stay unchanged.
+R04="$ROOT/competitions/exact-integer-kernels/candidates/r04-4h"
+if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r04-4h/route-logistic-short/entry.c && -f "$R04/measurement/profile_targets.py" ]]; then
+  run_logged "$OUT_DIR/binade-profile.log" "$PYTHON" "$R04/measurement/profile_targets.py" \
+    "$OUT_DIR/binade-profile.json" "base=$BASE" "logistic=$OUT_DIR/candidate.c" \
+    "exp-two-mul=$R04/route-exp-quadratic/entry.c" \
+    "exp-canonical=$ROOT/competitions/exact-integer-kernels/candidates/r03-90m/exp-reformulation/integer-canonical-research-entry.c"
+fi
+
 cat "$OUT_DIR/compare.json"
 printf 'evidence_dir=%s\n' "$OUT_DIR"
