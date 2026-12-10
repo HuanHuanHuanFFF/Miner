@@ -1,0 +1,53 @@
+name: EIK manual evaluator
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_path:
+        description: Tracked candidate .c file, or empty to preflight with public #50
+        required: false
+        type: string
+        default: ""
+      seed:
+        description: Reproducible uint32 seed
+        required: true
+        type: string
+        default: "664217976"
+      allow_private:
+        description: Must remain false; private runner use is blocked
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.event_name == 'workflow_dispatch' && github.event.repository.private == false && inputs.allow_private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      EIK_SEED: ${{ inputs.seed }}
+      EIK_OUT_DIR: ${{ runner.temp }}/eik-r03-90m-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install QEMU for the public baseline gate checks
+        if: inputs.candidate_path == ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-user
+      - name: Run pinned official evaluator
+        run: bash competitions/exact-integer-kernels/candidates/r03-90m/measurement/run-eik-compare.sh "${CANDIDATE_PATH:---baseline-only}"
+        env:
+          CANDIDATE_PATH: ${{ inputs.candidate_path }}
+      - name: Preserve measurement evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eik-r03-90m-${{ github.run_id }}
+          path: ${{ runner.temp }}/eik-r03-90m-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 7
