@@ -20,14 +20,18 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("entry",type=Path)
     ap.add_argument("out",type=Path)
+    ap.add_argument("--base",type=Path)
+    ap.add_argument("--base-sha256")
     args=ap.parse_args()
     assert sha(HEADER.read_bytes())==HEADER_SHA and sha(PARENT.read_bytes())==PARENT_SHA
-    assert make(BASE.read_bytes())[0]==args.entry.read_bytes()
+    assert (args.base is None)==(args.base_sha256 is None)
+    base,expected=(BASE,PIN) if args.base is None else (args.base,args.base_sha256)
+    assert make(base.read_bytes(),expected)[0]==args.entry.read_bytes()
     cc=os.environ.get("CC","gcc")
     flags=[cc,"-O2","-std=c11","-ffreestanding","-fno-builtin",
            "-ftrivial-auto-var-init=zero","-include",str(HEADER),"-DEIK_SEL=0"]
     record={"entry_sha256":sha(args.entry.read_bytes()),"reference_sha256":PARENT_SHA,
-            "base_of_generator_sha256":PIN,"header_sha256":HEADER_SHA,
+            "base_of_generator_sha256":expected,"header_sha256":HEADER_SHA,
             "scope":"live thresholds and all x with unbiased exponent -10..2; unscored; selector 1 unchanged by generator"}
     with tempfile.TemporaryDirectory(dir=ROOT/".runtime",prefix="eik-r05-row-invariants-") as td:
         work=Path(td)

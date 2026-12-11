@@ -6,4 +6,5 @@
 
 - 第一版替换后将两个备用进入标签错误地留在可直行的块，UB trap 本机隔离到 `0x3a800000` 和 `0xba800000`，位于新核域外；原实现在同测试不 trap。见 [失败诊断](host-fallthrough.json)，保存对应原字节 [`entry-fallthrough.c`](entry-fallthrough.c)。
 - 修正为保留深续算入口但不允许直行后，[诊断源](entry.c) `16a23699274a795b1d7d93a37ca07325d45ab887b2a6c272163863e1de7dfa01` 以 GCC UBSan trap 与 #50 比对 **218,103,808** 个 exp 自然字、再作 **196,608** 次三函数全指数固定网格对比，零差异、零 trap。从 Thumb 的热范围覆盖与变换关系得到本结果，不是独立 exact-c 全域 gate。
+- [`bounds.py`](bounds.py) 将每个 `w>>9` 相同的 512 个输入作有符号区间，用固定表实际的 `T` 核对 `S`、`D`、`D*(i>>16)` 及最终相加。`393,216` 个块覆盖该快核的全部 **201,326,592** 词；有向区间算术排除这些表达式的 signed 溢出，不审计继承后备。另按所有 `q` 转换的前后字、binade 边界及自建网格对独立 exact-c 共比 **28,340** 字，零差异。
 - 复跑：`python -B build.py entry.c build.json` 再 `python -B host.py entry.c host.json`。对原 `prune.c` 的继承问题等待修复；实际目标指令、大小变化、整包分数均未测，不预估为达标。

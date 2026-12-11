@@ -20,8 +20,8 @@ def once(t,k,v):
     return t.replace(k,v)
 
 
-def make(parent):
-    assert sha(parent)==PIN
+def make(parent, expected=PIN):
+    assert sha(parent)==expected
     src=parent.decode("ascii")
     start=src.index("struct t_xr{")
     end=src.index("inline static uint32_t t_exp_tail(",start)
@@ -73,10 +73,14 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out",type=Path)
     ap.add_argument("receipt",type=Path)
+    ap.add_argument("--base",type=Path)
+    ap.add_argument("--base-sha256")
     args=ap.parse_args()
-    raw,info=make(BASE.read_bytes())
+    assert (args.base is None)==(args.base_sha256 is None)
+    actual_base,expected=(BASE,PIN) if args.base is None else (args.base,args.base_sha256)
+    raw,info=make(actual_base.read_bytes(),expected)
     args.out.write_bytes(raw)
-    info.update(base_sha256=PIN,entry_sha256=sha(raw),source_bytes=len(raw),seed=None)
+    info.update(base_sha256=expected,entry_sha256=sha(raw),source_bytes=len(raw),seed=None)
     assert len(raw)<=262144
     args.receipt.write_text(json.dumps(info,indent=2)+"\n",encoding="ascii",newline="\n")
     print(json.dumps({k:v for k,v in info.items() if k!="invariants"}))

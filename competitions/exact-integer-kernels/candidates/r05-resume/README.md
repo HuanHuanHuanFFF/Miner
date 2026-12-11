@@ -28,3 +28,4 @@
 - [整包控制流](whole-cfg/README.md) 两份冻结版不改系数或入口顺序，但[两位审核发现](whole-cfg/REVIEW.md)继承自 #50 的可达 C11 越界指针运算；不把前版当有效候选，修访问后重冻。17:46（北京时间）本机 Codex 周余 **81%**。
 - [无表短算子](word-circuit/README.md) 可把部分近零 tanh 做到两目标最坏 9 条；不能覆盖主体。预舍入 [半格共享核](quotient-map/pre-round/README.md) 可共用两个符号 sigmoid 与半尺度 tanh，一表一低字乘且不用除法，但成功路径仍要 31–40 条、无 exp，不扩域。
 - [Thumb exp 行不变量](row-invariants/README.md)：在 `2^-9 ≤ |x| < 8` 去掉独立的表基址、常数乘数和变量旋转，正常路径用二字段行加原始商；修入口初版 trap 后，2.18 亿个 exp 字与 #50 零差异。先组合合法寻址修复，再测固定工具链；未报 S。
+- 17:58:29（北京时间）周额度剩 **80%**。完整寻址修复仍在原工作区研究；[同输入配对辅助程序](measurement/compare_family.py)和[实际热指令归因](measurement/exp_hot_trace.py)仅用于修复后的冻结家族。预备同一公开作业区别“仅修访问／删死边／提取／新 exp 数值热路”；先核哈希、样本与工具链，不混作达标证据。
