@@ -33,9 +33,9 @@ def synthesize(center, half, center_curve):
     edge_low, edge_high = Fraction(2)**k, Fraction(2)**(k+1)
     # An output exponent change inside the cell can change the ULP.
     if exp_interval(center - half)[1] >= edge_high:
-        return 0, "binade", None
+        return 0, "binade", None, 0
     if exp_interval(center + half - 1)[0] < edge_low:
-        return 0, "binade", None
+        return 0, "binade", None, 0
     scale = 1 << (23 - k)
     ml, mh = yl * scale, yh * scale
     ideal = (ml + mh) / 512
@@ -72,15 +72,30 @@ def synthesize(center, half, center_curve):
                 error = max(abs(p0-z) for z in (zl, zh))/Q + slope_error + curvature
             value = (meta << 16) | low
             if value and error < Fraction(GUARD, Q) and (best is None or error < best[0]):
-                best = error, value
+                best = error, value, s, p0, zl, zh
     if best is None:
-        return 0, "no_fit", None
-    error, value = best
+        return 0, "no_fit", None, 0
+    error, value, s, p0, zl, zh = best
     assert value != 0
-    return value, "fit", error
+    correction = 0
+    if center_curve and half == 1024:
+        intercept = round((zl-p0)/1024)
+        slope = round(Q*ml/H-s*F)
+        assert intercept == round((zh-p0)/1024)
+        assert slope == round(Q*mh/H-s*F)
+        assert abs(s*256-ml) <= 896 and abs(s*256-mh) <= 896
+        # Bound every signed correction intermediate and prove that
+        # corrected p stays in the same unsigned coordinate window.
+        extra_q = (half*half*s + (1 << 19)-1) >> 19
+        magnitude = abs(intercept)*1024 + abs(slope)*half + extra_q
+        if (-128 <= intercept <= 127 and -128 <= slope <= 127
+                and p0 - s*F*(half-1) >= magnitude
+                and p0 + s*F*half + magnitude < WRAP):
+            correction = ((slope+128) << 8) | (intercept+128)
+    return value, "fit", error, correction
 
 
-def generate(bits, center_curve):
+def generate(bits, center_curve, refine):
     # bits is the raw residual width, not the index width.
     assert bits in (10, 11)
     width = 1 << bits
@@ -97,8 +112,22 @@ def generate(bits, center_curve):
         f"#define EIK_R05_ONE_LOAD_SHIFT {bits}u\n"
         f"#define EIK_R05_ONE_LOAD_GUARD {GUARD}u\n"
         f"static const uint32_t eik_r05_one_load_data[{len(vals)}]={{\n{table}\n}};\n"
-        + (HERE / "kernel.c.inc").read_text(encoding="ascii")
     )
+    refine_bound = None
+    if refine:
+        assert bits == 11 and center_curve
+        a = Fraction(1024, H)
+        remainder = (1 << 24)*Q*a**3/(6*(1-a))
+        approx_errors = 512 + 512 + 7 + 3    # intercept, slope, M and shifts
+        refine_bound = approx_errors + remainder
+        assert refine_bound < 1100
+        delta = [r[3] for r in rows]
+        correction_table = "\n".join(
+            ",".join(f"0x{z:04x}u" for z in delta[i:i+16]) + ","
+            for i in range(0, len(delta), 16)
+        )
+        block += f"static const uint16_t eik_r05_refine_data[{len(delta)}]={{\n{correction_table}\n}};\n"
+    block += (HERE / ("refine.c.inc" if refine else "kernel.c.inc")).read_text(encoding="ascii")
     info = {
         "cell_bits": bits, "cell_count": len(vals), "table_bytes": 4*len(vals),
         "fitted_rows": len(errors),
@@ -107,6 +136,9 @@ def generate(bits, center_curve):
         "analytic_error_bound_ulp": max(map(float, errors)),
         "guard_ulp": GUARD/Q, "center_curve": center_curve, "seed": None,
     }
+    if refine:
+        info.update(correction_table_bytes=2*len(rows), correction_rows=sum(d != 0 for d in delta),
+                    refinement_guard_q_units=1100, refinement_analytic_bound_q_units=float(refine_bound))
     return block, info
 
 
@@ -116,9 +148,10 @@ def main():
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--bits", type=int, default=10)
     parser.add_argument("--center-curve", action="store_true")
+    parser.add_argument("--refine", action="store_true")
     parser.add_argument("--parent", type=Path)
     args = parser.parse_args()
-    text, info = generate(args.bits, args.center_curve)
+    text, info = generate(args.bits, args.center_curve, args.refine)
     if args.parent is not None:
         raw = args.parent.read_bytes()
         assert hashlib.sha256(raw).hexdigest() == PARENT_SHA

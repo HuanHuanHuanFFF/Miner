@@ -28,17 +28,35 @@ def table(path):
     b = text.index("};", a)
     rows = [int(k, 16) for k in re.findall(r"0x([0-9a-f]{8})u", text[a:b])]
     assert len(rows) == 1 << (23-bits)
-    return bits, guard, rows
+    marker = "static const uint16_t eik_r05_refine_data["
+    if marker in text:
+        a = text.index(marker)
+        b = text.index("};", a)
+        correction = [int(k, 16) for k in re.findall(r"0x([0-9a-f]{4})u", text[a:b])]
+        assert len(correction) == len(rows) and bits == 11
+    else:
+        correction = None
+    return bits, guard, rows, correction
 
 
-def categorize(word, bits, guard, rows):
+def categorize(word, bits, guard, rows, correction):
     if not 0xbf800000 <= word < 0xc0000000:
         return "outside"
     u = word - 0xbf800000
-    row = rows[u >> bits]
-    p = ((row >> 16) | 0x8000) * (row - (u << 5))
+    ix = u >> bits
+    row = rows[ix]
+    slope = (row >> 16) | 0x8000
+    p = slope * (row - (u << 5))
     residue = p & 0xfffff
-    return "fast" if guard <= residue <= 0xfffff-guard else "fallback"
+    if guard <= residue <= 0xfffff-guard:
+        return "fast"
+    if not correction or not correction[ix]:
+        return "fallback"
+    d = correction[ix]
+    r = 1024-(u & 2047)
+    p += ((d & 255)-128)*1024 + ((d >> 8)-128)*r + (((r*r >> 4)*slope) >> 15)
+    f = p & 0xfffff
+    return "refined" if 1100 <= f <= 0xfffff-1100 else "fallback"
 
 
 def words(bits):
@@ -73,7 +91,7 @@ def main():
     p.add_argument("new", type=Path)
     p.add_argument("out", type=Path)
     args = p.parse_args()
-    bits, guard, rows = table(args.new)
+    bits, guard, rows, correction = table(args.new)
     stats = {}
     raw = args.out.with_suffix(".jsonl.gz")
     with raw.open("wb") as f, gzip.GzipFile(fileobj=f, filename="", mode="wb", mtime=0) as gz:
@@ -82,7 +100,7 @@ def main():
             parent, candidate = Core(a, target), Core(b, target)
             groups = {}
             for word in words(bits):
-                kind = categorize(word, bits, guard, rows)
+                kind = categorize(word, bits, guard, rows, correction)
                 ref, refn = parent.call("exp", word)
                 out, outn = candidate.call("exp", word)
                 if ref != out:

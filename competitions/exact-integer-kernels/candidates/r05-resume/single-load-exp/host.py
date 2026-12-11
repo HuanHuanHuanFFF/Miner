@@ -28,6 +28,7 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--bits", type=int, default=10)
     ap.add_argument("--center-curve", action="store_true")
+    ap.add_argument("--refine", action="store_true")
     ap.add_argument("--exact", action="store_true")
     args = ap.parse_args()
     assert sha(OFFICIAL / "eik.h") == HEADER_SHA
@@ -46,6 +47,8 @@ def main():
                       "--bits", str(args.bits)]
         if args.center_curve:
             args_build.append("--center-curve")
+        if args.refine:
+            args_build.append("--refine")
         subprocess.run(args_build, check=True)
         for name, ref, expected, options in references:
             assert sha(ref) == expected

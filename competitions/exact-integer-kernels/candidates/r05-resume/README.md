@@ -14,4 +14,6 @@
 ## 已实作的阶段
 
 - [`single-load-exp`](single-load-exp/README.md)：首份实测 M0+ exp 域内快路径 `41→32` 条，但总分 `41.8077/33.8932`，原样不晋升；继续寻找跨函数、两架构均可降成本的核心。
-- [`wide-pade`](wide-pade/README.md) 已定位并缩小低尺度误差；[`wide-rank`](wide-rank/README.md) 将非平坦的近零 tanh 改成一个表字的精确秩解码，验证与 Typical 主体继续并行。
+- [`wide-pade`](wide-pade/README.md) 已定位并缩小低尺度误差；[`wide-rank`](wide-rank/README.md) 的近零 tanh 精确秩解码通过本机与两套目标抽样，但两实现总体慢 6.66% / 9.52%，不晋升。
+- [`hash-lift`](hash-lift/screen.py) 的非连续乘积索引在五个中央映射上给了最优任意偏置、免费命中识别，4 KiB/映射仅命中开发网格的约 12.74–13.54%。这个模板族不值得合并，不能推广到动态非线性索引。
+- 局部续算复用 `p`，验收区间内 exact-c 接受率从 71.40% 提高到 93.07%；[冻结源](single-load-exp/entry-refine.c)仍需目标计分。17:01 北京时间本机 Codex CLI 读到周余 **83%**。

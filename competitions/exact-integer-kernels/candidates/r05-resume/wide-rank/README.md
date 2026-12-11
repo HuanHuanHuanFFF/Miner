@@ -14,3 +14,7 @@
 | `entry-fixed.c`（固定块） | 10,240 B | 每块固定 14 位，减少变量移位及掩码 |
 
 整包试验插在公开 #50 的既有 tanh 低指数分派内，避免在 Typical 外围再套一次判定。复跑：从本目录 `python -B host.py host-compact.json`，固定块另运行 `python -B host.py host-fixed.json --fixed`。两布局分别在两个 #50 selector 上穷举五个指数的 **83,886,080 个两符号候选字**（正侧求值、负侧按奇对称检查），零差异；独立 exact-c 再比 10,250 个两符号词，也零差异。生成整包：`python -B build.py entry.c entry-build.json --parent ../../r03-90m/analysis/public-champion-50.c`。两布局仍须等目标实测才能决定是否保留。
+
+## 目标结果：精确，但不够快
+
+种子 `4135572145`，同输入 #50 `33.9892186831`。紧凑版 [48749518373](https://github.com/HuanHuanHuanFFF/Miner/actions/runs/48749518373) `36.2533492577`（慢 6.66%）；固定块 [48749523151](https://github.com/HuanHuanHuanFFF/Miner/actions/runs/48749523151) `37.2245402936`（慢 9.52%）。两份通过静态及目标抽样检查。独立开发网格显示 `e=-8` 的固定块路径为 RV32IM 36 / M0+ 约 40.3 条，对照分别 29 / 约 33；紧凑版更慢。留数学阈值和生成器，不晋升实现。此处不声称官方全域已验。
