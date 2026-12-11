@@ -1,0 +1,587 @@
+{
+  "scope": "cost proxy conditional on fixed layout, development strata, #50 prices for slow paths; not S",
+  "source_screen_sha256": "97cb4e2bc0c1ddb6c0d0b9b95f977b893b5dc9474a5fc8cd47d90c7958419682",
+  "developer_archive_sha256": "23fca8599904704734047723a341e658d65b3854d9b1a923ad7e14457e43c1df",
+  "developer_trace_member_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+  "reference_source_sha256": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+  "words": 40368,
+  "function_order": [
+    "exp",
+    "sigmoid",
+    "tanh"
+  ],
+  "group_order": [
+    "typical",
+    "wide",
+    "uniform"
+  ],
+  "group_weights_hard_tail_fixed": [
+    0.55,
+    0.3,
+    0.05
+  ],
+  "optimism": [
+    "different best masks on the two ISAs allowed; each mask satisfies only necessary triple constraints",
+    "free use of the faster of charged hit or charged miss inside a feasible lane",
+    "two shape generators, constant materialization, spills, and all postulated encoding are free",
+    "miss pays charged raw edge plus same-word full #50 reference, not actual fallback"
+  ],
+  "baseline_fixed_bytes": [
+    18960,
+    20500
+  ],
+  "minimum_new_explicit_records_bytes": 720,
+  "operation_graph": {
+    "common_bounds": {
+      "raw_exponent_extract": 2,
+      "domain_subtract_check": 2
+    },
+    "sign_extract_and_interleaved_index_non_tanh": 3,
+    "lookup_and_reject": {
+      "index_scale_add": 2,
+      "load_anchor_check_disabled": 2
+    },
+    "decode": {
+      "mantissa_mask": 1,
+      "load_other_fields": 3,
+      "exact_products_adds": 5,
+      "q3_ties_even": 5,
+      "add_even_base": 1,
+      "return": 1
+    },
+    "sign_restore_tanh": 2,
+    "domain_or_disabled_reject_handoff": 1
+  },
+  "scenarios": {
+    "full_raw_record_graph": {
+      "operation_price_per_function": {
+        "hit": [
+          27,
+          27,
+          26
+        ],
+        "off": [
+          5,
+          5,
+          5
+        ],
+        "disabled": [
+          12,
+          12,
+          9
+        ]
+      },
+      "per_target": {
+        "rv32im": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            18,
+            24,
+            25,
+            27,
+            41,
+            42,
+            44
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "sigmoid+",
+              -5
+            ],
+            [
+              "sigmoid+",
+              1
+            ],
+            [
+              "sigmoid+",
+              2
+            ],
+            [
+              "sigmoid-",
+              -5
+            ],
+            [
+              "tanh",
+              0
+            ],
+            [
+              "tanh",
+              1
+            ],
+            [
+              "tanh",
+              3
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              30.554133156358247,
+              24.929487179486937,
+              13.5087890625
+            ],
+            [
+              28.953085878204572,
+              20.40625000000018,
+              12.1595458984375
+            ],
+            [
+              25.76799244892561,
+              14.307692307692397,
+              9.0625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              42.495954450939195,
+              31.544871794871817,
+              18.7548828125
+            ],
+            [
+              38.14879818280458,
+              26.377804487179933,
+              17.30755615234375
+            ],
+            [
+              30.425994695707903,
+              19.77243589743611,
+              14.13330078125
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 1.2735718298611651,
+          "no_conflicts_instruction_factor_no_size": 1.0320519512177055,
+          "nodes_visited": 729,
+          "optimistic_cutoffs": 361
+        },
+        "thumbv6m": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            18,
+            24,
+            25,
+            27,
+            41,
+            42,
+            44
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "sigmoid+",
+              -5
+            ],
+            [
+              "sigmoid+",
+              1
+            ],
+            [
+              "sigmoid+",
+              2
+            ],
+            [
+              "sigmoid-",
+              -5
+            ],
+            [
+              "tanh",
+              0
+            ],
+            [
+              "tanh",
+              1
+            ],
+            [
+              "tanh",
+              3
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              43.09130533597563,
+              34.634615384615586,
+              20.2314453125
+            ],
+            [
+              38.3023087680423,
+              29.18048878205163,
+              18.485015869140625
+            ],
+            [
+              36.98891738352179,
+              20.618589743589936,
+              14.51025390625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              55.03312663055658,
+              41.25000000000047,
+              25.4775390625
+            ],
+            [
+              45.620895186055336,
+              34.536658653846764,
+              23.539276123046875
+            ],
+            [
+              35.99448863683518,
+              25.46875000000032,
+              19.4874267578125
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 1.1504470870495875,
+          "no_conflicts_instruction_factor_no_size": 0.8229571203820724,
+          "nodes_visited": 599,
+          "optimistic_cutoffs": 298
+        }
+      },
+      "instruction_only_factor": 1.2104449602572562,
+      "new_package_8KiB_factor": 1.1255950715027325,
+      "no_conflicts_new_package_8KiB_factor": 0.8569915100080829,
+      "append_records_to_old_no_new_code_factor": 1.2155452274686402,
+      "new_package_only_records_factor": 1.0670347490453618,
+      "maximum_equal_total_B_per_ISA_at_0_90_ratio": -18399.958637055308
+    },
+    "discounted_rejection_keep_hit": {
+      "operation_price_per_function": {
+        "hit": [
+          27,
+          27,
+          26
+        ],
+        "off": [
+          2,
+          2,
+          2
+        ],
+        "disabled": [
+          2,
+          2,
+          2
+        ]
+      },
+      "per_target": {
+        "rv32im": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            16,
+            33
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "exp-",
+              2
+            ],
+            [
+              "sigmoid-",
+              1
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              30.554133156358247,
+              24.929487179486937,
+              13.5087890625
+            ],
+            [
+              28.953085878204572,
+              20.40625000000018,
+              12.1595458984375
+            ],
+            [
+              25.76799244892561,
+              14.307692307692397,
+              9.0625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              30.903876454775887,
+              26.794270833333222,
+              15.488189697265625
+            ],
+            [
+              29.68119338777333,
+              22.287459935897747,
+              14.141448974609375
+            ],
+            [
+              27.767992448925614,
+              16.307692307692527,
+              11.0625
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 1.0592694436522827,
+          "no_conflicts_instruction_factor_no_size": 0.9867486646204178,
+          "nodes_visited": 533,
+          "optimistic_cutoffs": 266
+        },
+        "thumbv6m": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            18,
+            24,
+            25,
+            27,
+            41,
+            42,
+            44
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "sigmoid+",
+              -5
+            ],
+            [
+              "sigmoid+",
+              1
+            ],
+            [
+              "sigmoid+",
+              2
+            ],
+            [
+              "sigmoid-",
+              -5
+            ],
+            [
+              "tanh",
+              0
+            ],
+            [
+              "tanh",
+              1
+            ],
+            [
+              "tanh",
+              3
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              43.09130533597563,
+              34.634615384615586,
+              20.2314453125
+            ],
+            [
+              38.3023087680423,
+              29.18048878205163,
+              18.485015869140625
+            ],
+            [
+              36.98891738352179,
+              20.618589743589936,
+              14.51025390625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              45.09130533597563,
+              36.634615384615714,
+              22.2314453125
+            ],
+            [
+              37.853430408878275,
+              30.43409455128253,
+              20.371307373046875
+            ],
+            [
+              32.63561709775826,
+              21.938301282051608,
+              16.4066162109375
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 1.0044724918263819,
+          "no_conflicts_instruction_factor_no_size": 0.7947005800552884,
+          "nodes_visited": 641,
+          "optimistic_cutoffs": 318
+        }
+      },
+      "instruction_only_factor": 1.0315071582790658,
+      "new_package_8KiB_factor": 0.9592004690010402,
+      "no_conflicts_new_package_8KiB_factor": 0.8234593686231434,
+      "append_records_to_old_no_new_code_factor": 1.0358534625807174,
+      "new_package_only_records_factor": 0.9092970088775245,
+      "maximum_equal_total_B_per_ISA_at_0_90_ratio": -627.9283234894974
+    },
+    "oracle_1_op_no_dispatch": {
+      "operation_price_per_function": {
+        "hit": [
+          1,
+          1,
+          1
+        ],
+        "off": [
+          0,
+          0,
+          0
+        ],
+        "disabled": [
+          0,
+          0,
+          0
+        ]
+      },
+      "per_target": {
+        "rv32im": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            18,
+            24,
+            25,
+            27,
+            41,
+            42,
+            44
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "sigmoid+",
+              -5
+            ],
+            [
+              "sigmoid+",
+              1
+            ],
+            [
+              "sigmoid+",
+              2
+            ],
+            [
+              "sigmoid-",
+              -5
+            ],
+            [
+              "tanh",
+              0
+            ],
+            [
+              "tanh",
+              1
+            ],
+            [
+              "tanh",
+              3
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              30.554133156358247,
+              24.929487179486937,
+              13.5087890625
+            ],
+            [
+              28.953085878204572,
+              20.40625000000018,
+              12.1595458984375
+            ],
+            [
+              25.76799244892561,
+              14.307692307692397,
+              9.0625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              30.554133156358247,
+              24.929487179486937,
+              13.5087890625
+            ],
+            [
+              23.21871623041606,
+              19.044471153846334,
+              11.95208740234375
+            ],
+            [
+              13.253874099739921,
+              12.798076923077012,
+              8.83251953125
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 0.8343312183829241,
+          "no_conflicts_instruction_factor_no_size": 0.15969085279510345,
+          "nodes_visited": 439,
+          "optimistic_cutoffs": 218
+        },
+        "thumbv6m": {
+          "feasible_wrt_witnesses_only_lane_indices": [
+            18,
+            24,
+            25,
+            27,
+            41,
+            42,
+            44
+          ],
+          "feasible_wrt_witnesses_only_lane_list": [
+            [
+              "sigmoid+",
+              -5
+            ],
+            [
+              "sigmoid+",
+              1
+            ],
+            [
+              "sigmoid+",
+              2
+            ],
+            [
+              "sigmoid-",
+              -5
+            ],
+            [
+              "tanh",
+              0
+            ],
+            [
+              "tanh",
+              1
+            ],
+            [
+              "tanh",
+              3
+            ]
+          ],
+          "baseline_dev_group_means_by_function": [
+            [
+              43.09130533597563,
+              34.634615384615586,
+              20.2314453125
+            ],
+            [
+              38.3023087680423,
+              29.18048878205163,
+              18.485015869140625
+            ],
+            [
+              36.98891738352179,
+              20.618589743589936,
+              14.51025390625
+            ]
+          ],
+          "modeled_best_group_means_by_function": [
+            [
+              43.09130533597563,
+              34.634615384615586,
+              20.2314453125
+            ],
+            [
+              30.690813233666812,
+              27.203325320513166,
+              18.183807373046875
+            ],
+            [
+              18.806323461703467,
+              18.335737179487374,
+              14.1624755859375
+            ]
+          ],
+          "conditional_instruction_factor_no_size": 0.8318887551876866,
+          "no_conflicts_instruction_factor_no_size": 0.1399206758991152,
+          "nodes_visited": 453,
+          "optimistic_cutoffs": 224
+        }
+      },
+      "instruction_only_factor": 0.8331090917009588,
+      "new_package_8KiB_factor": 0.7747097294233175,
+      "no_conflicts_new_package_8KiB_factor": 0.13900105725172845,
+      "append_records_to_old_no_new_code_factor": 0.8366194363456301,
+      "new_package_only_records_factor": 0.7344046030821688,
+      "maximum_equal_total_B_per_ISA_at_0_90_ratio": 33967.75073186692
+    }
+  }
+}
