@@ -1,0 +1,1770 @@
+{
+  "start": "2026-12-11T19:58:51+0800",
+  "seed": null,
+  "kit": "5a32428ad4aa23bce737d50a738ace24ddeeed2e",
+  "history_commit": "c7c132f4513e9b87575578536242d787c9d26813",
+  "candidate_commit": null,
+  "sources": {
+    "dev_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+    "#50_sha256": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+    "template_sha256": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+    "header_sha256": "a87eb20f00a6261f17fdd575cb72bf5f19c78eca6515ac35e2c900a2269c56ca",
+    "projector_sha256": "1a208f93fbfb8b5f2f5bd6f619a83cb0385e720f3f9b82108b3ea9d18de77fa9",
+    "check_sha256": "02afa703fcefa79d9e50f2451ae2df3afef50bcdcdd10ff3efeec67152604a25",
+    "generator_sha256": "b9639c0f2d85ffcf7e7e23ef524510eb2c06583054471ca735177cf3d3c0c1ae",
+    "counter_tools_sha256": "c21cc5db28c9d9e816eaa796a68651fde808911ce29067876d1cb143e46351af",
+    "interpreter_sha256": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421"
+  },
+  "env": {
+    "gcc": "gcc (GCC) 13.1.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "llvm": [
+      20,
+      1,
+      8
+    ]
+  },
+  "phase_logic": {
+    "rigid_integer_interval_checks": 275968,
+    "min_fence_rejected_but_union_had_no_midpoint": 16993,
+    "mismatches": 0
+  },
+  "modes": {
+    "chord": {
+      "table_bytes": 7552,
+      "error_radius_max_ticks": 10595,
+      "error_radius_min_ticks": 4,
+      "row_census": {
+        "nominal_rows": 944
+      },
+      "c_source_sha256": "e870bfd4419caf2372c86ee613180b80fc46c2678a9b68c1e85fc6a20609ed0f",
+      "IR_sha256": "08315da949d8dc199686e8fadbf4884aa8f3ffd736c1eb314d6b94f05581653b",
+      "native": {
+        "sigmoid": {
+          "exact_pairs": 27229,
+          "status": {
+            "out_of_scope": 5786,
+            "computed": 21443,
+            "wrong": 9519
+          },
+          "bad_first_per_sign": {
+            "0": {
+              "w": "3d00068b",
+              "actual": "3f020010",
+              "exact_c": "3f02000f"
+            },
+            "1": {
+              "w": "bd00067b",
+              "actual": "3efbffe1",
+              "exact_c": "3efbffe2"
+            }
+          }
+        },
+        "tanh": {
+          "exact_pairs": 27230,
+          "status": {
+            "out_of_scope": 5786,
+            "computed": 21444,
+            "wrong": 18432
+          },
+          "bad_first_per_sign": {
+            "0": {
+              "w": "3c800267",
+              "actual": "3c7fff79",
+              "exact_c": "3c7fff78"
+            },
+            "1": {
+              "w": "bc800267",
+              "actual": "bc7fff79",
+              "exact_c": "bc7fff78"
+            }
+          }
+        }
+      },
+      "targets": {
+        "rv32im": {
+          "elf_sha256": "4cffe3c567ced90f91ab229770dd945fb02f9c017ca8ed3367743557a78bda37",
+          "assembly_sha256": "a6bfbd54f2a11199178257c2d367e543755ddd3166946e893c74214ef40954fb",
+          "text_and_table": {
+            ".text": 332,
+            ".rodata": 7552
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/body_return": {
+                "n": 472,
+                "min": 28,
+                "max": 28,
+                "mean": 28.0,
+                "hist": {
+                  "28": 472
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/body_return": {
+                "n": 472,
+                "min": 36,
+                "max": 36,
+                "mean": 36.0,
+                "hist": {
+                  "36": 472
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/body_return": {
+                "n": 472,
+                "min": 38,
+                "max": 38,
+                "mean": 38.0,
+                "hist": {
+                  "38": 472
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/body_return": {
+                "n": 472,
+                "min": 38,
+                "max": 38,
+                "mean": 38.0,
+                "hist": {
+                  "38": 472
+                }
+              }
+            }
+          },
+          "relocs": {
+            "26": 2,
+            "27": 2
+          }
+        },
+        "thumbv6m": {
+          "elf_sha256": "a25ee8710ed3a827446b4a8aba866061d9417411e41b39a2f1491b16c5e0b027",
+          "assembly_sha256": "30ddcf4ccd482bbc475bd4fd4dd0b4c11c8dd41c2c306b4017553ed6c65b9af6",
+          "text_and_table": {
+            ".text": 196,
+            ".rodata": 7552
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 13,
+                "max": 13,
+                "mean": 13.0,
+                "hist": {
+                  "13": 2892
+                }
+              },
+              "0/body_return": {
+                "n": 472,
+                "min": 32,
+                "max": 32,
+                "mean": 32.0,
+                "hist": {
+                  "32": 472
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 13,
+                "max": 13,
+                "mean": 13.0,
+                "hist": {
+                  "13": 2892
+                }
+              },
+              "1/body_return": {
+                "n": 472,
+                "min": 39,
+                "max": 39,
+                "mean": 39.0,
+                "hist": {
+                  "39": 472
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 11,
+                "max": 11,
+                "mean": 11.0,
+                "hist": {
+                  "11": 2892
+                }
+              },
+              "0/body_return": {
+                "n": 472,
+                "min": 39,
+                "max": 39,
+                "mean": 39.0,
+                "hist": {
+                  "39": 472
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 11,
+                "max": 11,
+                "mean": 11.0,
+                "hist": {
+                  "11": 2892
+                }
+              },
+              "1/body_return": {
+                "n": 472,
+                "min": 39,
+                "max": 39,
+                "mean": 39.0,
+                "hist": {
+                  "39": 472
+                }
+              }
+            }
+          },
+          "relocs": {
+            "2": 2
+          }
+        }
+      },
+      "cost": {
+        "per_lane": {
+          "rv32im/sigmoid": {
+            "baseline": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "paid_dispatch_and_miss": [
+              59.457227875406765,
+              33.755608974359,
+              21.8221435546875
+            ]
+          },
+          "rv32im/tanh": {
+            "baseline": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "paid_dispatch_and_miss": [
+              55.22854898474146,
+              28.79166666666694,
+              18.89794921875
+            ]
+          },
+          "thumbv6m/sigmoid": {
+            "baseline": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "paid_dispatch_and_miss": [
+              72.33896941747928,
+              46.43529647436075,
+              32.133209228515625
+            ]
+          },
+          "thumbv6m/tanh": {
+            "baseline": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "paid_dispatch_and_miss": [
+              67.74393748706838,
+              36.913461538460346,
+              26.31689453125
+            ]
+          }
+        },
+        "sized_factor": 1.0448346992547992,
+        "paid_attempt_then_full_#50": 1.46615365570168,
+        "free_select_certified": 1.0,
+        "even_if_return_cost_in_domain_always_correct_and_free_select": 0.9833923350664578,
+        "gift_even_if_all_pending_return_is_correct_charge_2_out_and_size": 1.0534832684090876,
+        "ideal_constant_cost_for_same_two_function_domain_ratio_0.90": {
+          "free_size_dispatch": 23.773714635521173,
+          "8KiB_2_out": 18.882378982380033
+        },
+        "scope": "compute on developer strata; excluding Hard and tail changes. Not S."
+      }
+    },
+    "strict": {
+      "table_bytes": 5664,
+      "error_radius_max_ticks": 703,
+      "error_radius_min_ticks": 3,
+      "row_census": {
+        "crosses_a_chart": 11,
+        "fixed_chart": 461,
+        "strict_possible_error_radius_lt_1": 0,
+        "fence_possible_error_diameter_lt_min_half_spacing": 273
+      },
+      "c_source_sha256": "6f855c7be68446ac82ab6ea676be74789ecb22ace7e0f38875d794664d34a42a",
+      "IR_sha256": "94ab43ccb3bfe8467f9073d426dc3890b0abcb8835a1eda05404aae2b7be2e12",
+      "native": {
+        "sigmoid": {
+          "exact_pairs": 27229,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 21443
+          },
+          "bad_first_per_sign": {}
+        },
+        "tanh": {
+          "exact_pairs": 27230,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 21444
+          },
+          "bad_first_per_sign": {}
+        }
+      },
+      "targets": {
+        "rv32im": {
+          "elf_sha256": "19b4cfbf4f07e2f0ea03768fe900b3f6f7ce6874245d69a26787e8850f7baa66",
+          "assembly_sha256": "26057b551e9cda5501cb60f7e7558c16c0b3c42b92648c2a0e79ac128436eb7e",
+          "text_and_table": {
+            ".text": 552,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 472,
+                "min": 18,
+                "max": 52,
+                "mean": 51.20762711864407,
+                "hist": {
+                  "18": 11,
+                  "52": 461
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 472,
+                "min": 18,
+                "max": 52,
+                "mean": 51.20762711864407,
+                "hist": {
+                  "18": 11,
+                  "52": 461
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 472,
+                "min": 18,
+                "max": 52,
+                "mean": 51.20762711864407,
+                "hist": {
+                  "18": 11,
+                  "52": 461
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 472,
+                "min": 18,
+                "max": 52,
+                "mean": 51.20762711864407,
+                "hist": {
+                  "18": 11,
+                  "52": 461
+                }
+              }
+            }
+          },
+          "relocs": {
+            "26": 2,
+            "27": 2
+          }
+        },
+        "thumbv6m": {
+          "elf_sha256": "ef4048078a1dbc49e0ad2a5ee1127b81cc1aa42b2340f2d0bfdcad7fc2c14e92",
+          "assembly_sha256": "4fde37567f7eaad17f50863fe15523367c77d91ee5d531490c1889aebf62723e",
+          "text_and_table": {
+            ".text": 400,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 472,
+                "min": 24,
+                "max": 68,
+                "mean": 66.97457627118644,
+                "hist": {
+                  "24": 11,
+                  "68": 461
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 472,
+                "min": 24,
+                "max": 68,
+                "mean": 66.97457627118644,
+                "hist": {
+                  "24": 11,
+                  "68": 461
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 472,
+                "min": 22,
+                "max": 67,
+                "mean": 65.95127118644068,
+                "hist": {
+                  "22": 11,
+                  "67": 461
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 472,
+                "min": 22,
+                "max": 67,
+                "mean": 65.95127118644068,
+                "hist": {
+                  "22": 11,
+                  "67": 461
+                }
+              }
+            }
+          },
+          "relocs": {
+            "2": 2
+          }
+        }
+      },
+      "cost": {
+        "per_lane": {
+          "rv32im/sigmoid": {
+            "baseline": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "paid_dispatch_and_miss": [
+              77.14596641228236,
+              37.38782051281959,
+              22.37548828125
+            ]
+          },
+          "rv32im/tanh": {
+            "baseline": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "paid_dispatch_and_miss": [
+              64.21764755189614,
+              31.289262820512327,
+              19.2784423828125
+            ]
+          },
+          "thumbv6m/sigmoid": {
+            "baseline": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "paid_dispatch_and_miss": [
+              101.61264315785542,
+              54.81991185897431,
+              35.953521728515625
+            ]
+          },
+          "thumbv6m/tanh": {
+            "baseline": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confirmed_cheapest_per_word": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "paid_dispatch_and_miss": [
+              87.20650956416416,
+              44.442708333334224,
+              30.00689697265625
+            ]
+          }
+        },
+        "sized_factor": 1.0353853193511005,
+        "paid_attempt_then_full_#50": 1.65515186235133,
+        "free_select_certified": 1.0,
+        "even_if_return_cost_in_domain_always_correct_and_free_select": 0.9895344952408581,
+        "gift_even_if_all_pending_return_is_correct_charge_2_out_and_size": 1.0503576757628856,
+        "ideal_constant_cost_for_same_two_function_domain_ratio_0.90": {
+          "free_size_dispatch": 23.773714635521173,
+          "8KiB_2_out": 18.882378982380033
+        },
+        "scope": "compute on developer strata; excluding Hard and tail changes. Not S."
+      }
+    },
+    "fence": {
+      "table_bytes": 5664,
+      "error_radius_max_ticks": 703,
+      "error_radius_min_ticks": 3,
+      "row_census": {
+        "crosses_a_chart": 11,
+        "fixed_chart": 461,
+        "strict_possible_error_radius_lt_1": 0,
+        "fence_possible_error_diameter_lt_min_half_spacing": 273
+      },
+      "c_source_sha256": "a0affa9184d9ed10fee2e1c0d02a88323dd0289269acae3dd04bc0e93195c60e",
+      "IR_sha256": "c82a27b0fd9c6b7e1a57e67e1a47887995f557625373fe02112cbf19110a1c76",
+      "native": {
+        "sigmoid": {
+          "exact_pairs": 27229,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 16342,
+            "computed": 5101
+          },
+          "bad_first_per_sign": {}
+        },
+        "tanh": {
+          "exact_pairs": 27230,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 16372,
+            "computed": 5072
+          },
+          "bad_first_per_sign": {}
+        }
+      },
+      "targets": {
+        "rv32im": {
+          "elf_sha256": "c590ebd54522dea38f97c1212bd160af01b0c478fbe0b35df8ad69c7a9f6f327",
+          "assembly_sha256": "bf65545933a73a0767b1f57bfb7a5a6e1d8076e012161ec519ec8b01875736d7",
+          "text_and_table": {
+            ".text": 608,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 314,
+                "min": 18,
+                "max": 62,
+                "mean": 60.0828025477707,
+                "hist": {
+                  "18": 11,
+                  "61": 118,
+                  "62": 185
+                }
+              },
+              "0/body_return": {
+                "n": 158,
+                "min": 65,
+                "max": 66,
+                "mean": 65.86075949367088,
+                "hist": {
+                  "65": 22,
+                  "66": 136
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 311,
+                "min": 18,
+                "max": 62,
+                "mean": 60.08681672025723,
+                "hist": {
+                  "18": 11,
+                  "61": 111,
+                  "62": 189
+                }
+              },
+              "1/body_return": {
+                "n": 161,
+                "min": 70,
+                "max": 71,
+                "mean": 70.81987577639751,
+                "hist": {
+                  "70": 29,
+                  "71": 132
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 328,
+                "min": 18,
+                "max": 61,
+                "mean": 59.19512195121951,
+                "hist": {
+                  "18": 11,
+                  "60": 119,
+                  "61": 198
+                }
+              },
+              "0/body_return": {
+                "n": 144,
+                "min": 71,
+                "max": 72,
+                "mean": 71.85416666666667,
+                "hist": {
+                  "71": 21,
+                  "72": 123
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 326,
+                "min": 18,
+                "max": 61,
+                "mean": 59.193251533742334,
+                "hist": {
+                  "18": 11,
+                  "60": 116,
+                  "61": 199
+                }
+              },
+              "1/body_return": {
+                "n": 146,
+                "min": 71,
+                "max": 72,
+                "mean": 71.83561643835617,
+                "hist": {
+                  "71": 24,
+                  "72": 122
+                }
+              }
+            }
+          },
+          "relocs": {
+            "26": 2,
+            "27": 2
+          }
+        },
+        "thumbv6m": {
+          "elf_sha256": "a5046f6d78c4ff13d92e7f4bf146d96f16d4be4cfd81779e2681fa9177554d0c",
+          "assembly_sha256": "718b8c697b9198d6d4a33b38bf0280a10a1ca70d14844f9818a5254ecaa79cbb",
+          "text_and_table": {
+            ".text": 460,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 314,
+                "min": 24,
+                "max": 84,
+                "mean": 81.52229299363057,
+                "hist": {
+                  "24": 11,
+                  "83": 118,
+                  "84": 185
+                }
+              },
+              "0/body_return": {
+                "n": 158,
+                "min": 93,
+                "max": 94,
+                "mean": 93.86075949367088,
+                "hist": {
+                  "93": 22,
+                  "94": 136
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 311,
+                "min": 24,
+                "max": 84,
+                "mean": 81.52090032154341,
+                "hist": {
+                  "24": 11,
+                  "83": 111,
+                  "84": 189
+                }
+              },
+              "1/body_return": {
+                "n": 161,
+                "min": 98,
+                "max": 99,
+                "mean": 98.81987577639751,
+                "hist": {
+                  "98": 29,
+                  "99": 132
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 328,
+                "min": 22,
+                "max": 85,
+                "mean": 82.52439024390245,
+                "hist": {
+                  "22": 11,
+                  "84": 119,
+                  "85": 198
+                }
+              },
+              "0/body_return": {
+                "n": 144,
+                "min": 101,
+                "max": 102,
+                "mean": 101.85416666666667,
+                "hist": {
+                  "101": 21,
+                  "102": 123
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 326,
+                "min": 22,
+                "max": 85,
+                "mean": 82.51840490797547,
+                "hist": {
+                  "22": 11,
+                  "84": 116,
+                  "85": 199
+                }
+              },
+              "1/body_return": {
+                "n": 146,
+                "min": 101,
+                "max": 102,
+                "mean": 101.83561643835617,
+                "hist": {
+                  "101": 24,
+                  "102": 122
+                }
+              }
+            }
+          },
+          "relocs": {
+            "2": 2
+          }
+        }
+      },
+      "cost": {
+        "per_lane": {
+          "rv32im/sigmoid": {
+            "baseline": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.3124384045534931,
+              0.0639022435897434,
+              0.009735107421875
+            ],
+            "confirmed_cheapest_per_word": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "paid_dispatch_and_miss": [
+              79.1207718784374,
+              37.867988782051434,
+              22.448638916015625
+            ]
+          },
+          "rv32im/tanh": {
+            "baseline": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.16542786769886392,
+              0.058092948717948546,
+              0.00885009765625
+            ],
+            "confirmed_cheapest_per_word": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "paid_dispatch_and_miss": [
+              67.49956510060055,
+              32.05568910256425,
+              19.39520263671875
+            ]
+          },
+          "thumbv6m/sigmoid": {
+            "baseline": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.3124384045534931,
+              0.0639022435897434,
+              0.009735107421875
+            ],
+            "confirmed_cheapest_per_word": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "paid_dispatch_and_miss": [
+              109.02982820857403,
+              56.282852564102605,
+              36.1763916015625
+            ]
+          },
+          "thumbv6m/tanh": {
+            "baseline": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.16542786769886392,
+              0.058092948717948546,
+              0.00885009765625
+            ],
+            "confirmed_cheapest_per_word": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "paid_dispatch_and_miss": [
+              95.7049441600726,
+              46.48517628205324,
+              30.31805419921875
+            ]
+          }
+        },
+        "sized_factor": 1.0357136925111565,
+        "paid_attempt_then_full_#50": 1.7012913536239727,
+        "free_select_certified": 1.0,
+        "even_if_return_cost_in_domain_always_correct_and_free_select": 0.9914622604072337,
+        "gift_even_if_all_pending_return_is_correct_charge_2_out_and_size": 1.05269292594662,
+        "ideal_constant_cost_for_same_two_function_domain_ratio_0.90": {
+          "free_size_dispatch": 23.773714635521173,
+          "8KiB_2_out": 18.882378982380033
+        },
+        "scope": "compute on developer strata; excluding Hard and tail changes. Not S."
+      }
+    },
+    "union": {
+      "table_bytes": 5664,
+      "error_radius_max_ticks": 703,
+      "error_radius_min_ticks": 3,
+      "row_census": {
+        "crosses_a_chart": 11,
+        "fixed_chart": 461,
+        "strict_possible_error_radius_lt_1": 0,
+        "fence_possible_error_diameter_lt_min_half_spacing": 273
+      },
+      "c_source_sha256": "9d81a873d1eaa2fa835871ecce0b84875088a3916e17838ba156451880565c8f",
+      "IR_sha256": "855d0cbbef5f0da9464c81c6456dcf796540605ee0a9e5972618afaa8c0ce78b",
+      "native": {
+        "sigmoid": {
+          "exact_pairs": 27229,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 14363,
+            "computed": 7080
+          },
+          "bad_first_per_sign": {}
+        },
+        "tanh": {
+          "exact_pairs": 27230,
+          "status": {
+            "out_of_scope": 5786,
+            "unresolved": 14388,
+            "computed": 7056
+          },
+          "bad_first_per_sign": {}
+        }
+      },
+      "targets": {
+        "rv32im": {
+          "elf_sha256": "ef9d1119c10c711cc8e0b2fe96c9736268d37b2fd85516a2ccef3d946f092fc1",
+          "assembly_sha256": "dc2285812d15d529922449783ca8076a3e966600e93c1a10ee0065a18062719d",
+          "text_and_table": {
+            ".text": 696,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 254,
+                "min": 18,
+                "max": 75,
+                "mean": 66.33070866141732,
+                "hist": {
+                  "18": 11,
+                  "63": 86,
+                  "64": 47,
+                  "74": 26,
+                  "75": 84
+                }
+              },
+              "0/body_return": {
+                "n": 218,
+                "min": 70,
+                "max": 79,
+                "mean": 73.07339449541284,
+                "hist": {
+                  "70": 22,
+                  "71": 136,
+                  "78": 6,
+                  "79": 54
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 256,
+                "min": 18,
+                "max": 75,
+                "mean": 66.328125,
+                "hist": {
+                  "18": 11,
+                  "63": 86,
+                  "64": 49,
+                  "74": 22,
+                  "75": 88
+                }
+              },
+              "1/body_return": {
+                "n": 216,
+                "min": 73,
+                "max": 82,
+                "mean": 75.88888888888889,
+                "hist": {
+                  "73": 29,
+                  "74": 132,
+                  "81": 3,
+                  "82": 52
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 268,
+                "min": 18,
+                "max": 74,
+                "mean": 65.60074626865672,
+                "hist": {
+                  "18": 11,
+                  "62": 87,
+                  "63": 51,
+                  "73": 30,
+                  "74": 89
+                }
+              },
+              "0/body_return": {
+                "n": 204,
+                "min": 74,
+                "max": 83,
+                "mean": 77.24019607843137,
+                "hist": {
+                  "74": 21,
+                  "75": 123,
+                  "82": 2,
+                  "83": 58
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 9,
+                "max": 9,
+                "mean": 9.0,
+                "hist": {
+                  "9": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 266,
+                "min": 18,
+                "max": 74,
+                "mean": 65.54511278195488,
+                "hist": {
+                  "18": 11,
+                  "62": 87,
+                  "63": 51,
+                  "73": 28,
+                  "74": 89
+                }
+              },
+              "1/body_return": {
+                "n": 206,
+                "min": 74,
+                "max": 83,
+                "mean": 77.20873786407768,
+                "hist": {
+                  "74": 24,
+                  "75": 122,
+                  "82": 1,
+                  "83": 59
+                }
+              }
+            }
+          },
+          "relocs": {
+            "26": 2,
+            "27": 2
+          }
+        },
+        "thumbv6m": {
+          "elf_sha256": "b15849161423d59491b7d50082c73bba6b2640b827c291d2e18831926f5a1301",
+          "assembly_sha256": "89e5a00c5177929fb5ca8422d9ba5bc343a21cc5012c64b6aea353f3c42e8801",
+          "text_and_table": {
+            ".text": 520,
+            ".rodata": 5664
+          },
+          "lanes": {
+            "sigmoid": {
+              "0/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 254,
+                "min": 24,
+                "max": 101,
+                "mean": 87.7992125984252,
+                "hist": {
+                  "24": 11,
+                  "82": 86,
+                  "83": 47,
+                  "100": 26,
+                  "101": 84
+                }
+              },
+              "0/body_return": {
+                "n": 218,
+                "min": 99,
+                "max": 109,
+                "mean": 102.34862385321101,
+                "hist": {
+                  "99": 22,
+                  "100": 136,
+                  "108": 6,
+                  "109": 54
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 16,
+                "max": 16,
+                "mean": 16.0,
+                "hist": {
+                  "16": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 256,
+                "min": 24,
+                "max": 101,
+                "mean": 87.77734375,
+                "hist": {
+                  "24": 11,
+                  "82": 86,
+                  "83": 49,
+                  "100": 22,
+                  "101": 88
+                }
+              },
+              "1/body_return": {
+                "n": 216,
+                "min": 105,
+                "max": 115,
+                "mean": 108.14351851851852,
+                "hist": {
+                  "105": 29,
+                  "106": 132,
+                  "114": 3,
+                  "115": 52
+                }
+              }
+            },
+            "tanh": {
+              "0/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "0/unresolved": {
+                "n": 268,
+                "min": 22,
+                "max": 98,
+                "mean": 86.72014925373135,
+                "hist": {
+                  "22": 11,
+                  "82": 87,
+                  "83": 51,
+                  "97": 30,
+                  "98": 89
+                }
+              },
+              "0/body_return": {
+                "n": 204,
+                "min": 103,
+                "max": 114,
+                "mean": 106.82843137254902,
+                "hist": {
+                  "103": 21,
+                  "104": 123,
+                  "113": 2,
+                  "114": 58
+                }
+              },
+              "1/outside": {
+                "n": 2892,
+                "min": 14,
+                "max": 14,
+                "mean": 14.0,
+                "hist": {
+                  "14": 2892
+                }
+              },
+              "1/unresolved": {
+                "n": 266,
+                "min": 22,
+                "max": 98,
+                "mean": 86.64285714285714,
+                "hist": {
+                  "22": 11,
+                  "82": 87,
+                  "83": 51,
+                  "97": 28,
+                  "98": 89
+                }
+              },
+              "1/body_return": {
+                "n": 206,
+                "min": 103,
+                "max": 114,
+                "mean": 106.79126213592232,
+                "hist": {
+                  "103": 24,
+                  "104": 122,
+                  "113": 1,
+                  "114": 59
+                }
+              }
+            }
+          },
+          "relocs": {
+            "2": 2
+          }
+        }
+      },
+      "cost": {
+        "per_lane": {
+          "rv32im/sigmoid": {
+            "baseline": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.36141836218018963,
+              0.0869391025641023,
+              0.01324462890625
+            ],
+            "confirmed_cheapest_per_word": [
+              28.95308587820452,
+              20.406250000000565,
+              12.1595458984375
+            ],
+            "paid_dispatch_and_miss": [
+              83.09866068132298,
+              38.64883814102513,
+              22.567596435546875
+            ]
+          },
+          "rv32im/tanh": {
+            "baseline": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.19312815681116802,
+              0.08213141025641,
+              0.01251220703125
+            ],
+            "confirmed_cheapest_per_word": [
+              25.767992448925575,
+              14.307692307692118,
+              9.0625
+            ],
+            "paid_dispatch_and_miss": [
+              70.22446156472094,
+              32.82051282051205,
+              19.51171875
+            ]
+          },
+          "thumbv6m/sigmoid": {
+            "baseline": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "available_mass": [
+              0.9349626955305358,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.36141836218018963,
+              0.0869391025641023,
+              0.01324462890625
+            ],
+            "confirmed_cheapest_per_word": [
+              38.30230876804235,
+              29.180488782052027,
+              18.485015869140625
+            ],
+            "paid_dispatch_and_miss": [
+              113.41263734369282,
+              57.10256410256314,
+              36.30126953125
+            ]
+          },
+          "thumbv6m/tanh": {
+            "baseline": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "available_mass": [
+              0.7055364322695173,
+              0.1891025641025635,
+              0.02880859375
+            ],
+            "certified_mass": [
+              0.19312815681116802,
+              0.08213141025641,
+              0.01251220703125
+            ],
+            "confirmed_cheapest_per_word": [
+              36.98891738352174,
+              20.618589743588505,
+              14.51025390625
+            ],
+            "paid_dispatch_and_miss": [
+              96.70202067031659,
+              46.83633814102769,
+              30.371551513671875
+            ]
+          }
+        },
+        "sized_factor": 1.0361332064976123,
+        "paid_attempt_then_full_#50": 1.7289438695137849,
+        "free_select_certified": 1.0,
+        "even_if_return_cost_in_domain_always_correct_and_free_select": 0.9925246702238992,
+        "gift_even_if_all_pending_return_is_correct_charge_2_out_and_size": 1.0542193394622055,
+        "ideal_constant_cost_for_same_two_function_domain_ratio_0.90": {
+          "free_size_dispatch": 23.773714635521173,
+          "8KiB_2_out": 18.882378982380033
+        },
+        "scope": "compute on developer strata; excluding Hard and tail changes. Not S."
+      }
+    }
+  },
+  "scope": "body diagnostic, not scored or holdout, native C and companion IR ISA; tap only public historical cost trace, no new Hard set",
+  "projection": {
+    "fixed_Q33_C_vs_exact_pairs": 41004,
+    "Q33_mismatch": 0,
+    "Q32_RNE_miss": {
+      "tanh+": 615,
+      "tanh-": 615,
+      "sigmoid-": 97
+    },
+    "Q32_witnesses": {
+      "tanh+": {
+        "raw": "3c800000",
+        "y": "3d000000",
+        "Q33_odd": "fc001555",
+        "Q32_odd_rescaled": "fc001556",
+        "RNE_exact": "3c7ffaab",
+        "RNE_from_Q32": "3c7ffaaa",
+        "k": 2
+      },
+      "tanh-": {
+        "raw": "bc800000",
+        "y": "3d000000",
+        "Q33_odd": "fc001555",
+        "Q32_odd_rescaled": "fc001556",
+        "RNE_exact": "bc7ffaab",
+        "RNE_from_Q32": "bc7ffaaa",
+        "k": 2
+      },
+      "sigmoid-": {
+        "raw": "c09b0395",
+        "y": "409b0395",
+        "Q33_odd": "03fffff5",
+        "Q32_odd_rescaled": "03fffff6",
+        "RNE_exact": "3bfffffd",
+        "RNE_from_Q32": "3bfffffe",
+        "k": 2
+      }
+    },
+    "grid_pairs_by_lane": {
+      "sigmoid+": 10251,
+      "sigmoid-": 10251,
+      "tanh+": 10251,
+      "tanh-": 10251
+    },
+    "token_U_range": [
+      34962217,
+      4227863893
+    ],
+    "token_W_range": [
+      67103403,
+      4260005079
+    ],
+    "kd_range": [
+      2,
+      8
+    ],
+    "kt_range": [
+      2,
+      8
+    ],
+    "first_words_after_chart_seams": [
+      [
+        "D",
+        -7,
+        "409b0395"
+      ],
+      [
+        "D",
+        -6,
+        "40849490"
+      ],
+      [
+        "D",
+        -5,
+        "405bc673"
+      ],
+      [
+        "D",
+        -4,
+        "402d50b2"
+      ],
+      [
+        "D",
+        -3,
+        "3ff91396"
+      ],
+      [
+        "D",
+        -2,
+        "3f8c9f54"
+      ],
+      [
+        "Y",
+        -6,
+        "3d0002ab"
+      ],
+      [
+        "Y",
+        -5,
+        "3d800aad"
+      ],
+      [
+        "Y",
+        -4,
+        "3e002ac5"
+      ],
+      [
+        "Y",
+        -3,
+        "3e80ac49"
+      ],
+      [
+        "Y",
+        -2,
+        "3f02c578"
+      ],
+      [
+        "Y",
+        -1,
+        "3f8c9f54"
+      ]
+    ]
+  },
+  "raw": {
+    "projection": {
+      "rows": 41004,
+      "raw_sha256": "adc40d3db962cd8d197f3953854bd83201375cd8c2b933057498c5f8db11b3b0",
+      "gzip_sha256": "26c636785f109a9e4f2488a10d97905d15896d657ba082331ba6d82815888b34"
+    },
+    "native": {
+      "rows": 217836,
+      "raw_sha256": "b492a8a2da92f2ec00e480e30ddb7adc2688d5d7ee36fd905336ffff48d1f06a",
+      "gzip_sha256": "477514bd0514a788827ced162be3f5f879e1bdf37cce7ea2257fa8c2208af06a"
+    },
+    "target": {
+      "rows": 107648,
+      "raw_sha256": "0e833b6ae02d2e885f7c84ac85f53798af9fcc81e8448f6bf5b5107cb410fac1",
+      "gzip_sha256": "bcce84d0db2b4d24a1c1df828ca27fb9786d517cf6bd6223c1f1848e740a172a"
+    }
+  },
+  "end": "2026-12-11T19:59:44+0800"
+}

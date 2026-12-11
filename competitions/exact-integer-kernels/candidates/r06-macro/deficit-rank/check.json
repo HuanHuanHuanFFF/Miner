@@ -1,0 +1,466 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "probe.c": "abb06e362de362c1128e1de5e7cfb33a51682414632c1b042cd9d4cdc74d2365",
+    "probe.ll": "8b5bbf458059dc375abe23a5f04c56201db983bb515fe4181a27b368b68d707f",
+    "deficit.py": "3e7e995e85ad53d3d57b061e0a4a3435a077c80130f47f14c0683a8ff6446713",
+    "check.py": "70dbf328c8198fba94a402a91e711482cd5b152136f9b66f3db13889ff02e146"
+  },
+  "read_only_SHA256": {
+    "build_atlas.py": "37eb91c403ed1a3fc7cc9a92fad9592e1bcebb68fd4b71f9f51d20d841f979c3",
+    "verify.py": "e911c338826e6199e92e0bfb8c417842a5d9a787100144afa51bb4c323abe143"
+  },
+  "independent_exact_c_pins": {
+    "template.c": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+    "eik.h": "a87eb20f00a6261f17fdd575cb72bf5f19c78eca6515ac35e2c900a2269c56ca",
+    "trace.py": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421"
+  },
+  "exact_c_distinct_function_word_pairs": 17963,
+  "dev_outcomes": {
+    "dr_sigmoid": {
+      "outside/outside": 23,
+      "central/certified": 4017,
+      "central/handoff": 1103,
+      "outer/certified": 2533,
+      "outer/handoff": 27
+    },
+    "dr_tanh": {
+      "outside/outside": 20,
+      "central/certified": 4290,
+      "central/handoff": 830,
+      "outer/certified": 4972,
+      "outer/handoff": 148
+    },
+    "dr_sigmoid_hi": {
+      "outside/outside": 29,
+      "outer/certified": 2533,
+      "outer/handoff": 27
+    },
+    "dr_tanh_hi": {
+      "outside/outside": 26,
+      "outer/certified": 4972,
+      "outer/handoff": 148
+    }
+  },
+  "full_host_coverage_counts": {
+    "central/sigmoid+": {
+      "words": 1048576,
+      "certified": 958579,
+      "handoff": 89997,
+      "typical_analytic_mass": 0.01722423974725995,
+      "wide_analytic_mass": 0.0016025641025641025
+    },
+    "central/sigmoid-": {
+      "words": 1048576,
+      "certified": 687759,
+      "handoff": 360817,
+      "typical_analytic_mass": 0.01722423974725995,
+      "wide_analytic_mass": 0.0016025641025641025
+    },
+    "central/tanh+": {
+      "words": 1048576,
+      "certified": 868384,
+      "handoff": 180192,
+      "typical_analytic_mass": 0.010700401485233182,
+      "wide_analytic_mass": 0.0016025641025641025
+    },
+    "central/tanh-": {
+      "words": 1048576,
+      "certified": 868384,
+      "handoff": 180192,
+      "typical_analytic_mass": 0.010700401485233182,
+      "wide_analytic_mass": 0.0016025641025641025
+    },
+    "outer/sigmoid+": {
+      "words": 4194304,
+      "certified": 4129844,
+      "handoff": 64460,
+      "typical_analytic_mass": 2.5298423039554763e-05,
+      "wide_analytic_mass": 0.00641025641025641
+    },
+    "outer/tanh+": {
+      "words": 4194304,
+      "certified": 4061580,
+      "handoff": 132724,
+      "typical_analytic_mass": 0.015135801301788954,
+      "wide_analytic_mass": 0.00641025641025641
+    },
+    "outer/tanh-": {
+      "words": 4194304,
+      "certified": 4061580,
+      "handoff": 132724,
+      "typical_analytic_mass": 0.015135801301788954,
+      "wide_analytic_mass": 0.00641025641025641
+    }
+  },
+  "guard_counterexamples": {
+    "central": {
+      "entry": "dr_sigmoid",
+      "w": "0x3f900089",
+      "z": "0x3f900089",
+      "fn": 0,
+      "without_guard": "0x3f41424f",
+      "exact_c": "0x3f41424e"
+    },
+    "outer": {
+      "entry": "dr_sigmoid",
+      "w": "0x415c5fff",
+      "z": "0x415c5fff",
+      "fn": 0,
+      "without_guard": "0x3f7fffee",
+      "exact_c": "0x3f7fffef"
+    }
+  },
+  "raw_format": "LE32 entry index in ENTRIES order, input, output_or_zero, full prefix retired",
+  "table_bytes": 1536,
+  "scope": "C-equivalent LLVM ELF replay; terminal exact-c body deliberately unmeasured",
+  "llvm_version": [
+    20,
+    1,
+    8
+  ],
+  "target": {
+    "rv32im": {
+      "retired": {
+        "dr_sigmoid": {
+          "central+/certified": {
+            "n": 2330,
+            "min": 40,
+            "max": 40,
+            "mean": 40.0
+          },
+          "central+/handoff": {
+            "n": 230,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "central-/certified": {
+            "n": 1687,
+            "min": 40,
+            "max": 40,
+            "mean": 40.0
+          },
+          "central-/handoff": {
+            "n": 873,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer+/certified": {
+            "n": 2533,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "outer+/handoff": {
+            "n": 27,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "outside/outside": {
+            "n": 23,
+            "min": 12,
+            "max": 12,
+            "mean": 12.0
+          }
+        },
+        "dr_tanh": {
+          "central+/certified": {
+            "n": 2145,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "central+/handoff": {
+            "n": 415,
+            "min": 31,
+            "max": 31,
+            "mean": 31.0
+          },
+          "central-/certified": {
+            "n": 2145,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "central-/handoff": {
+            "n": 415,
+            "min": 31,
+            "max": 31,
+            "mean": 31.0
+          },
+          "outer+/certified": {
+            "n": 2486,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer+/handoff": {
+            "n": 74,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer-/certified": {
+            "n": 2486,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer-/handoff": {
+            "n": 74,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outside/outside": {
+            "n": 20,
+            "min": 14,
+            "max": 14,
+            "mean": 14.0
+          }
+        },
+        "dr_sigmoid_hi": {
+          "outer+/certified": {
+            "n": 2533,
+            "min": 28,
+            "max": 28,
+            "mean": 28.0
+          },
+          "outer+/handoff": {
+            "n": 27,
+            "min": 28,
+            "max": 28,
+            "mean": 28.0
+          },
+          "outside/outside": {
+            "n": 29,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0
+          }
+        },
+        "dr_tanh_hi": {
+          "outer+/certified": {
+            "n": 2486,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outer+/handoff": {
+            "n": 74,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outer-/certified": {
+            "n": 2486,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outer-/handoff": {
+            "n": 74,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outside/outside": {
+            "n": 26,
+            "min": 8,
+            "max": 8,
+            "mean": 8.0
+          }
+        }
+      },
+      "sections": {
+        ".text": 812,
+        ".rodata": 1536
+      },
+      "relocs": {
+        "26": 6,
+        "27": 6
+      },
+      "code_and_table": 2348,
+      "trace": "probe-path-rv32im.bin.gz",
+      "trace_sha256": "9a8f8209216641a54688e1b9166f1bc3fabce65a7aeaba7d42f5b6a62e151f68",
+      "trace_records": 25698,
+      "trace_raw_sha256": "4868feed7746583fe76f6124834b16c2edbb50c1bbffaea4b96322d9838bd007",
+      "asm_sha256": "66e772a37f51a1afe22a9dd239440584f31f3e1a92072046a51d99e4fd86365e",
+      "elf_sha256": "8560a4368ec295cc3d1c1408cb307e8f1e28461820a5a96a4d0db6f0d244e19b"
+    },
+    "thumbv6m": {
+      "retired": {
+        "dr_sigmoid": {
+          "central+/certified": {
+            "n": 2330,
+            "min": 45,
+            "max": 45,
+            "mean": 45.0
+          },
+          "central+/handoff": {
+            "n": 230,
+            "min": 40,
+            "max": 40,
+            "mean": 40.0
+          },
+          "central-/certified": {
+            "n": 1687,
+            "min": 45,
+            "max": 45,
+            "mean": 45.0
+          },
+          "central-/handoff": {
+            "n": 873,
+            "min": 40,
+            "max": 40,
+            "mean": 40.0
+          },
+          "outer+/certified": {
+            "n": 2533,
+            "min": 36,
+            "max": 36,
+            "mean": 36.0
+          },
+          "outer+/handoff": {
+            "n": 27,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outside/outside": {
+            "n": 23,
+            "min": 15,
+            "max": 15,
+            "mean": 15.0
+          }
+        },
+        "dr_tanh": {
+          "central+/certified": {
+            "n": 2145,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "central+/handoff": {
+            "n": 415,
+            "min": 32,
+            "max": 32,
+            "mean": 32.0
+          },
+          "central-/certified": {
+            "n": 2145,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "central-/handoff": {
+            "n": 415,
+            "min": 32,
+            "max": 32,
+            "mean": 32.0
+          },
+          "outer+/certified": {
+            "n": 2486,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer+/handoff": {
+            "n": 74,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outer-/certified": {
+            "n": 2486,
+            "min": 37,
+            "max": 37,
+            "mean": 37.0
+          },
+          "outer-/handoff": {
+            "n": 74,
+            "min": 33,
+            "max": 33,
+            "mean": 33.0
+          },
+          "outside/outside": {
+            "n": 20,
+            "min": 15,
+            "max": 15,
+            "mean": 15.0
+          }
+        },
+        "dr_sigmoid_hi": {
+          "outer+/certified": {
+            "n": 2533,
+            "min": 27,
+            "max": 27,
+            "mean": 27.0
+          },
+          "outer+/handoff": {
+            "n": 27,
+            "min": 24,
+            "max": 24,
+            "mean": 24.0
+          },
+          "outside/outside": {
+            "n": 29,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0
+          }
+        },
+        "dr_tanh_hi": {
+          "outer+/certified": {
+            "n": 2486,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "outer+/handoff": {
+            "n": 74,
+            "min": 28,
+            "max": 28,
+            "mean": 28.0
+          },
+          "outer-/certified": {
+            "n": 2486,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0
+          },
+          "outer-/handoff": {
+            "n": 74,
+            "min": 28,
+            "max": 28,
+            "mean": 28.0
+          },
+          "outside/outside": {
+            "n": 26,
+            "min": 10,
+            "max": 10,
+            "mean": 10.0
+          }
+        }
+      },
+      "sections": {
+        ".text": 484,
+        ".rodata": 1536
+      },
+      "relocs": {
+        "2": 6
+      },
+      "code_and_table": 2020,
+      "trace": "probe-path-thumbv6m.bin.gz",
+      "trace_sha256": "a19552c97e84529f6621262dd03030b6d7bae879350201c12c8d346024cbe58f",
+      "trace_records": 25698,
+      "trace_raw_sha256": "df14b32c508af905269baf1dbd918e3d7536a39e51dfc6cae4c08f45555075ce",
+      "asm_sha256": "475bd4fac838b3f6d6891d8e785a459fba0c5fb60309ca8092b9c87803a7521a",
+      "elf_sha256": "edd35cf0971236c21c2519612936abbfd58e61ab17c4814754675239780fbce1"
+    }
+  },
+  "wall_seconds": 7.772298300173134
+}

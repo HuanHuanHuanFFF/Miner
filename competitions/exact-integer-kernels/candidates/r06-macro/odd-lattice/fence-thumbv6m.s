@@ -1,0 +1,1702 @@
+	.syntax unified
+	.eabi_attribute	67, "2.09"
+	.cpu	cortex-m0plus
+	.eabi_attribute	6, 12
+	.eabi_attribute	7, 77
+	.eabi_attribute	8, 0
+	.eabi_attribute	9, 1
+	.eabi_attribute	34, 0
+	.eabi_attribute	17, 1
+	.eabi_attribute	20, 1
+	.eabi_attribute	21, 0
+	.eabi_attribute	23, 3
+	.eabi_attribute	24, 1
+	.eabi_attribute	25, 1
+	.eabi_attribute	38, 1
+	.eabi_attribute	14, 0
+	.file	"<string>"
+	.text
+	.globl	sigmoid
+	.p2align	2
+	.type	sigmoid,%function
+	.code	16
+	.thumb_func
+sigmoid:
+	.fnstart
+	push	{r4, r5, r6, r7, lr}
+	sub	sp, #28
+	mov	r2, r0
+	movs	r1, #1
+	lsls	r0, r1, #31
+	mov	r3, r2
+	bics	r3, r0
+	movs	r0, #195
+	lsls	r0, r0, #24
+	adds	r3, r3, r0
+	lsrs	r4, r3, #20
+	movs	r0, #0
+	cmp	r4, #58
+	bhi	.LBB0_7
+	lsrs	r3, r3, #17
+	movs	r6, #12
+	muls	r6, r3, r6
+	ldr	r3, .LCPI0_0
+	adds	r3, r3, r6
+	ldr	r7, [r3, #4]
+	cmp	r7, #0
+	bmi	.LBB0_7
+	str	r0, [sp, #24]
+	str	r3, [sp, #16]
+	lsls	r3, r7, #5
+	lsrs	r0, r3, #29
+	str	r0, [sp]
+	adds	r0, r0, #2
+	str	r0, [sp, #20]
+	ldr	r3, .LCPI0_1
+	str	r2, [sp, #4]
+	mov	r4, r2
+	ands	r4, r3
+	ldr	r2, .LCPI0_2
+	adds	r4, r4, r2
+	str	r4, [sp, #12]
+	movs	r2, #255
+	lsls	r2, r2, #24
+	mov	r5, r7
+	bics	r5, r2
+	str	r1, [sp, #8]
+	lsls	r2, r1, #15
+	adds	r0, r5, r2
+	lsrs	r1, r0, #16
+	muls	r1, r4, r1
+	ldr	r4, .LCPI0_3
+	ands	r4, r0
+	subs	r0, r5, r4
+	ldr	r4, [sp, #12]
+	muls	r0, r4, r0
+	adds	r0, r0, r2
+	asrs	r0, r0, #16
+	adds	r0, r0, r1
+	ldr	r1, .LCPI0_0
+	ldr	r1, [r1, r6]
+	subs	r0, r1, r0
+	ldr	r1, [sp, #16]
+	ldr	r1, [r1, #8]
+	ands	r3, r1
+	asrs	r2, r4, #1
+	muls	r2, r2, r2
+	lsrs	r2, r2, #15
+	muls	r2, r3, r2
+	lsrs	r2, r2, #15
+	adds	r6, r0, r2
+	lsrs	r4, r1, #17
+	subs	r3, r6, r4
+	lsls	r0, r7, #2
+	lsrs	r0, r0, #29
+	adds	r5, r0, #2
+	ldr	r7, [sp, #20]
+	cmp	r7, r5
+	mov	r2, r7
+	blo	.LBB0_4
+	mov	r7, r5
+.LBB0_4:
+	subs	r0, r7, #1
+	lsrs	r3, r0
+	adds	r1, r6, r4
+	lsrs	r1, r0
+	cmp	r1, r3
+	ldr	r0, [sp, #24]
+	bne	.LBB0_7
+	ldr	r0, [sp, #4]
+	cmp	r0, #0
+	bmi	.LBB0_8
+	ldr	r0, [sp, #8]
+	lsls	r0, r0, #8
+	adds	r0, r6, r0
+	lsrs	r0, r0, #9
+	movs	r1, #127
+	lsls	r1, r1, #23
+	subs	r0, r1, r0
+.LBB0_7:
+	add	sp, #28
+	pop	{r4, r5, r6, r7, pc}
+.LBB0_8:
+	movs	r0, #2
+	ldr	r3, [sp]
+	lsls	r0, r3
+	ldr	r1, [sp, #8]
+	orrs	r6, r1
+	adds	r0, r6, r0
+	lsrs	r0, r2
+	lsls	r1, r3, #23
+	adds	r0, r1, r0
+	movs	r1, #59
+	lsls	r1, r1, #24
+	adds	r0, r0, r1
+	add	sp, #28
+	pop	{r4, r5, r6, r7, pc}
+	.p2align	2
+.LCPI0_0:
+	.long	rows
+.LCPI0_1:
+	.long	131071
+.LCPI0_2:
+	.long	4294901760
+.LCPI0_3:
+	.long	33488896
+.Lfunc_end0:
+	.size	sigmoid, .Lfunc_end0-sigmoid
+	.cantunwind
+	.fnend
+
+	.globl	tanh
+	.p2align	2
+	.type	tanh,%function
+	.code	16
+	.thumb_func
+tanh:
+	.fnstart
+	push	{r4, r5, r6, r7, lr}
+	sub	sp, #32
+	ldr	r2, .LCPI1_0
+	mov	r1, r0
+	ands	r1, r2
+	ldr	r2, .LCPI1_1
+	adds	r2, r1, r2
+	lsrs	r3, r2, #20
+	movs	r1, #0
+	cmp	r3, #58
+	bhi	.LBB1_6
+	lsrs	r2, r2, #17
+	movs	r7, #12
+	muls	r7, r2, r7
+	ldr	r2, .LCPI1_2
+	adds	r3, r2, r7
+	ldr	r6, [r3, #4]
+	cmp	r6, #0
+	bmi	.LBB1_6
+	str	r1, [sp, #28]
+	str	r3, [sp, #20]
+	lsls	r3, r6, #2
+	lsrs	r1, r3, #29
+	str	r1, [sp, #4]
+	adds	r1, r1, #2
+	str	r1, [sp, #16]
+	ldr	r3, .LCPI1_3
+	str	r0, [sp, #8]
+	mov	r4, r0
+	ands	r4, r3
+	ldr	r5, .LCPI1_4
+	adds	r4, r4, r5
+	movs	r5, #255
+	lsls	r5, r5, #24
+	str	r6, [sp, #24]
+	bics	r6, r5
+	movs	r0, #1
+	str	r0, [sp]
+	lsls	r5, r0, #15
+	adds	r2, r6, r5
+	lsrs	r1, r2, #16
+	mov	r0, r4
+	str	r4, [sp, #12]
+	muls	r1, r4, r1
+	ldr	r4, .LCPI1_5
+	ands	r4, r2
+	subs	r2, r6, r4
+	ldr	r6, [sp, #16]
+	muls	r2, r0, r2
+	adds	r2, r2, r5
+	asrs	r2, r2, #16
+	adds	r1, r2, r1
+	ldr	r0, .LCPI1_2
+	ldr	r2, [r0, r7]
+	subs	r1, r2, r1
+	ldr	r0, [sp, #20]
+	ldr	r4, [r0, #8]
+	ands	r3, r4
+	ldr	r0, [sp, #12]
+	asrs	r2, r0, #1
+	muls	r2, r2, r2
+	lsrs	r2, r2, #15
+	muls	r2, r3, r2
+	lsrs	r2, r2, #15
+	adds	r2, r1, r2
+	lsrs	r4, r4, #17
+	subs	r3, r2, r4
+	ldr	r0, [sp, #24]
+	lsls	r0, r0, #5
+	lsrs	r0, r0, #29
+	adds	r5, r0, #2
+	mov	r7, r6
+	cmp	r5, r6
+	blo	.LBB1_4
+	mov	r5, r7
+.LBB1_4:
+	subs	r0, r5, #1
+	lsrs	r3, r0
+	adds	r1, r2, r4
+	lsrs	r1, r0
+	cmp	r1, r3
+	ldr	r1, [sp, #28]
+	bne	.LBB1_6
+	ldr	r0, [sp]
+	orrs	r2, r0
+	movs	r0, #2
+	ldr	r3, [sp, #4]
+	lsls	r0, r3
+	subs	r0, r0, r2
+	lsrs	r0, r7
+	ldr	r1, .LCPI1_0
+	adds	r1, r1, #1
+	ldr	r2, [sp, #8]
+	ands	r2, r1
+	lsls	r1, r3, #23
+	adds	r1, r1, r2
+	adds	r0, r1, r0
+	movs	r1, #119
+	lsls	r1, r1, #23
+	adds	r1, r0, r1
+.LBB1_6:
+	mov	r0, r1
+	add	sp, #32
+	pop	{r4, r5, r6, r7, pc}
+	.p2align	2
+.LCPI1_0:
+	.long	2147483647
+.LCPI1_1:
+	.long	3279945728
+.LCPI1_2:
+	.long	rows
+.LCPI1_3:
+	.long	131071
+.LCPI1_4:
+	.long	4294901760
+.LCPI1_5:
+	.long	33488896
+.Lfunc_end1:
+	.size	tanh, .Lfunc_end1-tanh
+	.cantunwind
+	.fnend
+
+	.type	rows,%object
+	.section	.rodata,"a",%progbits
+	.p2align	2, 0x0
+rows:
+	.long	4227339734
+	.long	2248671102
+	.long	393217
+	.long	4226291422
+	.long	235405178
+	.long	393217
+	.long	4225243118
+	.long	235405174
+	.long	393217
+	.long	4224194823
+	.long	235405170
+	.long	393217
+	.long	4223146535
+	.long	235405165
+	.long	393217
+	.long	4222098257
+	.long	235405161
+	.long	393217
+	.long	4221049987
+	.long	235405157
+	.long	393217
+	.long	4220001726
+	.long	235405152
+	.long	393217
+	.long	4218953474
+	.long	235405148
+	.long	393217
+	.long	4217905231
+	.long	235405143
+	.long	393217
+	.long	4216856997
+	.long	235405139
+	.long	524289
+	.long	4215808773
+	.long	235405134
+	.long	393217
+	.long	4214760558
+	.long	235405129
+	.long	393217
+	.long	4213712352
+	.long	235405124
+	.long	524289
+	.long	4212664156
+	.long	235405119
+	.long	524289
+	.long	4211615970
+	.long	235405115
+	.long	524289
+	.long	4210567794
+	.long	235405110
+	.long	524289
+	.long	4209519628
+	.long	235405104
+	.long	524289
+	.long	4208471472
+	.long	235405099
+	.long	524289
+	.long	4207423327
+	.long	235405094
+	.long	393217
+	.long	4206375192
+	.long	235405089
+	.long	393217
+	.long	4205327067
+	.long	235405084
+	.long	524289
+	.long	4204278953
+	.long	235405078
+	.long	524289
+	.long	4203230850
+	.long	235405073
+	.long	524289
+	.long	4202182758
+	.long	235405067
+	.long	524289
+	.long	4201134677
+	.long	235405062
+	.long	524289
+	.long	4200086607
+	.long	235405056
+	.long	524289
+	.long	4199038548
+	.long	235405050
+	.long	524289
+	.long	4197990501
+	.long	235405045
+	.long	524289
+	.long	4196942466
+	.long	235405039
+	.long	524289
+	.long	4195894442
+	.long	235405033
+	.long	524289
+	.long	4194846430
+	.long	235405027
+	.long	524289
+	.long	4193798429
+	.long	235405021
+	.long	524290
+	.long	4192750441
+	.long	235405015
+	.long	524290
+	.long	4191702465
+	.long	235405009
+	.long	524290
+	.long	4190654502
+	.long	235405003
+	.long	524290
+	.long	4189606550
+	.long	235404996
+	.long	524290
+	.long	4188558612
+	.long	235404990
+	.long	524290
+	.long	4187510686
+	.long	235404984
+	.long	524290
+	.long	4186462772
+	.long	235404977
+	.long	524290
+	.long	4185414872
+	.long	235404971
+	.long	393218
+	.long	4184366985
+	.long	235404964
+	.long	524290
+	.long	4183319111
+	.long	235404958
+	.long	524290
+	.long	4182271250
+	.long	235404951
+	.long	393218
+	.long	4181223403
+	.long	235404944
+	.long	524290
+	.long	4180175569
+	.long	235404937
+	.long	524290
+	.long	4179127749
+	.long	235404931
+	.long	524290
+	.long	4178079943
+	.long	235404924
+	.long	524290
+	.long	4177032150
+	.long	235404917
+	.long	524290
+	.long	4175984372
+	.long	235404910
+	.long	524290
+	.long	4174936608
+	.long	235404903
+	.long	524290
+	.long	4173888858
+	.long	235404895
+	.long	524290
+	.long	4172841122
+	.long	235404888
+	.long	393218
+	.long	4171793401
+	.long	235404881
+	.long	393218
+	.long	4170745695
+	.long	235404873
+	.long	524290
+	.long	4169698004
+	.long	235404866
+	.long	393218
+	.long	4168650327
+	.long	235404859
+	.long	524290
+	.long	4167602666
+	.long	235404851
+	.long	393218
+	.long	4166555020
+	.long	235404843
+	.long	393218
+	.long	4165507389
+	.long	235404836
+	.long	393218
+	.long	4164459773
+	.long	235404828
+	.long	393218
+	.long	4163412173
+	.long	235404820
+	.long	393218
+	.long	4162364589
+	.long	235404812
+	.long	393218
+	.long	4161317020
+	.long	235404804
+	.long	393218
+	.long	4159745697
+	.long	2383412209
+	.long	393224
+	.long	4157650656
+	.long	370146256
+	.long	393224
+	.long	4155555681
+	.long	370146223
+	.long	524296
+	.long	4153460772
+	.long	370146190
+	.long	524296
+	.long	4151365930
+	.long	370146156
+	.long	524297
+	.long	4149271157
+	.long	370146121
+	.long	524297
+	.long	4147176453
+	.long	370146086
+	.long	524297
+	.long	4145081819
+	.long	370146051
+	.long	393225
+	.long	4142987257
+	.long	370146015
+	.long	393225
+	.long	4140892767
+	.long	370145979
+	.long	524297
+	.long	4138798351
+	.long	370145942
+	.long	524297
+	.long	4136704009
+	.long	370145904
+	.long	524297
+	.long	4134609743
+	.long	370145866
+	.long	524298
+	.long	4132515552
+	.long	370145828
+	.long	393226
+	.long	4130421439
+	.long	370145789
+	.long	393226
+	.long	4128327405
+	.long	370145750
+	.long	524298
+	.long	4126233450
+	.long	370145710
+	.long	393226
+	.long	4124139575
+	.long	370145669
+	.long	393226
+	.long	4122045781
+	.long	370145628
+	.long	524298
+	.long	4119952070
+	.long	370145587
+	.long	524298
+	.long	4117858442
+	.long	370145545
+	.long	524299
+	.long	4115764898
+	.long	370145503
+	.long	524299
+	.long	4113671440
+	.long	370145460
+	.long	524299
+	.long	4111578068
+	.long	370145416
+	.long	393227
+	.long	4109484783
+	.long	370145372
+	.long	393227
+	.long	4107391587
+	.long	370145328
+	.long	393227
+	.long	4105298480
+	.long	370145283
+	.long	393227
+	.long	4103205463
+	.long	370145238
+	.long	524299
+	.long	4101112537
+	.long	370145192
+	.long	524300
+	.long	4099019704
+	.long	370145145
+	.long	524300
+	.long	4096926964
+	.long	370145099
+	.long	524300
+	.long	4094834318
+	.long	370145051
+	.long	393228
+	.long	4092741767
+	.long	370145003
+	.long	393228
+	.long	4090649313
+	.long	370144955
+	.long	393228
+	.long	4088556955
+	.long	370144906
+	.long	393228
+	.long	4086464696
+	.long	370144857
+	.long	524300
+	.long	4084372536
+	.long	370144807
+	.long	524301
+	.long	4082280477
+	.long	370144757
+	.long	524301
+	.long	4080188518
+	.long	370144706
+	.long	393229
+	.long	4078096662
+	.long	370144654
+	.long	524301
+	.long	4076004908
+	.long	370144603
+	.long	393229
+	.long	4073913259
+	.long	370144550
+	.long	524301
+	.long	4071821715
+	.long	370144498
+	.long	524301
+	.long	4069730278
+	.long	370144444
+	.long	524301
+	.long	4067638947
+	.long	370144390
+	.long	524302
+	.long	4065547724
+	.long	370144336
+	.long	524302
+	.long	4063456611
+	.long	370144281
+	.long	524302
+	.long	4061365607
+	.long	370144226
+	.long	393230
+	.long	4059274715
+	.long	370144170
+	.long	393230
+	.long	4057183934
+	.long	370144114
+	.long	393230
+	.long	4055093267
+	.long	370144057
+	.long	524302
+	.long	4053002714
+	.long	370144000
+	.long	393230
+	.long	4050912275
+	.long	370143942
+	.long	524302
+	.long	4048821953
+	.long	370143884
+	.long	393231
+	.long	4046731748
+	.long	370143825
+	.long	524303
+	.long	4044641660
+	.long	370143766
+	.long	393231
+	.long	4042551692
+	.long	370143706
+	.long	393231
+	.long	4040461843
+	.long	370143646
+	.long	393231
+	.long	4038372116
+	.long	370143585
+	.long	524303
+	.long	4036282510
+	.long	370143524
+	.long	524303
+	.long	4034193027
+	.long	370143462
+	.long	524303
+	.long	4032103669
+	.long	370143400
+	.long	524304
+	.long	4030014435
+	.long	370143338
+	.long	524304
+	.long	4027925327
+	.long	370143274
+	.long	524304
+	.long	4024791903
+	.long	2518671253
+	.long	524352
+	.long	4020614454
+	.long	505405075
+	.long	393281
+	.long	4016437526
+	.long	505404812
+	.long	524354
+	.long	4012261127
+	.long	505404546
+	.long	393283
+	.long	4008085265
+	.long	505404275
+	.long	524356
+	.long	4003909948
+	.long	505404001
+	.long	393285
+	.long	3999735183
+	.long	505403723
+	.long	393286
+	.long	3995560979
+	.long	505403441
+	.long	524359
+	.long	3991387343
+	.long	505403155
+	.long	524360
+	.long	3987214284
+	.long	505402865
+	.long	524361
+	.long	3983041808
+	.long	505402571
+	.long	524362
+	.long	3978869924
+	.long	505402273
+	.long	524363
+	.long	3974698640
+	.long	505401971
+	.long	393292
+	.long	3970527963
+	.long	505401665
+	.long	393293
+	.long	3966357902
+	.long	505401356
+	.long	524366
+	.long	3962188463
+	.long	505401042
+	.long	393295
+	.long	3958019656
+	.long	505400725
+	.long	524368
+	.long	3953851487
+	.long	505400403
+	.long	524369
+	.long	3949683965
+	.long	505400078
+	.long	524370
+	.long	3945517097
+	.long	505399749
+	.long	393299
+	.long	3941350891
+	.long	505399416
+	.long	524372
+	.long	3937185355
+	.long	505399079
+	.long	524373
+	.long	3933020497
+	.long	505398738
+	.long	524374
+	.long	3928856324
+	.long	505398394
+	.long	524375
+	.long	3924692845
+	.long	505398045
+	.long	524376
+	.long	3920530066
+	.long	505397693
+	.long	524377
+	.long	3916367996
+	.long	505397336
+	.long	524378
+	.long	3912206643
+	.long	505396976
+	.long	524379
+	.long	3908046014
+	.long	505396612
+	.long	524380
+	.long	3903886117
+	.long	505396244
+	.long	524380
+	.long	3899726960
+	.long	505395872
+	.long	524381
+	.long	3895568550
+	.long	505395497
+	.long	524382
+	.long	3891410895
+	.long	505395117
+	.long	524383
+	.long	3887254003
+	.long	505394734
+	.long	524384
+	.long	3883097882
+	.long	505394347
+	.long	524385
+	.long	3878942540
+	.long	505393955
+	.long	524386
+	.long	3874787983
+	.long	505393561
+	.long	524387
+	.long	3870634220
+	.long	505393162
+	.long	524388
+	.long	3866481259
+	.long	505392759
+	.long	393317
+	.long	3862329106
+	.long	505392353
+	.long	524390
+	.long	3858177771
+	.long	505391942
+	.long	393319
+	.long	3854027260
+	.long	505391528
+	.long	393320
+	.long	3849877581
+	.long	505391110
+	.long	393321
+	.long	3845728742
+	.long	505390688
+	.long	393322
+	.long	3841580751
+	.long	505390263
+	.long	524395
+	.long	3837433614
+	.long	505389833
+	.long	393324
+	.long	3833287341
+	.long	505389400
+	.long	524397
+	.long	3829141938
+	.long	505388963
+	.long	524398
+	.long	3824997412
+	.long	505388522
+	.long	524399
+	.long	3820853773
+	.long	505388077
+	.long	524400
+	.long	3816711027
+	.long	505387629
+	.long	524401
+	.long	3812569181
+	.long	505387176
+	.long	524402
+	.long	3808428245
+	.long	505386720
+	.long	524403
+	.long	3804288224
+	.long	505386260
+	.long	524403
+	.long	3800149127
+	.long	505385796
+	.long	524404
+	.long	3796010961
+	.long	505385329
+	.long	524405
+	.long	3791873734
+	.long	505384858
+	.long	524406
+	.long	3787737454
+	.long	505384382
+	.long	524407
+	.long	3783602127
+	.long	505383904
+	.long	524408
+	.long	3779467762
+	.long	505383421
+	.long	393337
+	.long	3775334366
+	.long	505382934
+	.long	524410
+	.long	3771201947
+	.long	505382444
+	.long	393339
+	.long	3767070511
+	.long	505381950
+	.long	524412
+	.long	3762940068
+	.long	505381453
+	.long	524413
+	.long	3756746278
+	.long	2654928566
+	.long	655865
+	.long	3748491433
+	.long	641660610
+	.long	655873
+	.long	3740240690
+	.long	641658544
+	.long	655880
+	.long	3731994108
+	.long	641656448
+	.long	655888
+	.long	3723751748
+	.long	641654323
+	.long	655895
+	.long	3715513669
+	.long	641652168
+	.long	655903
+	.long	3707279930
+	.long	641649982
+	.long	655910
+	.long	3699050590
+	.long	641647768
+	.long	655917
+	.long	3690825710
+	.long	641645524
+	.long	655925
+	.long	3682605348
+	.long	641643250
+	.long	655932
+	.long	3674389563
+	.long	641640947
+	.long	655939
+	.long	3666178413
+	.long	641638614
+	.long	524875
+	.long	3657971958
+	.long	641636252
+	.long	655954
+	.long	3649770256
+	.long	641633861
+	.long	655961
+	.long	3641573365
+	.long	641631441
+	.long	655969
+	.long	3633381344
+	.long	641628991
+	.long	655976
+	.long	3625194251
+	.long	641626513
+	.long	655983
+	.long	3617012143
+	.long	641624006
+	.long	655990
+	.long	3608835079
+	.long	641621470
+	.long	655998
+	.long	3600663116
+	.long	641618905
+	.long	656005
+	.long	3592496311
+	.long	641616311
+	.long	524940
+	.long	3584334723
+	.long	641613689
+	.long	656019
+	.long	3576178408
+	.long	641611038
+	.long	656026
+	.long	3568027423
+	.long	641608358
+	.long	656033
+	.long	3559881826
+	.long	641605650
+	.long	656040
+	.long	3551741672
+	.long	641602914
+	.long	656048
+	.long	3543607019
+	.long	641600150
+	.long	656055
+	.long	3535477923
+	.long	641597357
+	.long	656062
+	.long	3527354441
+	.long	641594537
+	.long	656069
+	.long	3519236627
+	.long	641591688
+	.long	656076
+	.long	3511124539
+	.long	641588811
+	.long	656083
+	.long	3503018232
+	.long	641585907
+	.long	656090
+	.long	3494917761
+	.long	641582975
+	.long	656097
+	.long	3486823183
+	.long	641580015
+	.long	656103
+	.long	3478734552
+	.long	641577027
+	.long	656110
+	.long	3470651923
+	.long	641574013
+	.long	656117
+	.long	3462575352
+	.long	641570970
+	.long	525052
+	.long	3454504893
+	.long	641567900
+	.long	656131
+	.long	3446440600
+	.long	641564804
+	.long	656138
+	.long	3438382529
+	.long	641561679
+	.long	656144
+	.long	3430330733
+	.long	641558528
+	.long	656151
+	.long	3422285266
+	.long	641555350
+	.long	525086
+	.long	3414246182
+	.long	641552145
+	.long	656165
+	.long	3406213535
+	.long	641548913
+	.long	656171
+	.long	3398187379
+	.long	641545655
+	.long	525106
+	.long	3390167766
+	.long	641542370
+	.long	656185
+	.long	3382154749
+	.long	641539058
+	.long	656191
+	.long	3374148382
+	.long	641535720
+	.long	656198
+	.long	3366148718
+	.long	641532356
+	.long	656204
+	.long	3358155809
+	.long	641528965
+	.long	656211
+	.long	3350169706
+	.long	641525549
+	.long	656217
+	.long	3342190464
+	.long	641522106
+	.long	525152
+	.long	3334218132
+	.long	641518637
+	.long	656230
+	.long	3326252764
+	.long	641515143
+	.long	656237
+	.long	3318294410
+	.long	641511623
+	.long	656243
+	.long	3310343123
+	.long	641508077
+	.long	656250
+	.long	3302398953
+	.long	641504505
+	.long	525184
+	.long	3294461951
+	.long	641500908
+	.long	656262
+	.long	3286532168
+	.long	641497286
+	.long	656269
+	.long	3278609654
+	.long	641493639
+	.long	525203
+	.long	3270694461
+	.long	641489966
+	.long	656281
+	.long	3262786637
+	.long	641486269
+	.long	656288
+	.long	3254886234
+	.long	641482546
+	.long	656294
+	.long	3246993301
+	.long	641478799
+	.long	525228
+	.long	3235168015
+	.long	645412055
+	.long	1576661
+	.long	3219427572
+	.long	2792880419
+	.long	1576710
+	.long	3203717894
+	.long	779599019
+	.long	1576758
+	.long	3188039367
+	.long	779583347
+	.long	1445734
+	.long	3172392378
+	.long	779567483
+	.long	1445782
+	.long	3156777306
+	.long	779551430
+	.long	1576901
+	.long	3141194529
+	.long	779535188
+	.long	1576948
+	.long	3125644421
+	.long	779518761
+	.long	1445922
+	.long	3110127353
+	.long	779502149
+	.long	1445968
+	.long	3094643691
+	.long	779485355
+	.long	1446013
+	.long	3079193799
+	.long	779468380
+	.long	1446058
+	.long	3063778036
+	.long	779451226
+	.long	1446103
+	.long	3048396759
+	.long	779433895
+	.long	1446147
+	.long	3033050318
+	.long	779416389
+	.long	1446190
+	.long	3017739064
+	.long	779398709
+	.long	1446233
+	.long	3002463340
+	.long	779380858
+	.long	1446276
+	.long	2987223487
+	.long	779362838
+	.long	1446318
+	.long	2972019844
+	.long	779344650
+	.long	1446360
+	.long	2956852743
+	.long	779326296
+	.long	1315329
+	.long	2941722514
+	.long	779307778
+	.long	1315370
+	.long	2926629482
+	.long	779289099
+	.long	1315410
+	.long	2911573970
+	.long	779270259
+	.long	1315450
+	.long	2896556296
+	.long	779251261
+	.long	1315489
+	.long	2881576773
+	.long	779232108
+	.long	1315528
+	.long	2866635712
+	.long	779212800
+	.long	1315566
+	.long	2851733419
+	.long	779193340
+	.long	1315604
+	.long	2836870197
+	.long	779173730
+	.long	1315641
+	.long	2822046343
+	.long	779153971
+	.long	1315678
+	.long	2807262153
+	.long	779134067
+	.long	1315714
+	.long	2792517916
+	.long	779114018
+	.long	1184678
+	.long	2777813919
+	.long	779093827
+	.long	1315785
+	.long	2763150444
+	.long	779073496
+	.long	1184748
+	.long	2748527770
+	.long	779053027
+	.long	1184782
+	.long	2733946171
+	.long	779032422
+	.long	1315888
+	.long	2719405917
+	.long	779011682
+	.long	1184849
+	.long	2704907275
+	.long	778990810
+	.long	1184882
+	.long	2690450506
+	.long	778969809
+	.long	1184915
+	.long	2676035869
+	.long	778948679
+	.long	1184946
+	.long	2661663618
+	.long	778927423
+	.long	1184978
+	.long	2647334003
+	.long	778906043
+	.long	1185008
+	.long	2633047270
+	.long	778884542
+	.long	1185038
+	.long	2618803660
+	.long	778862920
+	.long	1185068
+	.long	2604603412
+	.long	778841181
+	.long	1185097
+	.long	2590446759
+	.long	778819325
+	.long	1185126
+	.long	2576333930
+	.long	778797356
+	.long	1185154
+	.long	2562265151
+	.long	778775276
+	.long	1054110
+	.long	2548240644
+	.long	778753085
+	.long	1054137
+	.long	2534260626
+	.long	778730787
+	.long	1054164
+	.long	2520325310
+	.long	778708384
+	.long	1054190
+	.long	2506434905
+	.long	778685876
+	.long	1054216
+	.long	2492589616
+	.long	778663268
+	.long	1054241
+	.long	2478789645
+	.long	778640559
+	.long	1054265
+	.long	2465035188
+	.long	778617754
+	.long	1054289
+	.long	2451326438
+	.long	778594852
+	.long	1054313
+	.long	2437663584
+	.long	778571858
+	.long	923264
+	.long	2424046811
+	.long	778548772
+	.long	923287
+	.long	2410476300
+	.long	778525597
+	.long	923309
+	.long	2396952226
+	.long	778502334
+	.long	1054402
+	.long	2383474763
+	.long	778478986
+	.long	1054423
+	.long	2370044080
+	.long	778455555
+	.long	923372
+	.long	2356660340
+	.long	778432043
+	.long	923392
+	.long	2343323705
+	.long	778408451
+	.long	923412
+	.long	2330034332
+	.long	778384782
+	.long	923431
+	.long	2316792372
+	.long	778361038
+	.long	923449
+	.long	2297018657
+	.long	784898632
+	.long	3824977
+	.long	2270821006
+	.long	784802799
+	.long	3694042
+	.long	2244815558
+	.long	784706435
+	.long	3432027
+	.long	2219003345
+	.long	784609570
+	.long	3301076
+	.long	2193385337
+	.long	784512235
+	.long	3170118
+	.long	2167962441
+	.long	784414462
+	.long	3039152
+	.long	2142735506
+	.long	2915022712
+	.long	2777106
+	.long	2117705317
+	.long	901658232
+	.long	2646125
+	.long	2092872602
+	.long	901559323
+	.long	2515136
+	.long	2068238029
+	.long	901460095
+	.long	2384140
+	.long	2043802206
+	.long	901360577
+	.long	2253137
+	.long	2019565685
+	.long	901260798
+	.long	1991055
+	.long	1995528960
+	.long	901160787
+	.long	1860038
+	.long	1971692468
+	.long	901060570
+	.long	1729013
+	.long	1948056590
+	.long	900960176
+	.long	1597982
+	.long	1924621654
+	.long	900859633
+	.long	1466944
+	.long	1901387932
+	.long	900758967
+	.long	1335900
+	.long	1878355643
+	.long	900658204
+	.long	1204849
+	.long	1855524954
+	.long	900557371
+	.long	942719
+	.long	1832895980
+	.long	900456493
+	.long	811655
+	.long	1810468785
+	.long	900355596
+	.long	811657
+	.long	1788243384
+	.long	900254704
+	.long	942724
+	.long	1766219741
+	.long	900153842
+	.long	1073786
+	.long	1744397773
+	.long	900053033
+	.long	1204842
+	.long	1722777351
+	.long	899952301
+	.long	1335892
+	.long	1701358297
+	.long	899851668
+	.long	1335864
+	.long	1680140389
+	.long	899751158
+	.long	1597974
+	.long	1659123361
+	.long	899650792
+	.long	1597936
+	.long	1638306903
+	.long	899550592
+	.long	1728964
+	.long	1617690661
+	.long	899450579
+	.long	1859986
+	.long	1597274242
+	.long	899350773
+	.long	1991004
+	.long	1577057210
+	.long	899251195
+	.long	2122016
+	.long	1557039091
+	.long	899151864
+	.long	2253024
+	.long	1537219370
+	.long	899052799
+	.long	2252955
+	.long	1517597497
+	.long	898954019
+	.long	2383954
+	.long	1498172883
+	.long	898855543
+	.long	2514948
+	.long	1478944904
+	.long	898757387
+	.long	2645937
+	.long	1459912900
+	.long	898659570
+	.long	2645851
+	.long	1441076180
+	.long	898562108
+	.long	2776832
+	.long	1422434015
+	.long	898465016
+	.long	2776737
+	.long	1403985648
+	.long	898368312
+	.long	2907710
+	.long	1385730291
+	.long	898272010
+	.long	3038680
+	.long	1367667122
+	.long	898176125
+	.long	3169646
+	.long	1349795293
+	.long	898080672
+	.long	3169536
+	.long	1332113928
+	.long	897985665
+	.long	3169423
+	.long	1314622121
+	.long	897891116
+	.long	3300379
+	.long	1297318941
+	.long	897797040
+	.long	3431331
+	.long	1280203431
+	.long	897703448
+	.long	3562280
+	.long	1263274612
+	.long	897610352
+	.long	3562155
+	.long	1246531476
+	.long	897517765
+	.long	3562026
+	.long	1229972996
+	.long	897425698
+	.long	3561895
+	.long	1213598123
+	.long	897334161
+	.long	3561761
+	.long	1197405784
+	.long	897243165
+	.long	3692697
+	.long	1181394888
+	.long	897152719
+	.long	3823630
+	.long	1165564325
+	.long	897062834
+	.long	3823488
+	.long	1149912964
+	.long	896973518
+	.long	3823345
+	.long	1134439658
+	.long	896884781
+	.long	3954271
+	.long	1119143243
+	.long	896796629
+	.long	3954124
+	.long	1104022537
+	.long	896709072
+	.long	3953974
+	.long	1089076345
+	.long	896622117
+	.long	3953823
+	.long	1074303456
+	.long	3027242203
+	.long	4084742
+	.long	1059702644
+	.long	879672824
+	.long	4084587
+	.long	1045272673
+	.long	879587715
+	.long	4084431
+	.long	1031012292
+	.long	879503235
+	.long	4084273
+	.long	1009936937
+	.long	886340177
+	.long	30098696
+	.long	982418159
+	.long	886009926
+	.long	30490619
+	.long	955554688
+	.long	885684882
+	.long	30882525
+	.long	929336043
+	.long	885365109
+	.long	31143344
+	.long	903751629
+	.long	885050661
+	.long	31273079
+	.long	878790749
+	.long	884741581
+	.long	31533876
+	.long	854442631
+	.long	884437904
+	.long	31663593
+	.long	830696439
+	.long	884139658
+	.long	31662233
+	.long	807541294
+	.long	883846860
+	.long	31660870
+	.long	784966288
+	.long	883559520
+	.long	31659504
+	.long	762960502
+	.long	883277640
+	.long	31658140
+	.long	741513018
+	.long	883001217
+	.long	31525705
+	.long	720612932
+	.long	882730239
+	.long	31393273
+	.long	700249372
+	.long	882464688
+	.long	31260847
+	.long	680411503
+	.long	882204543
+	.long	31128427
+	.long	661088545
+	.long	881949773
+	.long	30864943
+	.long	642269778
+	.long	881700345
+	.long	30601468
+	.long	623944557
+	.long	881456221
+	.long	30338004
+	.long	606102316
+	.long	881217357
+	.long	30074550
+	.long	588732582
+	.long	880983706
+	.long	29811109
+	.long	571824979
+	.long	880755217
+	.long	29416609
+	.long	555369236
+	.long	880531836
+	.long	29153195
+	.long	539355195
+	.long	3011019938
+	.long	28758724
+	.long	523772815
+	.long	863322948
+	.long	28364269
+	.long	508612181
+	.long	863114534
+	.long	28100901
+	.long	493863504
+	.long	862910980
+	.long	27706478
+	.long	479517131
+	.long	862712219
+	.long	27181001
+	.long	465563544
+	.long	862518181
+	.long	26786613
+	.long	451993368
+	.long	862328796
+	.long	26392243
+	.long	438797369
+	.long	862143991
+	.long	25866819
+	.long	425966464
+	.long	861963691
+	.long	25472486
+	.long	413491715
+	.long	861787822
+	.long	25078172
+	.long	401364338
+	.long	861616307
+	.long	24683877
+	.long	389575701
+	.long	861449070
+	.long	24158529
+	.long	378117323
+	.long	861286033
+	.long	23764272
+	.long	366980883
+	.long	861127120
+	.long	23370035
+	.long	356158211
+	.long	860972252
+	.long	22844746
+	.long	345641295
+	.long	860821350
+	.long	22450548
+	.long	335422280
+	.long	860674338
+	.long	22056369
+	.long	325493466
+	.long	860531137
+	.long	21531138
+	.long	315847309
+	.long	860391669
+	.long	21136999
+	.long	306476418
+	.long	860255856
+	.long	20742879
+	.long	297373561
+	.long	860123623
+	.long	20217705
+	.long	288531657
+	.long	859994891
+	.long	19823623
+	.long	279943776
+	.long	859869586
+	.long	19298488
+	.long	271603143
+	.long	2990454063
+	.long	18904444
+	.long	263503130
+	.long	842851737
+	.long	18510418
+	.long	255637260
+	.long	842736260
+	.long	18116411
+	.long	247999202
+	.long	842623913
+	.long	17722422
+	.long	240582770
+	.long	842514623
+	.long	17328451
+	.long	233381922
+	.long	842408317
+	.long	16934497
+	.long	226390757
+	.long	842304927
+	.long	16540561
+	.long	219603515
+	.long	842204383
+	.long	16146642
+	.long	213014574
+	.long	842106616
+	.long	15752740
+	.long	206618446
+	.long	842011558
+	.long	15358855
+	.long	200409778
+	.long	841919145
+	.long	14964986
+	.long	194383348
+	.long	841829310
+	.long	14702206
+	.long	188534064
+	.long	841741989
+	.long	14308369
+	.long	182856960
+	.long	841657119
+	.long	13914548
+	.long	177347195
+	.long	841574639
+	.long	13520742
+	.long	172000051
+	.long	841494488
+	.long	13258024
+	.long	166810931
+	.long	841416606
+	.long	12864248
+	.long	161775354
+	.long	841340935
+	.long	12601558
+	.long	156888956
+	.long	841267417
+	.long	12207811
+	.long	149829803
+	.long	843461312
+	.long	92212991
+	.long	140900976
+	.long	843191730
+	.long	87359403
+	.long	132495893
+	.long	2973643863
+	.long	82768164
+	.long	124584801
+	.long	825920393
+	.long	78308195
+	.long	117139523
+	.long	825694275
+	.long	74110558
+	.long	110133392
+	.long	825481126
+	.long	70175245
+	.long	103541178
+	.long	825280244
+	.long	66371176
+	.long	97339022
+	.long	825090959
+	.long	62698341
+	.long	91504371
+	.long	824912635
+	.long	59287806
+	.long	86015917
+	.long	824744665
+	.long	56008491
+	.long	80853529
+	.long	824586474
+	.long	52860387
+	.long	75998201
+	.long	824437516
+	.long	49974561
+	.long	71431993
+	.long	824297271
+	.long	47088862
+	.long	67137973
+	.long	2954871679
+	.long	44465426
+	.long	63100170
+	.long	807263763
+	.long	41973175
+	.long	59303517
+	.long	807146808
+	.long	39612104
+	.long	55733811
+	.long	807036749
+	.long	37382206
+	.long	52377660
+	.long	806933189
+	.long	35152405
+	.long	49222443
+	.long	806835755
+	.long	33184839
+	.long	46256265
+	.long	806744092
+	.long	31348431
+	.long	43467921
+	.long	806657867
+	.long	29512103
+	.long	40846856
+	.long	806576762
+	.long	27806925
+	.long	38383129
+	.long	806500481
+	.long	26232891
+	.long	36067377
+	.long	806428741
+	.long	24658926
+	.size	rows, 5664
+
+	.section	".note.GNU-stack","",%progbits
