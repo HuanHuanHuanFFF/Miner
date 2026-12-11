@@ -1,0 +1,16 @@
+{
+  "stage": "host check, UBSan trap 0xc000001d in layer 12 before receipt",
+  "original_core": "a28f9d97ddc6eb6204854b8d1e779fec21b39f4a9772aea8821793f808949c6b",
+  "original_ir_driver": "5adfbed7db9ae85a545c37b22443e1300347e71e29368c33dbcdb833a136e3e7",
+  "table": "7cd180d586ac86d6872911c5c0441f04b0401aedc394f44c35c21297f5180997",
+  "fn": "tanh",
+  "word": "be980000",
+  "original_calculation": "int32_t u=(int32_t)(r->A*w+r->B);",
+  "A": 1875,
+  "B": 2182772502,
+  "raw_u": 1969387286,
+  "illegal_mathematical_product": -15755051008,
+  "magnitude_u": -178096362,
+  "legal_product": 1424818176,
+  "action": "use magnitude for shared tanh rows in both C and companion; rerun all six charts under sanitizer"
+}
