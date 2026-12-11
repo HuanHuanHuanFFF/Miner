@@ -1,0 +1,415 @@
+{
+  "started": "2026-12-11T21:10:28+0800",
+  "end": "2026-12-11T21:10:41+0800",
+  "seed": null,
+  "search_receipt_sha256": "fbea059b5efbc6e0bc474bab846df91bbe97c5353f212ef55c040b8b1198a0e6",
+  "sources": {
+    "emitter_sha256": "ce18536f8db878126fb75c1986f043719108c5775dbaa63c894bb4b78f9f971e",
+    "probe_c_sha256": "8f7d645437890d32b8eed6bc67b28addd7d83dcfd3d3c498b488896fa6668f5c",
+    "bank_data_c_sha256": "4cc09cf15f4e91c2bf7b4f075724bf53eb25c605112e13c7c8ba29dc49e3f0d8",
+    "companion_IR_sha256": "5c0a99bbd76f5dfa0e14f12154f9b616a554c4462d90c8ecbe1afd3c2c169195",
+    "previous_interpreter_sha256": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421",
+    "exact_template_sha256": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+    "header_sha256": "a87eb20f00a6261f17fdd575cb72bf5f19c78eca6515ac35e2c900a2269c56ca",
+    "public50_trace_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+    "official_kit": "5a32428ad4aa23bce737d50a738ace24ddeeed2e",
+    "public50_trace_repo_commit": "c7c132f4513e9b87575578536242d787c9d26813"
+  },
+  "host": {
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "gcc": "gcc (GCC) 13.1.0",
+    "llvm": [
+      20,
+      1,
+      8
+    ]
+  },
+  "actual_c_Host": {
+    "flat_sigmoid": {
+      "n": 8192,
+      "mismatch": 0,
+      "first": null,
+      "directed_outside": 9
+    },
+    "bank_sigmoid": {
+      "n": 8192,
+      "mismatch": 0,
+      "first": null,
+      "directed_outside": 9
+    },
+    "flat_tanh": {
+      "n": 16384,
+      "mismatch": 0,
+      "first": null,
+      "directed_outside": 12
+    },
+    "bank_tanh": {
+      "n": 16384,
+      "mismatch": 0,
+      "first": null,
+      "directed_outside": 12
+    },
+    "integral_exact": {
+      "n": 4096,
+      "mismatch": 0,
+      "first": null,
+      "directed_outside": 10
+    },
+    "integral_2mul_unsafe": {
+      "n": 4096,
+      "mismatch": 1314,
+      "first": [
+        "c0661131",
+        "3ce100ca",
+        "3ce100c9"
+      ],
+      "directed_outside": 10
+    }
+  },
+  "two_multiply_indexed_bytes_per_row": 20,
+  "exact_integral_fixed_row": {
+    "rounded_A_with_bias": 2930239461,
+    "slope_fraction_B": 2215895269,
+    "opt_C_magnitude": 230312,
+    "proven_quantized_mantissa_margin_ulp": "134784684559/8945551307440128",
+    "integer_slope": 3,
+    "s": 6,
+    "b": 32,
+    "offset_p": 178847,
+    "integer_linear": 921680,
+    "cheap_amp": -16,
+    "k": 18
+  },
+  "targets": {
+    "rv32im": {
+      "paths": {
+        "flat_sigmoid": {
+          "body": {
+            "n": 8192,
+            "min": 23,
+            "max": 23,
+            "mean": 23.0,
+            "hist": {
+              "23": 8192
+            }
+          },
+          "reject": {
+            "n": 9,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0,
+            "hist": {
+              "6": 9
+            }
+          }
+        },
+        "bank_sigmoid": {
+          "body": {
+            "n": 8192,
+            "min": 32,
+            "max": 32,
+            "mean": 32.0,
+            "hist": {
+              "32": 8192
+            }
+          },
+          "reject": {
+            "n": 9,
+            "min": 7,
+            "max": 18,
+            "mean": 10.333333333333334,
+            "hist": {
+              "7": 5,
+              "11": 2,
+              "18": 2
+            }
+          }
+        },
+        "flat_tanh": {
+          "body": {
+            "n": 16384,
+            "min": 28,
+            "max": 28,
+            "mean": 28.0,
+            "hist": {
+              "28": 16384
+            }
+          },
+          "reject": {
+            "n": 12,
+            "min": 8,
+            "max": 8,
+            "mean": 8.0,
+            "hist": {
+              "8": 12
+            }
+          }
+        },
+        "bank_tanh": {
+          "body": {
+            "n": 16384,
+            "min": 38,
+            "max": 38,
+            "mean": 38.0,
+            "hist": {
+              "38": 16384
+            }
+          },
+          "reject": {
+            "n": 12,
+            "min": 9,
+            "max": 21,
+            "mean": 13.0,
+            "hist": {
+              "9": 4,
+              "13": 6,
+              "21": 2
+            }
+          }
+        },
+        "integral_exact": {
+          "body": {
+            "n": 4096,
+            "min": 58,
+            "max": 58,
+            "mean": 58.0,
+            "hist": {
+              "58": 4096
+            }
+          },
+          "reject": {
+            "n": 10,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0,
+            "hist": {
+              "6": 10
+            }
+          }
+        },
+        "integral_2mul_unsafe": {
+          "body": {
+            "n": 4096,
+            "min": 25,
+            "max": 25,
+            "mean": 25.0,
+            "hist": {
+              "25": 4096
+            }
+          },
+          "reject": {
+            "n": 10,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0,
+            "hist": {
+              "6": 10
+            }
+          }
+        }
+      },
+      "ELF_sha256": "0853e0cde2a936d1725b67c07d9a88291d158fb6aed6f94b5bca1ccc37e9a843",
+      "assembly_sha256": "6f3463013a14aae1c72abdbf3dbaf251eb61b4a8e7a4715d6c9cd8237bde9731",
+      "sizes": {
+        ".text": 864,
+        ".rodata": 120
+      },
+      "relocations": {
+        "26": 2,
+        "27": 2
+      },
+      "static_low_mul_mnemonics": {
+        "flat_sigmoid": 2,
+        "bank_sigmoid": 3,
+        "flat_tanh": 2,
+        "bank_tanh": 3,
+        "integral_exact": 6,
+        "integral_2mul_unsafe": 2
+      }
+    },
+    "thumbv6m": {
+      "paths": {
+        "flat_sigmoid": {
+          "body": {
+            "n": 8192,
+            "min": 18,
+            "max": 18,
+            "mean": 18.0,
+            "hist": {
+              "18": 8192
+            }
+          },
+          "reject": {
+            "n": 9,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0,
+            "hist": {
+              "6": 9
+            }
+          }
+        },
+        "bank_sigmoid": {
+          "body": {
+            "n": 8192,
+            "min": 34,
+            "max": 34,
+            "mean": 34.0,
+            "hist": {
+              "34": 8192
+            }
+          },
+          "reject": {
+            "n": 9,
+            "min": 8,
+            "max": 19,
+            "mean": 11.333333333333334,
+            "hist": {
+              "8": 5,
+              "12": 2,
+              "19": 2
+            }
+          }
+        },
+        "flat_tanh": {
+          "body": {
+            "n": 16384,
+            "min": 24,
+            "max": 24,
+            "mean": 24.0,
+            "hist": {
+              "24": 16384
+            }
+          },
+          "reject": {
+            "n": 12,
+            "min": 9,
+            "max": 9,
+            "mean": 9.0,
+            "hist": {
+              "9": 12
+            }
+          }
+        },
+        "bank_tanh": {
+          "body": {
+            "n": 16384,
+            "min": 43,
+            "max": 43,
+            "mean": 43.0,
+            "hist": {
+              "43": 16384
+            }
+          },
+          "reject": {
+            "n": 12,
+            "min": 12,
+            "max": 24,
+            "mean": 16.0,
+            "hist": {
+              "12": 4,
+              "16": 6,
+              "24": 2
+            }
+          }
+        },
+        "integral_exact": {
+          "body": {
+            "n": 4096,
+            "min": 51,
+            "max": 52,
+            "mean": 51.70947265625,
+            "hist": {
+              "51": 1190,
+              "52": 2906
+            }
+          },
+          "reject": {
+            "n": 10,
+            "min": 7,
+            "max": 7,
+            "mean": 7.0,
+            "hist": {
+              "7": 10
+            }
+          }
+        },
+        "integral_2mul_unsafe": {
+          "body": {
+            "n": 4096,
+            "min": 22,
+            "max": 22,
+            "mean": 22.0,
+            "hist": {
+              "22": 4096
+            }
+          },
+          "reject": {
+            "n": 10,
+            "min": 6,
+            "max": 6,
+            "mean": 6.0,
+            "hist": {
+              "6": 10
+            }
+          }
+        }
+      },
+      "ELF_sha256": "ecac289cdfd92a34072f10e63d113434cc8afe7b8c2a1d417bec5e155d163b71",
+      "assembly_sha256": "0ded57bfe916f5b475cc8b65eeddecf86348380508e7dafb7e78850f832b88f8",
+      "sizes": {
+        ".text": 552,
+        ".rodata": 120
+      },
+      "relocations": {
+        "2": 2
+      },
+      "static_low_mul_mnemonics": {
+        "flat_sigmoid": 2,
+        "bank_sigmoid": 3,
+        "flat_tanh": 2,
+        "bank_tanh": 3,
+        "integral_exact": 8,
+        "integral_2mul_unsafe": 2
+      }
+    }
+  },
+  "budget": {
+    "scope": "optimistic contradictory all-central gifts; Hard/tail/exp fixed, no new score data",
+    "exact_domains_analytic_mass": {
+      "sigmoid+": {
+        "typical": 8.386054545747034e-05,
+        "wide": 1.2520032051282051e-05,
+        "uniform": 1.9073486328125e-06
+      },
+      "tanhmag": {
+        "typical": 0.0003281245909989794,
+        "wide": 2.5040064102564102e-05,
+        "uniform": 3.814697265625e-06
+      }
+    },
+    "models": {
+      "flat": {
+        "free_choice_instruction_ratio": 0.8619928168467641,
+        "free_choice_full_link_8KiB": 0.8015687603897882,
+        "paid_instruction_ratio": 0.8913972861079891,
+        "paid_full_link_8KiB": 0.8289120322999411
+      },
+      "bank": {
+        "free_choice_instruction_ratio": 0.9785061425081436,
+        "free_choice_full_link_8KiB": 0.909914723597375,
+        "paid_instruction_ratio": 1.0800653438245158,
+        "paid_full_link_8KiB": 1.0043548181252313
+      }
+    },
+    "literal_fixed_8192_tile_5_lanes_8_binades_b": 819200
+  },
+  "trace": {
+    "rows": 114812,
+    "raw_sha256": "e0a6d7c1a3faa4198266c6131054f5e99c789493afa5598f2a81f3f574ef278f",
+    "gzip_sha256": "e941f4a8cf9450dbdbc1e43aa682a9ecbf81a0405701b646e177af277d8527e3"
+  },
+  "scope": "proof-only C exports + companion ISA replay, no pinned C frontend/full verification/score."
+}
