@@ -1,0 +1,157 @@
+{
+  "start": "2026-12-12T06:58:57+08:00",
+  "finish": "2026-12-12T06:58:59+08:00",
+  "scope": "Only sigmoid now uses 8 ticks; same table size, same history, same compiler, same other two functions. No Hard/score inputs.",
+  "inputs": {
+    "radius.py": "598e001c8f1753199375e48747feffd0d3d92572d3e3556ce9f69d9f09b1fecc",
+    "machine.py": "567a38648313404b198d8f9389c9231d4ee53b9cb89f9d8562c10ffb189d6eb3",
+    "host.py": "33dea0c9ab7503e7144bab03455c9568077b38c2bb26fccc855c311732411763",
+    "bank.bin": "9edf6c378c9224d70fc347c7bdc30678dca9407ae8fcdb3b6d340acebc9a5808",
+    "price.json": "f5809e6910d5a3e2b370a0345b43b03ca17402543cea358d415c7388db64224a",
+    "target.u32le.gz": "71b7caabfc573fe1381ae834683fcd1f95fb303f5378d08261aceec96cf93523",
+    "radius.c": "a774893f98e881b19ac1a96a445e90d434a0ab59e9c4a15ba67bd1b10d17a9d0",
+    "radius.u32le.gz": "7bc7b68f2fa2d8e1af5872a11614f2d365934a2d433d4efe749382af16ccb380"
+  },
+  "helper": {
+    "common.py": "532800042611877a4fa3935d750454b5170f639db124972e6a352ec8dab6fd7d",
+    "trace.py": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421",
+    "forward.py": "c21cc5db28c9d9e816eaa796a68651fde808911ce29067876d1cb143e46351af"
+  },
+  "dev": {
+    "loader": {
+      "budget.py": "d8a1207bff986a337458e1c8b4e875bd3da15aa3a7620fffbc607d9e125e3fd6",
+      "screen.py": "ff87b2de7a5bdb5b77b6e05574c145dbb32a260d8703eb6119ff78c79875cb81"
+    },
+    "source": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+    "archive": "23fca8599904704734047723a341e658d65b3854d9b1a923ad7e14457e43c1df",
+    "trace": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d"
+  },
+  "cc": "gcc (GCC) 13.1.0",
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fsanitize=undefined",
+    "-fsanitize-undefined-trap-on-error",
+    "-shared"
+  ],
+  "sigmoid_grid": 9050,
+  "sigmoid_target_calls": 36200,
+  "full_hits": [
+    7282324,
+    7282904,
+    7864846,
+    7741549,
+    7338409,
+    7338409
+  ],
+  "cases": {
+    "rv32im-paired": {
+      "sizes": {
+        ".text": 416,
+        ".rodata": 5160
+      },
+      "counts": {
+        "35": 1129,
+        "34": 1141
+      },
+      "fees": {
+        "+": {
+          "hits": 57,
+          "cheaper": 0,
+          "old_total": 1664,
+          "new_total": 2408
+        },
+        "-": {
+          "hits": 62,
+          "cheaper": 0,
+          "old_total": 1873,
+          "new_total": 2230
+        }
+      },
+      "ir": "cb2cc96fac5ee83b0085e87de3aaa5640ab8f28fd84d47e3be1c911184f5c1b8",
+      "asm": "4983b129671d733e27e1d004ccc6a82d839e164e518af4783f76cbf02f9ae11a",
+      "elf": "3e24982d8a44b2fc6c8bda03ce11649c24d4edaa0f70b0c58d867074f593f0ec"
+    },
+    "rv32im-negative": {
+      "sizes": {
+        ".text": 352,
+        ".rodata": 3096
+      },
+      "counts": {
+        "27": 1141
+      },
+      "fees": {
+        "-": {
+          "hits": 62,
+          "cheaper": 62,
+          "old_total": 1873,
+          "new_total": 1780
+        }
+      },
+      "ir": "f49bd20ee51c37370bfd1199ec1f3566bb1a2b8c89e4719e47af43d17f1fc5fe",
+      "asm": "14e03fce4b051437481951471d0f843d0f3a0c8c7b5a7867e6633c92ce124ce5",
+      "elf": "7193018ca19871c6e5c391d9a8221510d0596ecf338085e7d070227c78426e4d"
+    },
+    "thumbv6m-paired": {
+      "sizes": {
+        ".text": 356,
+        ".rodata": 5160
+      },
+      "counts": {
+        "57": 1129,
+        "55": 1141
+      },
+      "fees": {
+        "+": {
+          "hits": 57,
+          "cheaper": 0,
+          "old_total": 2127,
+          "new_total": 3937
+        },
+        "-": {
+          "hits": 62,
+          "cheaper": 0,
+          "old_total": 2313,
+          "new_total": 3665
+        }
+      },
+      "ir": "ac09d2ad30cd6500f6b2cd609158a91f64bd7afceb03f3aa2ebdf9e21642a3fd",
+      "asm": "f0fd20fafdd4d209ea5add3d9be96be4a64e101c8599016f6b8d33d3e3ea9b8c",
+      "elf": "27a1e0bc2134b634cb536f8e6a90fee57134d09073dd1245044ab5695af2c7e2"
+    },
+    "thumbv6m-negative": {
+      "sizes": {
+        ".text": 320,
+        ".rodata": 3096
+      },
+      "counts": {
+        "49": 1141
+      },
+      "fees": {
+        "-": {
+          "hits": 62,
+          "cheaper": 0,
+          "old_total": 2313,
+          "new_total": 3277
+        }
+      },
+      "ir": "60e180ea54e6fb24d83c5ac3425769827aa4c67c0bdbbd6bf8258a3764533ea1",
+      "asm": "42d7f55479f3f065e91daa82ed001bc6428d9686cf7f7fd4943059442ead0508",
+      "elf": "acf4cfcd0f4f8dada806370c6aefa427ff3bd029e806439debf822196ede3632"
+    }
+  },
+  "ratio": {
+    "paired": {
+      "time": 1.2791436041702526,
+      "all_8KiB": 1.189478071181591,
+      "stacked": 1.320093291252191
+    },
+    "negative": {
+      "time": 1.2401003420532266,
+      "all_8KiB": 1.1531716674563246,
+      "stacked": 1.2648144091024847
+    }
+  }
+}

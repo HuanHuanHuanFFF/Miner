@@ -1,0 +1,333 @@
+	.syntax unified
+	.eabi_attribute	67, "2.09"
+	.cpu	cortex-m0plus
+	.eabi_attribute	6, 12
+	.eabi_attribute	7, 77
+	.eabi_attribute	8, 0
+	.eabi_attribute	9, 1
+	.eabi_attribute	34, 0
+	.eabi_attribute	17, 1
+	.eabi_attribute	20, 1
+	.eabi_attribute	21, 0
+	.eabi_attribute	23, 3
+	.eabi_attribute	24, 1
+	.eabi_attribute	25, 1
+	.eabi_attribute	38, 1
+	.eabi_attribute	14, 0
+	.file	"<string>"
+	.text
+	.globl	probe
+	.p2align	2
+	.type	probe,%function
+	.code	16
+	.thumb_func
+probe:
+	.fnstart
+	push	{r4, r5, r7, lr}
+	mov	r1, r0
+	movs	r2, #255
+	adds	r2, #128
+	lsrs	r3, r0, #23
+	movs	r0, #0
+	cmp	r3, r2
+	bne	.LBB0_3
+	uxth	r2, r1
+	ldr	r3, .LCPI0_0
+	adds	r2, r2, r3
+	movs	r3, #127
+	lsls	r3, r3, #3
+	lsrs	r4, r1, #13
+	ands	r4, r3
+	ldr	r3, .LCPI0_1
+	ldr	r1, [r3, r4]
+	sxth	r5, r1
+	muls	r5, r2, r5
+	adds	r3, r3, r4
+	ldr	r3, [r3, #4]
+	adds	r4, r5, r3
+	asrs	r5, r5, #16
+	uxtb	r3, r3
+	subs	r3, r3, r5
+	muls	r3, r2, r3
+	asrs	r2, r3, #8
+	adds	r2, r4, r2
+	lsls	r3, r2, #18
+	lsrs	r3, r3, #29
+	beq	.LBB0_3
+	lsrs	r0, r2, #14
+	adds	r0, r0, r1
+.LBB0_3:
+	pop	{r4, r5, r7, pc}
+	.p2align	2
+.LCPI0_0:
+	.long	4294934528
+.LCPI0_1:
+	.long	bank
+.Lfunc_end0:
+	.size	probe, .Lfunc_end0-probe
+	.cantunwind
+	.fnend
+
+	.type	bank,%object
+	.section	.rodata,"a",%progbits
+	.p2align	2, 0x0
+bank:
+	.long	1052353072
+	.long	2132895641
+	.long	1052287723
+	.long	1635835261
+	.long	1052156836
+	.long	2224749804
+	.long	1052091484
+	.long	1752044266
+	.long	1051960595
+	.long	2365108090
+	.long	1051895240
+	.long	1916380317
+	.long	1051764348
+	.long	2553235800
+	.long	1051698990
+	.long	2128114861
+	.long	1051633631
+	.long	1714652062
+	.long	1051502735
+	.long	2386498351
+	.long	1051437373
+	.long	1996096610
+	.long	1051372010
+	.long	1617083195
+	.long	1051241109
+	.long	2323127482
+	.long	1051175743
+	.long	1966642149
+	.long	1051110376
+	.long	1621281468
+	.long	1050979472
+	.long	2360701250
+	.long	1050914102
+	.long	2037347964
+	.long	1050848731
+	.long	1724862313
+	.long	1050717823
+	.long	2496901647
+	.long	1050652449
+	.long	2205914478
+	.long	1050587074
+	.long	1925543562
+	.long	1050521698
+	.long	1655706469
+	.long	1050390785
+	.long	2470062849
+	.long	1050325406
+	.long	2221064545
+	.long	1050260026
+	.long	1982356104
+	.long	1050194645
+	.long	1753857656
+	.long	1050063727
+	.long	2609231923
+	.long	1049998343
+	.long	2400932540
+	.long	1049932959
+	.long	2202590997
+	.long	1049867573
+	.long	2014161985
+	.long	1049802186
+	.long	1835552833
+	.long	1049736798
+	.long	1666686744
+	.long	1049605872
+	.long	2581246409
+	.long	1049540482
+	.long	2431640406
+	.long	1049475090
+	.long	2291568577
+	.long	1049409698
+	.long	2160924684
+	.long	1049344304
+	.long	2039667513
+	.long	1049278909
+	.long	1927708236
+	.long	1049213513
+	.long	1824974661
+	.long	1049148116
+	.long	1731394855
+	.long	1049082717
+	.long	1646914293
+	.long	1048951782
+	.long	2645171632
+	.long	1048886382
+	.long	2578629211
+	.long	1048820980
+	.long	2520976119
+	.long	1048755578
+	.long	2472110472
+	.long	1048690175
+	.long	2431980302
+	.long	1048624770
+	.long	2400534156
+	.long	1048559365
+	.long	2377672196
+	.long	1048493958
+	.long	2363359865
+	.long	0
+	.long	0
+	.long	1048281356
+	.long	2572616892
+	.long	1048150537
+	.long	2594385829
+	.long	1048019716
+	.long	2632697751
+	.long	1047954429
+	.long	1613682324
+	.long	1047823604
+	.long	1684695714
+	.long	1047692777
+	.long	1771869635
+	.long	1047561948
+	.long	1875078396
+	.long	1047431118
+	.long	1994181200
+	.long	1047300285
+	.long	2129087428
+	.long	1047169451
+	.long	2279641690
+	.long	1047038615
+	.long	2445738520
+	.long	1046907776
+	.long	2627273471
+	.long	1046842473
+	.long	1750336277
+	.long	1046711631
+	.long	1962340444
+	.long	1046580787
+	.long	2189410265
+	.long	1046449942
+	.long	2431412110
+	.long	1046384631
+	.long	1614504576
+	.long	1046253782
+	.long	1886055857
+	.long	1046122932
+	.long	2172194086
+	.long	1045992079
+	.long	2472837858
+	.long	1045926761
+	.long	1714100712
+	.long	1045795906
+	.long	2043354427
+	.long	1045665048
+	.long	2386779360
+	.long	1045599725
+	.long	1670490585
+	.long	1045468865
+	.long	2041863209
+	.long	1045338002
+	.long	2427079637
+	.long	1045272674
+	.long	1752258015
+	.long	1045141809
+	.long	2164775755
+	.long	1045010942
+	.long	2590801179
+	.long	1044945609
+	.long	1956488019
+	.long	1044814738
+	.long	2409215735
+	.long	1044749403
+	.long	1801364745
+	.long	1044618529
+	.long	2280365452
+	.long	1044553190
+	.long	1698599555
+	.long	1044422313
+	.long	2203466483
+	.long	1044356971
+	.long	1647366109
+	.long	1044226092
+	.long	2177682500
+	.long	1044160747
+	.long	1646850349
+	.long	1044029864
+	.long	2202255256
+	.long	1043964516
+	.long	1696300171
+	.long	1043833631
+	.long	2276372743
+	.long	1043768280
+	.long	1794910224
+	.long	1043637391
+	.long	2399301288
+	.long	1043572037
+	.long	1941951954
+	.long	1043441146
+	.long	2570252690
+	.long	1043375789
+	.long	2136643817
+	.long	1043310431
+	.long	1714758619
+	.long	1043179536
+	.long	2378248042
+	.long	1043114175
+	.long	1979554458
+	.long	1042983277
+	.long	2666055277
+	.long	1042917913
+	.long	2290194149
+	.long	1042852549
+	.long	1925592326
+	.long	1042721646
+	.long	2645952722
+	.long	1042656279
+	.long	2303655500
+	.long	1042590910
+	.long	1972389494
+	.long	1042525540
+	.long	1652052307
+	.long	1042394632
+	.long	2416317157
+	.long	1042329260
+	.long	2117583920
+	.long	1042263886
+	.long	1829542965
+	.long	1042132974
+	.long	2625853432
+	.long	1042067598
+	.long	2358916730
+	.long	1042002220
+	.long	2102425791
+	.long	1041936841
+	.long	1856282824
+	.long	1041871461
+	.long	1620407449
+	.long	1041740544
+	.long	2468462387
+	.long	1041675161
+	.long	2252900249
+	.long	1041609777
+	.long	2047368653
+	.long	1041544392
+	.long	1851789522
+	.long	1041479006
+	.long	1666085547
+	.long	1041348083
+	.long	2563921496
+	.long	1041282694
+	.long	2397754334
+	.long	1041217305
+	.long	2241217342
+	.long	1041151914
+	.long	2094268794
+	.long	1041086522
+	.long	1956817300
+	.long	1041021129
+	.long	1828789648
+	.long	1040955735
+	.long	1710112111
+	.long	1040824804
+	.long	2674454323
+	.long	1040759407
+	.long	2574276831
+	.size	bank, 1024
+
+	.section	".note.GNU-stack","",%progbits
