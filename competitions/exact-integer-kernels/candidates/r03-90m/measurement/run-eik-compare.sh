@@ -174,5 +174,11 @@ if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r04-4h/r
     "exp-canonical=$ROOT/competitions/exact-integer-kernels/candidates/r03-90m/exp-reformulation/integer-canonical-research-entry.c"
 fi
 
+R05="$ROOT/competitions/exact-integer-kernels/candidates/r05-resume"
+if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resume/single-load-exp/entry.c && -f "$R05/single-load-exp/profile.py" ]]; then
+  run_logged "$OUT_DIR/r05-path-profile.log" "$PYTHON" "$R05/single-load-exp/profile.py" \
+    "$BASE" "$OUT_DIR/candidate.c" "$OUT_DIR/r05-path-profile.json"
+fi
+
 cat "$OUT_DIR/compare.json"
 printf 'evidence_dir=%s\n' "$OUT_DIR"
