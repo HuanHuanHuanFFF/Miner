@@ -179,7 +179,7 @@ if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resu
   run_logged "$OUT_DIR/r05-path-profile.log" "$PYTHON" "$R05/single-load-exp/profile.py" \
     "$BASE" "$OUT_DIR/candidate.c" "$OUT_DIR/r05-path-profile.json"
 fi
-if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resume/wide-rank/entry*.c && -f "$R04/measurement/profile_targets.py" ]]; then
+if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resume/wide-rank/entry*.c || "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resume/tiny-exp-carry/entry.c ]] && [[ -f "$R04/measurement/profile_targets.py" ]]; then
   run_logged "$OUT_DIR/r05-wide-profile.log" "$PYTHON" "$R04/measurement/profile_targets.py" \
     "$OUT_DIR/r05-wide-profile.json" "base=$BASE" "wide=$OUT_DIR/candidate.c"
 fi
