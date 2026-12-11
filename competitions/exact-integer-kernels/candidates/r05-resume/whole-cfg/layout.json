@@ -1,0 +1,827 @@
+{
+  "machine_host": {
+    "scope": "Windows x86-64 GCC from actual C, not target-side register allocation",
+    "compiler": "gcc (GCC) 13.1.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-ftrivial-auto-var-init=zero"
+    ],
+    "selectors": {
+      "0": {
+        "base": {
+          "gimple": {
+            "t_pd2": {
+              "basic_blocks": 7,
+              "phis": 3,
+              "forwards_to": []
+            },
+            "t_exp_res": {
+              "basic_blocks": 6,
+              "phis": 6,
+              "forwards_to": []
+            },
+            "t_mt.isra": {
+              "basic_blocks": 4,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "t_drj": {
+              "basic_blocks": 17,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 132,
+              "phis": 73,
+              "forwards_to": []
+            },
+            "eik_tanh": {
+              "basic_blocks": 77,
+              "phis": 20,
+              "forwards_to": []
+            },
+            "eik_exp": {
+              "basic_blocks": 81,
+              "phis": 45,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "t_pd2": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_exp_res": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_mt.isra.0": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_drj": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_mn.constprop.0",
+                "t_exp_res"
+              ]
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%r14",
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                48
+              ],
+              "calls": [
+                "t_mt.isra.0",
+                "t_exp_res",
+                "t_mt.isra.0",
+                "t_mt.isra.0",
+                "t_mt.isra.0",
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_mn.constprop.0",
+                "t_drj"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%r14",
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                48
+              ],
+              "calls": [
+                "t_mt.isra.0",
+                "t_pd2",
+                "t_mt.isra.0",
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "eik_exp": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_exp_res"
+              ]
+            }
+          }
+        },
+        "prune": {
+          "gimple": {
+            "t_pd2": {
+              "basic_blocks": 7,
+              "phis": 3,
+              "forwards_to": []
+            },
+            "t_exp_res": {
+              "basic_blocks": 5,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "t_mt.isra": {
+              "basic_blocks": 4,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "t_drj": {
+              "basic_blocks": 17,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 96,
+              "phis": 6,
+              "forwards_to": []
+            },
+            "eik_tanh": {
+              "basic_blocks": 59,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "eik_exp": {
+              "basic_blocks": 58,
+              "phis": 17,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "t_pd2": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_exp_res": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_mt.isra.0": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_drj": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_mn.constprop.0",
+                "t_exp_res"
+              ]
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                56
+              ],
+              "calls": [
+                "t_mt.isra.0",
+                "t_mt.isra.0",
+                "t_mt.isra.0",
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_mn.constprop.0",
+                "t_drj"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                56
+              ],
+              "calls": [
+                "t_mt.isra.0",
+                "t_pd2",
+                "t_mt.isra.0",
+                "t_pd2"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "eik_exp": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_exp_res",
+                "t_exp_res"
+              ]
+            }
+          }
+        },
+        "cfg": {
+          "gimple": {
+            "t_pd2": {
+              "basic_blocks": 7,
+              "phis": 3,
+              "forwards_to": []
+            },
+            "t_exp_res": {
+              "basic_blocks": 5,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "cfg_t_finish": {
+              "basic_blocks": 12,
+              "phis": 4,
+              "forwards_to": []
+            },
+            "t_drj": {
+              "basic_blocks": 17,
+              "phis": 5,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 96,
+              "phis": 6,
+              "forwards_to": [
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish"
+              ]
+            },
+            "eik_tanh": {
+              "basic_blocks": 59,
+              "phis": 5,
+              "forwards_to": [
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish",
+                "cfg_t_finish"
+              ]
+            },
+            "eik_exp": {
+              "basic_blocks": 58,
+              "phis": 17,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "t_pd2": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_exp_res": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "cfg_t_finish": {
+              "save_registers": [
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "t_drj": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_mn.constprop.0",
+                "t_exp_res"
+              ]
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "cfg_t_finish",
+                "t_mn.constprop.0",
+                "cfg_t_finish",
+                "t_drj"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                32
+              ],
+              "calls": [
+                "t_pd2",
+                "t_pd2"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "cfg_t_finish"
+              ]
+            },
+            "eik_exp": {
+              "save_registers": [
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "t_exp_res"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "t_exp_res",
+                "t_exp_res"
+              ]
+            }
+          }
+        }
+      },
+      "1": {
+        "base": {
+          "gimple": {
+            "eik_exp_r": {
+              "basic_blocks": 93,
+              "phis": 63,
+              "forwards_to": []
+            },
+            "th_sdecb_r": {
+              "basic_blocks": 4,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 80,
+              "phis": 47,
+              "forwards_to": [
+                "th_sdecb_r",
+                "th_sdecb_r"
+              ]
+            },
+            "eik_tanh": {
+              "basic_blocks": 42,
+              "phis": 12,
+              "forwards_to": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "basic_blocks": 1,
+              "phis": 0,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "eik_exp_r": {
+              "save_registers": [
+                "%r14",
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 2,
+              "other_symbol_jumps": []
+            },
+            "th_sdecb_r": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 1,
+              "other_symbol_jumps": []
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "eik_exp_r"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                32
+              ],
+              "calls": [
+                "eik_exp_r"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "save_registers": [],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "eik_exp_r"
+              ]
+            }
+          }
+        },
+        "prune": {
+          "gimple": {
+            "th_sdecb_r": {
+              "basic_blocks": 4,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "eik_exp_r": {
+              "basic_blocks": 81,
+              "phis": 27,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 74,
+              "phis": 30,
+              "forwards_to": [
+                "th_sdecb_r",
+                "th_sdecb_r"
+              ]
+            },
+            "eik_tanh": {
+              "basic_blocks": 40,
+              "phis": 12,
+              "forwards_to": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "basic_blocks": 1,
+              "phis": 0,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "th_sdecb_r": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 1,
+              "other_symbol_jumps": []
+            },
+            "eik_exp_r": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 1,
+              "other_symbol_jumps": []
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                40
+              ],
+              "calls": [
+                "eik_exp_r"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "save_registers": [],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "eik_exp_r"
+              ]
+            }
+          }
+        },
+        "cfg": {
+          "gimple": {
+            "cfg_r_sig_excore": {
+              "basic_blocks": 5,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "th_sdecb_r": {
+              "basic_blocks": 4,
+              "phis": 1,
+              "forwards_to": []
+            },
+            "eik_exp_r": {
+              "basic_blocks": 81,
+              "phis": 27,
+              "forwards_to": []
+            },
+            "eik_sigmoid": {
+              "basic_blocks": 68,
+              "phis": 22,
+              "forwards_to": [
+                "th_sdecb_r",
+                "th_sdecb_r",
+                "cfg_r_sig_excore",
+                "cfg_r_sig_excore"
+              ]
+            },
+            "eik_tanh": {
+              "basic_blocks": 40,
+              "phis": 12,
+              "forwards_to": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "basic_blocks": 1,
+              "phis": 0,
+              "forwards_to": []
+            }
+          },
+          "machine": {
+            "cfg_r_sig_excore": {
+              "save_registers": [
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": []
+            },
+            "th_sdecb_r": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 1,
+              "other_symbol_jumps": []
+            },
+            "eik_exp_r": {
+              "save_registers": [
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 1,
+              "other_symbol_jumps": []
+            },
+            "eik_sigmoid": {
+              "save_registers": [
+                "%r13",
+                "%r12",
+                "%rbp",
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [
+                56
+              ],
+              "calls": [
+                "cfg_r_sig_excore",
+                "eik_exp_r",
+                "cfg_r_sig_excore"
+              ],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_tanh": {
+              "save_registers": [
+                "%rdi",
+                "%rsi",
+                "%rbx"
+              ],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "th_sdecb_r"
+              ]
+            },
+            "eik_exp": {
+              "save_registers": [],
+              "stackalloc_bytes": [],
+              "calls": [],
+              "unsigned_divisions": 0,
+              "other_symbol_jumps": [
+                "eik_exp_r"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "source_sha256": {
+      "base": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+      "prune": "3eff49e9588d1e292c3d424865e9972bbeceb07a2300088da556fd4dee4a3d0b",
+      "cfg": "b3bf66143646b28f79499b1ad748a264bb65c3e3eb1b739ca4eb3d1c79ba52bf"
+    }
+  },
+  "abi_probe": {
+    "scope": "ABI-only replayable skeleton, not the #50 or candidate target C layout",
+    "llvm": [
+      20,
+      1,
+      8
+    ],
+    "record": {
+      "rv32im": {
+        "file": "abi-rv32im.s",
+        "sha256": "6c326df7d3480eba4bdb54c43dcacfb1fa390da63e54091c2738fd8f1ca56526"
+      },
+      "thumbv6m": {
+        "file": "abi-thumbv6m.s",
+        "sha256": "525f51bae73e2645305ece0e957479e75e87ca7f97b657205a306ba4921df20a"
+      }
+    }
+  }
+}

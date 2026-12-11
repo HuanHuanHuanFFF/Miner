@@ -35,11 +35,12 @@ def sha(p):
 
 
 def typical_mass(fn, sign, exponent):
-    sd = 1 if fn == "tanh" else 3
-    a = math.ldexp(1.0, exponent) / (sd * math.sqrt(2))
-    return (math.erfc(a) - math.erfc(2 * a)) * (
-        (0.9 if sign else 0.1) if fn == "exp" else 0.5
-    )
+    def abs_mass(sd):
+        a = math.ldexp(1.0, exponent) / (sd * math.sqrt(2))
+        return math.erfc(a) - math.erfc(2 * a)
+    if fn == "exp":
+        return (0.9 if sign else 0.1) * abs_mass(3)
+    return 0.5 * (0.8 * abs_mass(3) + 0.2 * abs_mass(1))
 
 
 def terms_for(t):

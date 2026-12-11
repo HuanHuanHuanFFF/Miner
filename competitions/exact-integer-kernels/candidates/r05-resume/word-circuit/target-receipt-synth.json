@@ -1,0 +1,3592 @@
+{
+  "source_sha256": "d092dd847109c67961cce40370ca78a466835f0a7170fd242393964187532bf2",
+  "seed": null,
+  "proof": {
+    "tanh_positive_cuts": [
+      "39b89ba3",
+      "3a27ba3b",
+      "3a46dce7",
+      "3a5e773a",
+      "3a71e7a6"
+    ],
+    "tanh_pair_end_exclusive": "3a27ba3b",
+    "tanh_tree_end_exclusive": "3a800000",
+    "tanh_edges_separate_for_proof_only": [
+      [
+        "3a000000",
+        1
+      ]
+    ],
+    "sigmoid_active_exponents": [
+      -24,
+      -12
+    ]
+  },
+  "llvmlite": "0.47.0",
+  "llvm": [
+    20,
+    1,
+    8
+  ],
+  "source_route": "same expression/branch nodes emit C and IR; LLVM O2 then actual ELF; not pinned C frontend",
+  "count_route": "strict leaf interpreter + Thumb SXTH/SXTB/UXTH/UXTB; entry through return incl dispatch/literals; no fallback",
+  "interpreter_sha256": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421",
+  "#50_exploratory_profile_sha256": "8f42fea108b0c5e331641f23fa2395d4bd4199c1cb063fa41a701e6d86c27754",
+  "grid": "three fixed offsets in each of 128 strata per signed exponent -31..8; cuts\u00b11; specials",
+  "extra_grid_words": 30771,
+  "targets": {
+    "rv32im": {
+      "wc_tanh_max_hit_first": {
+        "elf_sha256": "26ccc6f1458e14023792a8e8245a44c3324e1e4bd4717b2e70ca592c8a671d33",
+        "sections_for_full_probe_object": {
+          ".text": 372
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 9,
+          "mean": 9.0,
+          "max": 9,
+          "histogram": {
+            "9": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 12,
+          "mean": 12.0,
+          "max": 12,
+          "histogram": {
+            "12": 19244
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 12,
+          "mean": 12.0,
+          "max": 12,
+          "histogram": {
+            "12": 1425
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 12,
+          "mean": 12.0,
+          "max": 12,
+          "histogram": {
+            "12": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 922
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 15,
+            "mean": 17.65326633165829,
+            "max": 21,
+            "histogram": {
+              "15": 111,
+              "21": 88
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 7,
+            "mean": 7.690104166666667,
+            "max": 21,
+            "histogram": {
+              "7": 2873,
+              "15": 111,
+              "21": 88
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 7,
+            "mean": 7.0,
+            "max": 7,
+            "histogram": {
+              "7": 2873
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -9,
+            "mean": -5.653266331658291,
+            "max": -3,
+            "histogram": {
+              "-9": 88,
+              "-3": 111
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -9,
+            "mean": 4.309895833333333,
+            "max": 5,
+            "histogram": {
+              "-9": 88,
+              "-3": 111,
+              "5": 2873
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 2873
+            }
+          }
+        }
+      },
+      "wc_tanh_wide_proxy_first": {
+        "elf_sha256": "26ccc6f1458e14023792a8e8245a44c3324e1e4bd4717b2e70ca592c8a671d33",
+        "sections_for_full_probe_object": {
+          ".text": 372
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 9,
+          "mean": 9.0,
+          "max": 9,
+          "histogram": {
+            "9": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 5,
+          "mean": 5.717886094367075,
+          "max": 18,
+          "histogram": {
+            "5": 17819,
+            "12": 785,
+            "18": 640
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 12,
+          "mean": 14.694736842105263,
+          "max": 18,
+          "histogram": {
+            "12": 785,
+            "18": 640
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 5,
+          "mean": 5.0,
+          "max": 5,
+          "histogram": {
+            "5": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 12,
+            "mean": 16.164859002169198,
+            "max": 18,
+            "histogram": {
+              "12": 282,
+              "18": 640
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 15,
+            "mean": 17.65326633165829,
+            "max": 21,
+            "histogram": {
+              "15": 111,
+              "21": 88
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 7,
+            "mean": 7.690104166666667,
+            "max": 21,
+            "histogram": {
+              "7": 2873,
+              "15": 111,
+              "21": 88
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 7,
+            "mean": 7.0,
+            "max": 7,
+            "histogram": {
+              "7": 2873
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -3,
+            "mean": -3.0,
+            "max": -3,
+            "histogram": {
+              "-3": 199
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -3,
+            "mean": -2.0647786458333335,
+            "max": -2,
+            "histogram": {
+              "-3": 199,
+              "-2": 2873
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": -2,
+            "mean": -2.0,
+            "max": -2,
+            "histogram": {
+              "-2": 2873
+            }
+          }
+        }
+      },
+      "wc_tanh_ten_instruction_prefix_first": {
+        "elf_sha256": "26ccc6f1458e14023792a8e8245a44c3324e1e4bd4717b2e70ca592c8a671d33",
+        "sections_for_full_probe_object": {
+          ".text": 372
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 16,
+          "mean": 16.0,
+          "max": 16,
+          "histogram": {
+            "16": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 9,
+          "mean": 9.135730617335273,
+          "max": 16,
+          "histogram": {
+            "9": 18826,
+            "15": 314,
+            "16": 104
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 9,
+          "mean": 10.832982456140352,
+          "max": 16,
+          "histogram": {
+            "9": 1007,
+            "15": 314,
+            "16": 104
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 9,
+          "mean": 9.0,
+          "max": 9,
+          "histogram": {
+            "9": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 9,
+            "mean": 11.832971800433839,
+            "max": 16,
+            "histogram": {
+              "9": 504,
+              "15": 314,
+              "16": 104
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 15,
+            "mean": 17.65326633165829,
+            "max": 21,
+            "histogram": {
+              "15": 111,
+              "21": 88
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 7,
+            "mean": 7.690104166666667,
+            "max": 21,
+            "histogram": {
+              "7": 2873,
+              "15": 111,
+              "21": 88
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 7,
+            "mean": 7.0,
+            "max": 7,
+            "histogram": {
+              "7": 2873
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -12,
+            "mean": -6.834170854271357,
+            "max": -5,
+            "histogram": {
+              "-12": 30,
+              "-6": 155,
+              "-5": 14
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -12,
+            "mean": 1.427734375,
+            "max": 2,
+            "histogram": {
+              "-12": 30,
+              "-6": 155,
+              "-5": 14,
+              "2": 2873
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 2,
+            "mean": 2.0,
+            "max": 2,
+            "histogram": {
+              "2": 2873
+            }
+          }
+        }
+      }
+    },
+    "thumbv6m": {
+      "wc_tanh_max_hit_first": {
+        "elf_sha256": "1a84e195ff58cb0ce710c38b061eb1073fc82bacba19dd0223697bdb7b85de94",
+        "sections_for_full_probe_object": {
+          ".text": 260
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 10,
+          "mean": 10.0,
+          "max": 10,
+          "histogram": {
+            "10": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 11,
+          "mean": 11.074049054250676,
+          "max": 12,
+          "histogram": {
+            "11": 17819,
+            "12": 1425
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 12,
+          "mean": 12.0,
+          "max": 12,
+          "histogram": {
+            "12": 1425
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 11,
+          "mean": 11.0,
+          "max": 11,
+          "histogram": {
+            "11": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 11,
+            "mean": 11.0,
+            "max": 11,
+            "histogram": {
+              "11": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 922
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 19,
+            "mean": 24.467336683417084,
+            "max": 31,
+            "histogram": {
+              "19": 71,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 10,
+            "mean": 11.104166666666666,
+            "max": 31,
+            "histogram": {
+              "10": 2816,
+              "19": 128,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 10,
+            "mean": 10.178558997563522,
+            "max": 19,
+            "histogram": {
+              "10": 2816,
+              "19": 57
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -19,
+            "mean": -12.467336683417086,
+            "max": -7,
+            "histogram": {
+              "-19": 16,
+              "-15": 112,
+              "-7": 71
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -19,
+            "mean": -0.039388020833333336,
+            "max": 1,
+            "histogram": {
+              "-19": 16,
+              "-15": 112,
+              "-8": 57,
+              "-7": 71,
+              "1": 2816
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": -8,
+            "mean": 0.8214410024364776,
+            "max": 1,
+            "histogram": {
+              "-8": 57,
+              "1": 2816
+            }
+          }
+        }
+      },
+      "wc_tanh_wide_proxy_first": {
+        "elf_sha256": "1a84e195ff58cb0ce710c38b061eb1073fc82bacba19dd0223697bdb7b85de94",
+        "sections_for_full_probe_object": {
+          ".text": 260
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 10,
+          "mean": 10.0,
+          "max": 10,
+          "histogram": {
+            "10": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 5,
+          "mean": 5.717886094367075,
+          "max": 18,
+          "histogram": {
+            "5": 17819,
+            "12": 785,
+            "18": 640
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 12,
+          "mean": 14.694736842105263,
+          "max": 18,
+          "histogram": {
+            "12": 785,
+            "18": 640
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 5,
+          "mean": 5.0,
+          "max": 5,
+          "histogram": {
+            "5": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 12,
+            "mean": 12.0,
+            "max": 12,
+            "histogram": {
+              "12": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 5,
+            "mean": 5.0,
+            "max": 5,
+            "histogram": {
+              "5": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 12,
+            "mean": 16.164859002169198,
+            "max": 18,
+            "histogram": {
+              "12": 282,
+              "18": 640
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 10,
+            "mean": 10.0,
+            "max": 10,
+            "histogram": {
+              "10": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 19,
+            "mean": 24.467336683417084,
+            "max": 31,
+            "histogram": {
+              "19": 71,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 10,
+            "mean": 11.104166666666666,
+            "max": 31,
+            "histogram": {
+              "10": 2816,
+              "19": 128,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 10,
+            "mean": 10.178558997563522,
+            "max": 19,
+            "histogram": {
+              "10": 2816,
+              "19": 57
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -19,
+            "mean": -9.814070351758794,
+            "max": -7,
+            "histogram": {
+              "-19": 16,
+              "-15": 24,
+              "-9": 88,
+              "-7": 71
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -19,
+            "mean": -5.478841145833333,
+            "max": -5,
+            "histogram": {
+              "-19": 16,
+              "-15": 24,
+              "-14": 57,
+              "-9": 88,
+              "-7": 71,
+              "-5": 2816
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": -14,
+            "mean": -5.178558997563522,
+            "max": -5,
+            "histogram": {
+              "-14": 57,
+              "-5": 2816
+            }
+          }
+        }
+      },
+      "wc_tanh_ten_instruction_prefix_first": {
+        "elf_sha256": "1a84e195ff58cb0ce710c38b061eb1073fc82bacba19dd0223697bdb7b85de94",
+        "sections_for_full_probe_object": {
+          ".text": 260
+        },
+        "text_relocations": {},
+        "miss": {
+          "n": 17798,
+          "min": 16,
+          "mean": 16.0,
+          "max": 16,
+          "histogram": {
+            "16": 17798
+          }
+        },
+        "hit": {
+          "n": 19244,
+          "min": 8,
+          "mean": 8.204375389731865,
+          "max": 15,
+          "histogram": {
+            "8": 17819,
+            "9": 1007,
+            "15": 418
+          }
+        },
+        "active": {
+          "n": 1425,
+          "min": 9,
+          "mean": 10.76,
+          "max": 15,
+          "histogram": {
+            "9": 1007,
+            "15": 418
+          }
+        },
+        "tiny_or_identity": {
+          "n": 17819,
+          "min": 8,
+          "mean": 8.0,
+          "max": 8,
+          "histogram": {
+            "8": 17819
+          }
+        },
+        "exponents": {
+          "-127:tiny_or_identity": {
+            "n": 8,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 8
+            }
+          },
+          "-126:tiny_or_identity": {
+            "n": 130,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 130
+            }
+          },
+          "-100:tiny_or_identity": {
+            "n": 128,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 128
+            }
+          },
+          "-64:tiny_or_identity": {
+            "n": 128,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 128
+            }
+          },
+          "-31:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-30:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-29:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-28:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-27:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-26:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-25:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-24:tiny_or_identity": {
+            "n": 898,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 898
+            }
+          },
+          "-23:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-22:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-21:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-20:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-19:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-18:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-17:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-16:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-15:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-14:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-13:tiny_or_identity": {
+            "n": 896,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 896
+            }
+          },
+          "-12:active": {
+            "n": 503,
+            "min": 9,
+            "mean": 9.0,
+            "max": 9,
+            "histogram": {
+              "9": 503
+            }
+          },
+          "-12:tiny_or_identity": {
+            "n": 399,
+            "min": 8,
+            "mean": 8.0,
+            "max": 8,
+            "histogram": {
+              "8": 399
+            }
+          },
+          "-11:active": {
+            "n": 922,
+            "min": 9,
+            "mean": 11.720173535791757,
+            "max": 15,
+            "histogram": {
+              "9": 504,
+              "15": 418
+            }
+          },
+          "-10:miss": {
+            "n": 898,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 898
+            }
+          },
+          "-9:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-8:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-7:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-6:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-5:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-4:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-3:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-2:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "-1:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "0:miss": {
+            "n": 895,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 895
+            }
+          },
+          "1:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "2:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "3:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "4:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "5:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "6:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "7:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "8:miss": {
+            "n": 896,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 896
+            }
+          },
+          "9:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "16:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "32:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "64:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "126:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "127:miss": {
+            "n": 128,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 128
+            }
+          },
+          "128:miss": {
+            "n": 5,
+            "min": 16,
+            "mean": 16.0,
+            "max": 16,
+            "histogram": {
+              "16": 5
+            }
+          }
+        },
+        "#50_same_word_counts": {
+          "active": {
+            "n": 199,
+            "min": 19,
+            "mean": 24.467336683417084,
+            "max": 31,
+            "histogram": {
+              "19": 71,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": 10,
+            "mean": 11.104166666666666,
+            "max": 31,
+            "histogram": {
+              "10": 2816,
+              "19": 128,
+              "27": 112,
+              "31": 16
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": 10,
+            "mean": 10.178558997563522,
+            "max": 19,
+            "histogram": {
+              "10": 2816,
+              "19": 57
+            }
+          }
+        },
+        "delta_vs_older_pinned_#50": {
+          "active": {
+            "n": 199,
+            "min": -22,
+            "mean": -13.71859296482412,
+            "max": -10,
+            "histogram": {
+              "-22": 16,
+              "-18": 54,
+              "-12": 58,
+              "-10": 71
+            }
+          },
+          "hit": {
+            "n": 3072,
+            "min": -22,
+            "mean": -2.9261067708333335,
+            "max": -2,
+            "histogram": {
+              "-22": 16,
+              "-18": 54,
+              "-12": 58,
+              "-11": 57,
+              "-10": 71,
+              "-2": 2816
+            }
+          },
+          "tiny_or_identity": {
+            "n": 2873,
+            "min": -11,
+            "mean": -2.1785589975635227,
+            "max": -2,
+            "histogram": {
+              "-11": 57,
+              "-2": 2816
+            }
+          }
+        }
+      }
+    }
+  },
+  "cost_gate": {
+    "wc_tanh_max_hit_first": {
+      "rv32im": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "thumbv6m": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "both_targets_at_most_10_on_hits": false
+    },
+    "wc_tanh_wide_proxy_first": {
+      "rv32im": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "thumbv6m": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "both_targets_at_most_10_on_hits": false
+    },
+    "wc_tanh_ten_instruction_prefix_first": {
+      "rv32im": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "thumbv6m": {
+        "all_observed_hits_at_most_10": false,
+        "active_hits_at_most_10": false,
+        "nominal_wide_fraction": 0.525
+      },
+      "both_targets_at_most_10_on_hits": false
+    }
+  },
+  "raw_trace_rows": 222252,
+  "raw_trace_uncompressed_sha256": "e56e13e10c36bb89d46f611ac9c1c73b2d3c9e62b2ade3301b6e9f3c81ce080a"
+}

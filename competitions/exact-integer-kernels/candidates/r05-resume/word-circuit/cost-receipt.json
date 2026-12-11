@@ -1,0 +1,138 @@
+{
+  "seed": null,
+  "goal_strictly_below": 6.557081889669365,
+  "meaning": "conditional algebra on instruction means, not measured score or universal lower bound",
+  "coverage": {
+    "tanh_wide_nominal": 0.525,
+    "sigmoid_wide_nominal": 0.5,
+    "tanh_typical_mass_if_normal_sigma_1": 0.0007791840175610819,
+    "sigmoid_typical_mass_if_normal_sigma_3": 0.0001298640229948044,
+    "exp_coverage": 0
+  },
+  "break_even_assumption": "Transfer observed hit deltas to uniform-exponent/mantissa Wide and leave miss cost the same except additive dispatch; not measured",
+  "break_even": {
+    "wc_tanh_pair": {
+      "rv32im": {
+        "nominal_wide_fraction": 0.5077592700719833,
+        "matching_exploratory_words": 2984,
+        "probe_minus_older_pinned_50_hit_instructions": 3.702412868632708,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": -3.819136331845143,
+        "probe_miss_instructions_including_sentinel_return": 11.0
+      },
+      "thumbv6m": {
+        "nominal_wide_fraction": 0.5077592700719833,
+        "matching_exploratory_words": 2984,
+        "probe_minus_older_pinned_50_hit_instructions": -2.598190348525469,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 2.68010173613282,
+        "probe_miss_instructions_including_sentinel_return": 11.0
+      }
+    },
+    "wc_tanh_ten_instruction_prefix_first": {
+      "rv32im": {
+        "nominal_wide_fraction": 0.525,
+        "matching_exploratory_words": 3072,
+        "probe_minus_older_pinned_50_hit_instructions": 1.427734375,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": -1.5780222039473686,
+        "probe_miss_instructions_including_sentinel_return": 16.0
+      },
+      "thumbv6m": {
+        "nominal_wide_fraction": 0.525,
+        "matching_exploratory_words": 3072,
+        "probe_minus_older_pinned_50_hit_instructions": -2.9261067708333335,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 3.2341180098684212,
+        "probe_miss_instructions_including_sentinel_return": 16.0
+      }
+    },
+    "wc_tanh_wide_proxy_first": {
+      "rv32im": {
+        "nominal_wide_fraction": 0.525,
+        "matching_exploratory_words": 3072,
+        "probe_minus_older_pinned_50_hit_instructions": -2.0647786458333335,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 2.2821237664473686,
+        "probe_miss_instructions_including_sentinel_return": 9.0
+      },
+      "thumbv6m": {
+        "nominal_wide_fraction": 0.525,
+        "matching_exploratory_words": 3072,
+        "probe_minus_older_pinned_50_hit_instructions": -5.478841145833333,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 6.055561266447369,
+        "probe_miss_instructions_including_sentinel_return": 10.0
+      }
+    },
+    "wc_sigmoid_mirror": {
+      "rv32im": {
+        "nominal_wide_fraction": 0.5,
+        "matching_exploratory_words": 2944,
+        "probe_minus_older_pinned_50_hit_instructions": 1.8478260869565217,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": -1.8478260869565217,
+        "probe_miss_instructions_including_sentinel_return": 9.0
+      },
+      "thumbv6m": {
+        "nominal_wide_fraction": 0.5,
+        "matching_exploratory_words": 2944,
+        "probe_minus_older_pinned_50_hit_instructions": -5.869565217391305,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 5.869565217391305,
+        "probe_miss_instructions_including_sentinel_return": 9.0
+      }
+    },
+    "wc_sigmoid_unsigned": {
+      "rv32im": {
+        "nominal_wide_fraction": 0.5,
+        "matching_exploratory_words": 2944,
+        "probe_minus_older_pinned_50_hit_instructions": 4.108695652173913,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": -4.108695652173913,
+        "probe_miss_instructions_including_sentinel_return": 9.0
+      },
+      "thumbv6m": {
+        "nominal_wide_fraction": 0.5,
+        "matching_exploratory_words": 2944,
+        "probe_minus_older_pinned_50_hit_instructions": -3.0434782608695654,
+        "max_mean_extra_instructions_per_miss_to_break_even_if_hit_delta_transfers": 3.0434782608695654,
+        "probe_miss_instructions_including_sentinel_return": 9.0
+      }
+    }
+  },
+  "typical_ceiling_assumption": "Ignore hard-tail penalty; group means are geometric means of the six target/function means",
+  "typical_ceiling": [
+    {
+      "wide": 1,
+      "hard": 1,
+      "uniform": 1,
+      "bytes_rv": 0,
+      "bytes_m0": 0,
+      "typical_GM_must_be_strictly_less_than": 30.544173449057052
+    },
+    {
+      "wide": 4,
+      "hard": 6,
+      "uniform": 3,
+      "bytes_rv": 0,
+      "bytes_m0": 0,
+      "typical_GM_must_be_strictly_less_than": 9.368613299456976
+    },
+    {
+      "wide": 4,
+      "hard": 6,
+      "uniform": 3,
+      "bytes_rv": 8192,
+      "bytes_m0": 8192,
+      "typical_GM_must_be_strictly_less_than": 8.41730414919327
+    },
+    {
+      "wide": 4,
+      "hard": 8,
+      "uniform": 3,
+      "bytes_rv": 8192,
+      "bytes_m0": 8192,
+      "typical_GM_must_be_strictly_less_than": 7.988346349414034
+    },
+    {
+      "wide": 8,
+      "hard": 8,
+      "uniform": 4,
+      "bytes_rv": 8192,
+      "bytes_m0": 8192,
+      "typical_GM_must_be_strictly_less_than": 5.3321289028133325
+    }
+  ]
+}
