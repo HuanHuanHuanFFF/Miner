@@ -38,7 +38,7 @@
 
 | 工作 | 模型／推理 |
 |---|---|
-| 高难算法、数学／Lean研究、复杂方向决策 | gpt-6-astra／xhigh或max |
+| 高难算法、数学／Lean研究、复杂方向决策 | `openai/gpt-6.3-astra`／`xhigh` 或 `max` |
 | 实现、综合分析、复杂验证 | gpt-6.1-sol／xhigh |
 | 明确的检查与整理 | gpt-6-luna／max |
 
