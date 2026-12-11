@@ -27,7 +27,7 @@ def exp_interval(u):
     return Fraction(p.next_minus()), Fraction(p.next_plus())
 
 
-def synthesize(center, half):
+def synthesize(center, half, center_curve):
     yl, yh = exp_interval(center)
     k = -2 if yl >= Fraction(1, 4) else -3
     edge_low, edge_high = Fraction(2)**k, Fraction(2)**(k+1)
@@ -49,7 +49,7 @@ def synthesize(center, half):
         # intercept, not just phase modulo Q.
         assert (k + 126)*(1 << 23) + s*256 - 2048 == base
         zl, zh = (ml - s*256 + Fraction(4097, 2))*Q, (mh - s*256 + Fraction(4097, 2))*Q
-        target = (zl + zh)/2
+        target = (zl + zh)/2 + (curvature*Q/2 if center_curve else 0)
         intercept_origin = (s*((meta << 16) - (center << 5))) % WRAP
         slope_error = half * max(abs(Fraction(s*F, Q) - m/H) for m in (ml, mh))
         for wrap in (-1, 0, 1):
@@ -61,7 +61,15 @@ def synthesize(center, half):
             # proven not to: no hidden change of branch or output offset.
             if p0 - s*F*(half-1) < 0 or p0 + s*F*half >= WRAP:
                 continue
-            error = max(abs(p0-z) for z in (zl, zh))/Q + slope_error + curvature
+            if center_curve:
+                # exp is convex, so the remainder from the center tangent is
+                # one-sided in [0,curvature]. Use this to center the fitted
+                # intercept, without changing the C arithmetic.
+                elo = (p0 - zh)/Q - slope_error - curvature
+                ehi = (p0 - zl)/Q + slope_error
+                error = max(abs(elo), abs(ehi))
+            else:
+                error = max(abs(p0-z) for z in (zl, zh))/Q + slope_error + curvature
             value = (meta << 16) | low
             if value and error < Fraction(GUARD, Q) and (best is None or error < best[0]):
                 best = error, value
@@ -72,13 +80,13 @@ def synthesize(center, half):
     return value, "fit", error
 
 
-def generate(bits):
+def generate(bits, center_curve):
     # bits is the raw residual width, not the index width.
     assert bits in (10, 11)
     width = 1 << bits
     with localcontext() as ctx:
         ctx.prec = 70
-        rows = [synthesize(n + width//2, width//2) for n in range(0, H, width)]
+        rows = [synthesize(n + width//2, width//2, center_curve) for n in range(0, H, width)]
     vals = [row[0] for row in rows]
     errors = [x[2] for x in rows if x[2] is not None]
     table = "\n".join(
@@ -97,7 +105,7 @@ def generate(bits):
         "binade_defer_rows": sum(row[1] == "binade" for row in rows),
         "fit_defer_rows": sum(row[1] == "no_fit" for row in rows),
         "analytic_error_bound_ulp": max(map(float, errors)),
-        "guard_ulp": GUARD/Q, "seed": None,
+        "guard_ulp": GUARD/Q, "center_curve": center_curve, "seed": None,
     }
     return block, info
 
@@ -107,9 +115,10 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--bits", type=int, default=10)
+    parser.add_argument("--center-curve", action="store_true")
     parser.add_argument("--parent", type=Path)
     args = parser.parse_args()
-    text, info = generate(args.bits)
+    text, info = generate(args.bits, args.center_curve)
     if args.parent is not None:
         raw = args.parent.read_bytes()
         assert hashlib.sha256(raw).hexdigest() == PARENT_SHA

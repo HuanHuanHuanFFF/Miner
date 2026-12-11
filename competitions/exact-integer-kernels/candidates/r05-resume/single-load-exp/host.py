@@ -27,6 +27,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out", type=Path)
     ap.add_argument("--bits", type=int, default=10)
+    ap.add_argument("--center-curve", action="store_true")
     ap.add_argument("--exact", action="store_true")
     args = ap.parse_args()
     assert sha(OFFICIAL / "eik.h") == HEADER_SHA
@@ -41,8 +42,11 @@ def main():
         path = Path(td)
         source = path/"probe.inc"
         generated = path/"proof.json"
-        subprocess.run([sys.executable, "-B", str(HERE/"build.py"), str(source), str(generated),
-                        "--bits", str(args.bits)], check=True)
+        args_build = [sys.executable, "-B", str(HERE/"build.py"), str(source), str(generated),
+                      "--bits", str(args.bits)]
+        if args.center_curve:
+            args_build.append("--center-curve")
+        subprocess.run(args_build, check=True)
         for name, ref, expected, options in references:
             assert sha(ref) == expected
             obj = path/"ref.o"
