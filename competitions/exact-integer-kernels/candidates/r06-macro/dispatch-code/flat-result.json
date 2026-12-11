@@ -1,0 +1,352 @@
+{
+  "label": "Development; extra R argument, exact nonlinear correction supplied externally.",
+  "columns": [
+    "function",
+    "w",
+    "row_or_minus_1",
+    "R",
+    "kind",
+    "y",
+    "y_if_R_zero",
+    "rv32im",
+    "thumbv6m"
+  ],
+  "grid_zip_sha256": "23fca8599904704734047723a341e658d65b3854d9b1a923ad7e14457e43c1df",
+  "source_sha256": "540caa13e289e1f10cdc2201efcd7de3fdcc97328af1fc276000b982cff97fff",
+  "companion_ir_sha256": "2c7aa9a9be4e9e4107891b9ada2ed23f4817be76cfa32347ae16bcdbe3e5c954",
+  "cells": {
+    "exp": {
+      "tiny": 205,
+      "constant": 1,
+      "varying": 62,
+      "large": 242,
+      "payload": 2
+    },
+    "sigmoid": {
+      "tiny": 207,
+      "direct": 25,
+      "varying": 34,
+      "large": 244,
+      "payload": 2
+    },
+    "tanh": {
+      "tiny": 230,
+      "varying": 32,
+      "large": 248,
+      "payload": 2
+    }
+  },
+  "host": {
+    "gcc": "13.1.0",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-Werror",
+      "-fsanitize=undefined",
+      "-fsanitize-undefined-trap-on-error",
+      "-static-libgcc",
+      "-shared"
+    ],
+    "template_sha256": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+    "header_sha256": "a87eb20f00a6261f17fdd575cb72bf5f19c78eca6515ac35e2c900a2269c56ca",
+    "probes": 44504,
+    "nonzero_R": 24781,
+    "wrong_if_R_removed": 17775
+  },
+  "llvm": [
+    20,
+    1,
+    8
+  ],
+  "tracer_sha256": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421",
+  "trace_sha256": "c29b4145560e50082ea434056847eb36c3506e03e29adf7802d895548fd9af3f",
+  "targets": {
+    "rv32im": {
+      "elf_sha256": "960788b6a8471db0edb5cfaa1bd71b965db65f1b28ea4319224a719f6edf05ec",
+      "asm_sha256": "4be84ec054d8a1b71e95e053891d28a4d1608a17847355d1b7967683eab78681",
+      "sections": {
+        ".text": 400,
+        ".rodata.expcells": 4096,
+        ".rodata.sigmoidcells": 4096,
+        ".rodata.tanhcells": 4096
+      },
+      "sum": 12688,
+      "relocations": {
+        "26": 3,
+        "27": 3
+      },
+      "counts": {
+        "exp/constant": {
+          "n": 195,
+          "min": 19,
+          "mean": 19.0,
+          "p50": 19,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x33800000"
+        },
+        "exp/large": {
+          "n": 1814,
+          "min": 12,
+          "mean": 12.0,
+          "p50": 12,
+          "p99": 12,
+          "max": 12,
+          "instructions_for_max_first_word": "0x43000000"
+        },
+        "exp/payload": {
+          "n": 14,
+          "min": 17,
+          "mean": 17.142857142857142,
+          "p50": 17,
+          "p99": 18,
+          "max": 18,
+          "instructions_for_max_first_word": "0x7f800000"
+        },
+        "exp/tiny": {
+          "n": 2215,
+          "min": 12,
+          "mean": 12.0,
+          "p50": 12,
+          "p99": 12,
+          "max": 12,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "exp/varying": {
+          "n": 12090,
+          "min": 19,
+          "mean": 19.0,
+          "p50": 19,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x34000000"
+        },
+        "sigmoid/direct": {
+          "n": 4875,
+          "min": 19,
+          "mean": 19.0,
+          "p50": 19,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x34000000"
+        },
+        "sigmoid/large": {
+          "n": 1948,
+          "min": 12,
+          "mean": 12.0,
+          "p50": 12,
+          "p99": 12,
+          "max": 12,
+          "instructions_for_max_first_word": "0x42000000"
+        },
+        "sigmoid/payload": {
+          "n": 14,
+          "min": 17,
+          "mean": 17.285714285714285,
+          "p50": 17,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x7f800000"
+        },
+        "sigmoid/tiny": {
+          "n": 2349,
+          "min": 12,
+          "mean": 12.0,
+          "p50": 12,
+          "p99": 12,
+          "max": 12,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "sigmoid/varying": {
+          "n": 6630,
+          "min": 19,
+          "mean": 19.0,
+          "p50": 19,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x3a000000"
+        },
+        "tanh/large": {
+          "n": 2216,
+          "min": 15,
+          "mean": 15.0,
+          "p50": 15,
+          "p99": 15,
+          "max": 15,
+          "instructions_for_max_first_word": "0x41800000"
+        },
+        "tanh/payload": {
+          "n": 14,
+          "min": 18,
+          "mean": 18.0,
+          "p50": 18,
+          "p99": 18,
+          "max": 18,
+          "instructions_for_max_first_word": "0x7f800000"
+        },
+        "tanh/tiny": {
+          "n": 3890,
+          "min": 14,
+          "mean": 14.0,
+          "p50": 14,
+          "p99": 14,
+          "max": 14,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "tanh/varying": {
+          "n": 6240,
+          "min": 18,
+          "mean": 18.0,
+          "p50": 18,
+          "p99": 18,
+          "max": 18,
+          "instructions_for_max_first_word": "0x39800000"
+        }
+      }
+    },
+    "thumbv6m": {
+      "elf_sha256": "7bff80feab5d6b7cbc6f4f13f9dd9d7316f3ffa34b752e275b1682c8419c4876",
+      "asm_sha256": "d5c6358a289f9f0f848a560534301b61e9d2d6bfe87508fc50f9db9630842eb1",
+      "sections": {
+        ".text": 280,
+        ".rodata.expcells": 4096,
+        ".rodata.sigmoidcells": 4096,
+        ".rodata.tanhcells": 4096
+      },
+      "sum": 12568,
+      "relocations": {
+        "2": 3
+      },
+      "counts": {
+        "exp/constant": {
+          "n": 195,
+          "min": 21,
+          "mean": 21.0,
+          "p50": 21,
+          "p99": 21,
+          "max": 21,
+          "instructions_for_max_first_word": "0x33800000"
+        },
+        "exp/large": {
+          "n": 1814,
+          "min": 15,
+          "mean": 15.0,
+          "p50": 15,
+          "p99": 15,
+          "max": 15,
+          "instructions_for_max_first_word": "0x43000000"
+        },
+        "exp/payload": {
+          "n": 14,
+          "min": 24,
+          "mean": 27.071428571428573,
+          "p50": 27,
+          "p99": 28,
+          "max": 28,
+          "instructions_for_max_first_word": "0x7f800001"
+        },
+        "exp/tiny": {
+          "n": 2215,
+          "min": 15,
+          "mean": 15.0,
+          "p50": 15,
+          "p99": 15,
+          "max": 15,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "exp/varying": {
+          "n": 12090,
+          "min": 21,
+          "mean": 21.0,
+          "p50": 21,
+          "p99": 21,
+          "max": 21,
+          "instructions_for_max_first_word": "0x34000000"
+        },
+        "sigmoid/direct": {
+          "n": 4875,
+          "min": 21,
+          "mean": 21.0,
+          "p50": 21,
+          "p99": 21,
+          "max": 21,
+          "instructions_for_max_first_word": "0x34000000"
+        },
+        "sigmoid/large": {
+          "n": 1948,
+          "min": 15,
+          "mean": 15.0,
+          "p50": 15,
+          "p99": 15,
+          "max": 15,
+          "instructions_for_max_first_word": "0x42000000"
+        },
+        "sigmoid/payload": {
+          "n": 14,
+          "min": 24,
+          "mean": 27.571428571428573,
+          "p50": 27,
+          "p99": 29,
+          "max": 29,
+          "instructions_for_max_first_word": "0x7f800001"
+        },
+        "sigmoid/tiny": {
+          "n": 2349,
+          "min": 15,
+          "mean": 15.0,
+          "p50": 15,
+          "p99": 15,
+          "max": 15,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "sigmoid/varying": {
+          "n": 6630,
+          "min": 21,
+          "mean": 21.0,
+          "p50": 21,
+          "p99": 21,
+          "max": 21,
+          "instructions_for_max_first_word": "0x3a000000"
+        },
+        "tanh/large": {
+          "n": 2216,
+          "min": 21,
+          "mean": 21.0,
+          "p50": 21,
+          "p99": 21,
+          "max": 21,
+          "instructions_for_max_first_word": "0x41800000"
+        },
+        "tanh/payload": {
+          "n": 14,
+          "min": 23,
+          "mean": 23.142857142857142,
+          "p50": 23,
+          "p99": 24,
+          "max": 24,
+          "instructions_for_max_first_word": "0x7f800000"
+        },
+        "tanh/tiny": {
+          "n": 3890,
+          "min": 19,
+          "mean": 19.0,
+          "p50": 19,
+          "p99": 19,
+          "max": 19,
+          "instructions_for_max_first_word": "0x00000000"
+        },
+        "tanh/varying": {
+          "n": 6240,
+          "min": 20,
+          "mean": 20.0,
+          "p50": 20,
+          "p99": 20,
+          "max": 20,
+          "instructions_for_max_first_word": "0x39800000"
+        }
+      }
+    }
+  }
+}
