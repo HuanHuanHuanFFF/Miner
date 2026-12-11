@@ -1,0 +1,142 @@
+{
+  "scope": "hypothetical developer ratio with Hard/tail held neutral; no retired candidate instructions",
+  "archive_sha256": "23fca8599904704734047723a341e658d65b3854d9b1a923ad7e14457e43c1df",
+  "public_50_source_sha256": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+  "developer_archive_trace_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+  "footprint_base_bytes_rv32im_m0p": [
+    18960,
+    20500
+  ],
+  "bank_sha256": "ea95138e382f2f8882dafc7372209e1c2cf13a42dd87c840941e672fcda56835",
+  "budget_script_sha256": "027adce485a7edbb0b6e566e0e9bc85d3c1fd3239327442eee0f7bd20f83d331",
+  "linear_operation_price": {
+    "raw_dispatch": 3,
+    "raw_to_unsigned_row_and_phase_after_dispatch": 8,
+    "exp_sign_branch": 1,
+    "orient_negative_row_and_phase": 5,
+    "g/k split, 2 address shifts and 2 base adds, 4 load words, 3 exponent/mantissa decode": 13,
+    "precenter_multiply_and_floor": 1,
+    "center_phase": 1,
+    "4 Horner multiply-floor-and-add pairs": 8,
+    "last_exponent_multiply_and_floor": 1,
+    "negative_n_and_selector_branch": 2,
+    "nonzero-capable_selector_path": 4,
+    "R offset, address and two load words": 4,
+    "phase right shift, beta shift, subtract": 3,
+    "W, W2, W4 multiply-floor": 3,
+    "G (3 adds/subs and 1 multiply-floor)": 4,
+    "I, D multiply-floor": 2,
+    "sigmoid_sign_exit": 1,
+    "positive_sigmoid_project": 2,
+    "tanh_project": 3,
+    "RNE window through guard": 12,
+    "RNE pack and return with variable scale": 6,
+    "RNE pack and return with fixed scale": 5,
+    "tanh_restore_sign": 2,
+    "guard_failure_handoff": 1
+  },
+  "prices_not_architecture": "multiply with truncation, ideal CLZ/bit-index, double-word ALU and variable shifts all cost 1; preloaded base pointers/constants and no spills; no retirement lower bound",
+  "means_order": [
+    "Typical-dev",
+    "Wide-dev",
+    "Uniform-dev"
+  ],
+  "baseline_means": {
+    "rv32im/exp": [
+      30.554133156358247,
+      24.92948717948718,
+      13.5087890625
+    ],
+    "rv32im/sigmoid": [
+      28.95308587820457,
+      20.40625,
+      12.1595458984375
+    ],
+    "rv32im/tanh": [
+      25.76799244892553,
+      14.307692307692307,
+      9.0625
+    ],
+    "thumbv6m/exp": [
+      43.09130533597563,
+      34.63461538461539,
+      20.2314453125
+    ],
+    "thumbv6m/sigmoid": [
+      38.30230876804214,
+      29.18048878205128,
+      18.485015869140625
+    ],
+    "thumbv6m/tanh": [
+      36.98891738352178,
+      20.618589743589745,
+      14.51025390625
+    ]
+  },
+  "in_domain_mass": {
+    "exp": [
+      0.991688756368706,
+      0.23076923076923075,
+      0.03515625
+    ],
+    "sigmoid": [
+      0.988365038121214,
+      0.23076923076923075,
+      0.03515625
+    ],
+    "tanh": [
+      0.988365038121214,
+      0.23076923076923075,
+      0.03515625
+    ]
+  },
+  "unique_developer_inputs_by_mode": {
+    "exp+": {
+      "entered": 576,
+      "decline": 0,
+      "hit_price_54": 576,
+      "prefix_price_36": 576
+    },
+    "exp-": {
+      "entered": 576,
+      "decline": 0,
+      "hit_price_59": 576,
+      "prefix_price_41": 576
+    },
+    "sigmoid+": {
+      "entered": 576,
+      "decline": 0,
+      "hit_price_82": 480,
+      "prefix_price_65": 480,
+      "hit_price_78": 96,
+      "prefix_price_61": 96
+    },
+    "sigmoid-": {
+      "entered": 576,
+      "decline": 0,
+      "hit_price_81": 480,
+      "prefix_price_63": 480,
+      "hit_price_77": 96,
+      "prefix_price_59": 96
+    },
+    "tanh": {
+      "entered": 1152,
+      "decline": 7,
+      "hit_price_84": 825,
+      "prefix_price_65": 832,
+      "hit_price_80": 320,
+      "prefix_price_61": 320
+    }
+  },
+  "scenarios": {
+    "max_uniform_all_hit_8KiB_4_outside_at_0p90": 29.374170485819818,
+    "gift_RNE_return_hits_outside_dispatch_and_no_code_or_closure_bytes": 1.2396432896949257,
+    "gift_same_before_RNE_with_8KiB_whole": 1.2979957607838972,
+    "front_row_given_and_RNE_free_only_table_bytes": 0.9722180218126222,
+    "paid_full_guard_same_word_50_as_fallback_price_8KiB_whole": 1.6547290632884266,
+    "paid_full_guard_same_word_50_as_fallback_price_only_table_bytes": 1.580339352056007,
+    "paid_full_guard_plus128_on_each_in_domain_decline_8KiB_whole": 1.6582138406782718,
+    "free_choose_faster_hit_or_baseline_8KiB_whole": 0.9231323334106613
+  },
+  "fallback": "old same-word price is a placeholder for an independent complete closure, not a dependence on #50 code; no fallback measured or linked"
+}
