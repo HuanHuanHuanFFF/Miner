@@ -183,6 +183,10 @@ if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resu
   run_logged "$OUT_DIR/r05-wide-profile.log" "$PYTHON" "$R04/measurement/profile_targets.py" \
     "$OUT_DIR/r05-wide-profile.json" "base=$BASE" "wide=$OUT_DIR/candidate.c"
 fi
+if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r03-90m/analysis/public-champion-50.c && -f "$R05/public-portfolio/profile.py" ]]; then
+  run_logged "$OUT_DIR/r05-public-portfolio.log" "$PYTHON" "$R05/public-portfolio/profile.py" \
+    "$BASE" "$OUT_DIR/r05-public-portfolio.json"
+fi
 
 cat "$OUT_DIR/compare.json"
 printf 'evidence_dir=%s\n' "$OUT_DIR"
