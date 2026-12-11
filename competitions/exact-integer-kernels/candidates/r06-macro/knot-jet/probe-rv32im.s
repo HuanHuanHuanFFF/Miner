@@ -1,0 +1,683 @@
+	.attribute	4, 16
+	.attribute	5, "rv32i2p1_m2p0_zmmul1p0"
+	.file	"<string>"
+	.text
+	.globl	kj_exp
+	.p2align	2
+	.type	kj_exp,@function
+kj_exp:
+	slli	a1, a0, 1
+	srli	a1, a1, 1
+	lui	a2, 798720
+	add	a2, a1, a2
+	srli	a2, a2, 26
+	bnez	a2, .LBB0_4
+	lui	a3, 2048
+	srli	a1, a1, 23
+	srai	a4, a0, 31
+	addi	a2, a3, -1
+	and	a0, a0, a2
+	or	a0, a0, a3
+	lui	a5, %hi(bank)
+	addi	a5, a5, %lo(bank)
+	addi	a1, a1, -122
+	sll	a0, a0, a1
+	xor	a0, a0, a4
+	sub	a3, a0, a4
+	srli	a0, a3, 23
+	slli	a0, a0, 2
+	xori	a0, a0, 1024
+	add	a5, a5, a0
+	lw	a0, 0(a5)
+	lw	a1, 4(a5)
+	xor	a4, a1, a0
+	srli	a4, a4, 27
+	bnez	a4, .LBB0_4
+	and	a2, a3, a2
+	lui	a3, 1048560
+	lui	a4, 32
+	li	a5, 683
+	sub	a1, a1, a0
+	addi	a6, a2, 32
+	addi	a4, a4, -1
+	srli	a6, a6, 6
+	add	a3, a6, a3
+	addi	a6, a6, -1
+	sltu	a4, a6, a4
+	srai	a6, a3, 5
+	mul	a5, a6, a5
+	slli	a6, a0, 5
+	slli	a2, a2, 2
+	mul	a3, a3, a3
+	not	a3, a3
+	neg	a4, a4
+	srli	a3, a3, 15
+	and	a3, a4, a3
+	srli	a4, a1, 13
+	slli	a1, a1, 19
+	srli	a6, a6, 5
+	srli	a1, a1, 19
+	sub	a2, a2, a3
+	srli	a3, a3, 6
+	mul	a3, a5, a3
+	srai	a3, a3, 22
+	sub	a2, a2, a3
+	srli	a3, a2, 12
+	slli	a2, a2, 20
+	srli	a2, a2, 20
+	mul	a5, a1, a3
+	mul	a3, a4, a3
+	mul	a4, a2, a4
+	mul	a1, a1, a2
+	slli	a4, a4, 1
+	srli	a1, a1, 12
+	add	a4, a4, a5
+	add	a1, a4, a1
+	srli	a1, a1, 13
+	add	a3, a3, a6
+	add	a1, a3, a1
+	addi	a2, a1, 4
+	andi	a2, a2, 8
+	bnez	a2, .LBB0_4
+	addi	a1, a1, 8
+	srli	a0, a0, 27
+	slli	a0, a0, 23
+	srli	a1, a1, 4
+	lui	a2, 227328
+	add	a0, a0, a2
+	add	a0, a0, a1
+	ret
+.LBB0_4:
+	li	a0, 0
+	ret
+.Lfunc_end0:
+	.size	kj_exp, .Lfunc_end0-kj_exp
+
+	.globl	kj_gift
+	.p2align	2
+	.type	kj_gift,@function
+kj_gift:
+	slli	a2, a0, 1
+	srli	a2, a2, 1
+	lui	a3, 798720
+	add	a3, a2, a3
+	srli	a3, a3, 26
+	bnez	a3, .LBB1_4
+	slli	a3, a0, 9
+	lui	a4, 2048
+	srli	a2, a2, 23
+	srai	a0, a0, 31
+	srli	a3, a3, 9
+	or	a3, a3, a4
+	lui	a4, %hi(bank)
+	addi	a4, a4, %lo(bank)
+	addi	a2, a2, -122
+	sll	a2, a3, a2
+	xor	a2, a2, a0
+	sub	a2, a2, a0
+	srli	a2, a2, 23
+	slli	a2, a2, 2
+	xori	a0, a2, 1024
+	add	a4, a4, a0
+	lw	a0, 0(a4)
+	lw	a2, 4(a4)
+	xor	a3, a2, a0
+	srli	a3, a3, 27
+	bnez	a3, .LBB1_4
+	sub	a2, a2, a0
+	srli	a3, a1, 12
+	slli	a1, a1, 20
+	slli	a4, a0, 5
+	srli	a5, a2, 13
+	slli	a2, a2, 19
+	srli	a1, a1, 20
+	srli	a4, a4, 5
+	srli	a2, a2, 19
+	mul	a6, a1, a5
+	mul	a5, a5, a3
+	slli	a6, a6, 1
+	mul	a3, a2, a3
+	mul	a1, a2, a1
+	add	a3, a6, a3
+	srli	a1, a1, 12
+	add	a1, a3, a1
+	srli	a1, a1, 13
+	add	a4, a5, a4
+	add	a1, a4, a1
+	addi	a2, a1, 4
+	andi	a2, a2, 8
+	bnez	a2, .LBB1_4
+	addi	a1, a1, 8
+	srli	a0, a0, 27
+	slli	a0, a0, 23
+	srli	a1, a1, 4
+	lui	a2, 227328
+	add	a0, a0, a2
+	add	a0, a0, a1
+	ret
+.LBB1_4:
+	li	a0, 0
+	ret
+.Lfunc_end1:
+	.size	kj_gift, .Lfunc_end1-kj_gift
+
+	.type	bank,@object
+	.section	.rodata,"a",@progbits
+	.p2align	2, 0x0
+bank:
+	.word	587075714
+	.word	592929914
+	.word	598969945
+	.word	605201708
+	.word	611631289
+	.word	618264966
+	.word	625109218
+	.word	632170731
+	.word	639456400
+	.word	646973341
+	.word	654728895
+	.word	662730637
+	.word	670986382
+	.word	675296416
+	.word	679690513
+	.word	684224094
+	.word	688901586
+	.word	693727558
+	.word	698706722
+	.word	703843942
+	.word	709144235
+	.word	714612777
+	.word	720254910
+	.word	726076143
+	.word	732082162
+	.word	738278832
+	.word	744672205
+	.word	751268527
+	.word	758074237
+	.word	765095985
+	.word	772340626
+	.word	779815237
+	.word	787527118
+	.word	795483800
+	.word	803693054
+	.word	808734633
+	.word	813103986
+	.word	817612037
+	.word	822263189
+	.word	827061984
+	.word	832013110
+	.word	837121401
+	.word	842391846
+	.word	847829594
+	.word	853439954
+	.word	859228406
+	.word	865200603
+	.word	871362378
+	.word	877719749
+	.word	884278925
+	.word	891046311
+	.word	898028517
+	.word	905232362
+	.word	912664881
+	.word	920333334
+	.word	928245210
+	.word	936408236
+	.word	942177240
+	.word	946521988
+	.word	951004653
+	.word	955629613
+	.word	960401385
+	.word	965324629
+	.word	970404154
+	.word	975644921
+	.word	981052047
+	.word	986630813
+	.word	992386669
+	.word	998325235
+	.word	1004452312
+	.word	1010773883
+	.word	1017296122
+	.word	1024025399
+	.word	1030968286
+	.word	1038131564
+	.word	1045522230
+	.word	1053147500
+	.word	1061014822
+	.word	1069131879
+	.word	1075624212
+	.word	1079944493
+	.word	1084401915
+	.word	1089000831
+	.word	1093745732
+	.word	1098641252
+	.word	1103692173
+	.word	1108903427
+	.word	1114280104
+	.word	1119827455
+	.word	1125550898
+	.word	1131456023
+	.word	1137548596
+	.word	1143834569
+	.word	1150320079
+	.word	1157011462
+	.word	1163915252
+	.word	1171038192
+	.word	1178387238
+	.word	1185969568
+	.word	1193792587
+	.word	1201863936
+	.word	1209075524
+	.word	1213371477
+	.word	1217803798
+	.word	1222376816
+	.word	1227094997
+	.word	1231962949
+	.word	1236985427
+	.word	1242167335
+	.word	1247513735
+	.word	1253029847
+	.word	1258721060
+	.word	1264592931
+	.word	1270651196
+	.word	1276901770
+	.word	1283350759
+	.word	1290004461
+	.word	1296869374
+	.word	1303952203
+	.word	1311259865
+	.word	1318799497
+	.word	1326578462
+	.word	1334604359
+	.word	1342531152
+	.word	1346802913
+	.word	1351210275
+	.word	1355757541
+	.word	1360449153
+	.word	1365289692
+	.word	1370283887
+	.word	1375436614
+	.word	1380752907
+	.word	1386237957
+	.word	1391897121
+	.word	1397735926
+	.word	1403760075
+	.word	1409975451
+	.word	1416388124
+	.word	1423004357
+	.word	1429830612
+	.word	1436873555
+	.word	1444140066
+	.word	1451637240
+	.word	1459372400
+	.word	1467353100
+	.word	1475587136
+	.word	1480238778
+	.word	1484621320
+	.word	1489142979
+	.word	1493808171
+	.word	1498621452
+	.word	1503587523
+	.word	1508711235
+	.word	1513997590
+	.word	1519451752
+	.word	1525079048
+	.word	1530884973
+	.word	1536875198
+	.word	1543055574
+	.word	1549432135
+	.word	1556011110
+	.word	1562798925
+	.word	1569802208
+	.word	1577027798
+	.word	1584482754
+	.word	1592174356
+	.word	1600110115
+	.word	1608297782
+	.word	1613679045
+	.word	1618036908
+	.word	1622533104
+	.word	1627172025
+	.word	1631958202
+	.word	1636896308
+	.word	1641991166
+	.word	1647247752
+	.word	1652671200
+	.word	1658266807
+	.word	1664040038
+	.word	1669996531
+	.word	1676142103
+	.word	1682482756
+	.word	1689024683
+	.word	1695774274
+	.word	1702738119
+	.word	1709923021
+	.word	1717335996
+	.word	1724984284
+	.word	1732875354
+	.word	1741016915
+	.word	1747123690
+	.word	1751457013
+	.word	1755927890
+	.word	1760540688
+	.word	1765299912
+	.word	1770210210
+	.word	1775276378
+	.word	1780503363
+	.word	1785896270
+	.word	1791460367
+	.word	1797201087
+	.word	1803124037
+	.word	1809235002
+	.word	1815539949
+	.word	1822045037
+	.word	1828756619
+	.word	1835681249
+	.word	1842825691
+	.word	1850196921
+	.word	1857802140
+	.word	1865648774
+	.word	1873744486
+	.word	1880572688
+	.word	1884881609
+	.word	1889327310
+	.word	1893914132
+	.word	1898646556
+	.word	1903529202
+	.word	1908566841
+	.word	1913764392
+	.word	1919126930
+	.word	1924659694
+	.word	1930368087
+	.word	1936257683
+	.word	1942334235
+	.word	1948603678
+	.word	1955072134
+	.word	1961745921
+	.word	1968631557
+	.word	1975735766
+	.word	1983065487
+	.word	1990627878
+	.word	1998430326
+	.word	2006480450
+	.word	2014026016
+	.word	2018310672
+	.word	2022731338
+	.word	2027292330
+	.word	2031998104
+	.word	2036853256
+	.word	2041862526
+	.word	2047030808
+	.word	2052363149
+	.word	2057864756
+	.word	2063541003
+	.word	2069397433
+	.word	2075439767
+	.word	2081673905
+	.word	2088105935
+	.word	2094742140
+	.word	2101589001
+	.word	2108653205
+	.word	2115941650
+	.word	2123461456
+	.word	2131219966
+	.word	2139224757
+	.word	2147483648
+	.word	2151744176
+	.word	2156139948
+	.word	2160675256
+	.word	2165354531
+	.word	2170182342
+	.word	2175163404
+	.word	2180302581
+	.word	2185604894
+	.word	2191075520
+	.word	2196719803
+	.word	2202543254
+	.word	2208551562
+	.word	2214750594
+	.word	2221146404
+	.word	2227745239
+	.word	2234553543
+	.word	2241577966
+	.word	2248825369
+	.word	2256302828
+	.word	2264017648
+	.word	2271977362
+	.word	2280189745
+	.word	2285182096
+	.word	2289553114
+	.word	2294062883
+	.word	2298715808
+	.word	2303516432
+	.word	2308469444
+	.word	2313579682
+	.word	2318852136
+	.word	2324291955
+	.word	2329904454
+	.word	2335695112
+	.word	2341669585
+	.word	2347833708
+	.word	2354193502
+	.word	2360755177
+	.word	2367525142
+	.word	2374510009
+	.word	2381716599
+	.word	2389151951
+	.word	2396823326
+	.word	2404738217
+	.word	2412904354
+	.word	2418624408
+	.word	2422970811
+	.word	2427455185
+	.word	2432081907
+	.word	2436855498
+	.word	2441780618
+	.word	2446862079
+	.word	2452104842
+	.word	2457514029
+	.word	2463094922
+	.word	2468852971
+	.word	2474793800
+	.word	2480923212
+	.word	2487247192
+	.word	2493771916
+	.word	2500503758
+	.word	2507449291
+	.word	2514615299
+	.word	2522008781
+	.word	2529636956
+	.word	2537507277
+	.word	2545627428
+	.word	2552071086
+	.word	2556393014
+	.word	2560852134
+	.word	2565452803
+	.word	2570199512
+	.word	2575096897
+	.word	2580149743
+	.word	2585362983
+	.word	2590741709
+	.word	2596291174
+	.word	2602016799
+	.word	2607924174
+	.word	2614019069
+	.word	2620307437
+	.word	2626795419
+	.word	2633489352
+	.word	2640395773
+	.word	2647521427
+	.word	2654873274
+	.word	2662458493
+	.word	2670284494
+	.word	2678358918
+	.word	2685522106
+	.word	2689819696
+	.word	2694253706
+	.word	2698828467
+	.word	2703548446
+	.word	2708418253
+	.word	2713442645
+	.word	2718626528
+	.word	2723974965
+	.word	2729493179
+	.word	2735186561
+	.word	2741060670
+	.word	2747121243
+	.word	2753374200
+	.word	2759825646
+	.word	2766481884
+	.word	2773349413
+	.word	2780434941
+	.word	2787745388
+	.word	2795287893
+	.word	2803069823
+	.word	2811098778
+	.word	2818977444
+	.word	2823250833
+	.word	2827659874
+	.word	2832208873
+	.word	2836902272
+	.word	2841744656
+	.word	2846740754
+	.word	2851895446
+	.word	2857213764
+	.word	2862700904
+	.word	2868362225
+	.word	2874203255
+	.word	2880229700
+	.word	2886447444
+	.word	2892862561
+	.word	2899481315
+	.word	2906310172
+	.word	2913355799
+	.word	2920625079
+	.word	2928125110
+	.word	2935863218
+	.word	2943846960
+	.word	2952084133
+	.word	2956686399
+	.word	2961070611
+	.word	2965593994
+	.word	2970260964
+	.word	2975076079
+	.word	2980044043
+	.word	2985169706
+	.word	2990458076
+	.word	2995914317
+	.word	3001543757
+	.word	3007351895
+	.word	3013344403
+	.word	3019527134
+	.word	3025906125
+	.word	3032487608
+	.word	3039278009
+	.word	3046283960
+	.word	3053512305
+	.word	3060970101
+	.word	3068664634
+	.word	3076603417
+	.word	3084794205
+	.word	3090126370
+	.word	3094485894
+	.word	3098983803
+	.word	3103624492
+	.word	3108412493
+	.word	3113352480
+	.word	3118449280
+	.word	3123707870
+	.word	3129133385
+	.word	3134731124
+	.word	3140506555
+	.word	3146465317
+	.word	3152613232
+	.word	3158956301
+	.word	3165500722
+	.word	3172252884
+	.word	3179219384
+	.word	3186407023
+	.word	3193822823
+	.word	3201474026
+	.word	3209368104
+	.word	3217512766
+	.word	3223570720
+	.word	3227905694
+	.word	3232378276
+	.word	3236992832
+	.word	3241753869
+	.word	3246666039
+	.word	3251734137
+	.word	3256963114
+	.word	3262358076
+	.word	3267924294
+	.word	3273667201
+	.word	3279592409
+	.word	3285705702
+	.word	3292013052
+	.word	3298520619
+	.word	3305234759
+	.word	3312162028
+	.word	3319309192
+	.word	3326683231
+	.word	3334291348
+	.word	3342140972
+	.word	3350239770
+	.word	3357019426
+	.word	3361329989
+	.word	3365777383
+	.word	3370365954
+	.word	3375100181
+	.word	3379984688
+	.word	3385024247
+	.word	3390223778
+	.word	3395588360
+	.word	3401123232
+	.word	3406833800
+	.word	3412725641
+	.word	3418804509
+	.word	3425076341
+	.word	3431547262
+	.word	3438223592
+	.word	3445111852
+	.word	3452218769
+	.word	3459551283
+	.word	3467116557
+	.word	3474921977
+	.word	3482975169
+	.word	3490472462
+	.word	3494758751
+	.word	3499181101
+	.word	3503743832
+	.word	3508451400
+	.word	3513308401
+	.word	3518319581
+	.word	3523489832
+	.word	3528824205
+	.word	3534327908
+	.word	3540006319
+	.word	3545864981
+	.word	3551909617
+	.word	3558146131
+	.word	3564580612
+	.word	3571219347
+	.word	3578068817
+	.word	3585135712
+	.word	3592426935
+	.word	3599949607
+	.word	3607711073
+	.word	3615718915
+	.word	3623929805
+	.word	3628191956
+	.word	3632589403
+	.word	3637126440
+	.word	3641807498
+	.word	3646637148
+	.word	3651620108
+	.word	3656761245
+	.word	3662065578
+	.word	3667538289
+	.word	3673184723
+	.word	3679010393
+	.word	3685020991
+	.size	bank, 2052
+
+	.section	".note.GNU-stack","",@progbits
