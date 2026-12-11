@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "scope": "one-carry constraint inside exact RNE numerator fit, no change to denominator or bank",
+  "driver_sha256": "28a1283a85cbcae089d39592bedb2d1c868459858907522225ee57ecb6870a1c",
+  "synth_sha256": "123c3cd711c2d2d787fe7b78856473addefd8734cf258c34afcfb21c18f6918a",
+  "check_sha256": "12b61f9972b5f5d2f32fd028a7843a8310b0479f43cfed0aca7935c4992a212e",
+  "small_limb_exact_division_comparison": {
+    "2": {
+      "within_one": 44,
+      "outside_one": 20
+    },
+    "4": {
+      "within_one": 216,
+      "outside_one": 296
+    },
+    "8": {
+      "within_one": 1010,
+      "outside_one": 3086
+    },
+    "16": {
+      "within_one": 4598,
+      "outside_one": 28170
+    },
+    "32": {
+      "within_one": 20566,
+      "outside_one": 241578
+    },
+    "64": {
+      "within_one": 90888,
+      "outside_one": 2006264
+    }
+  },
+  "three_complete_fixed_ramp_refits": [
+    {
+      "lane": "sigmoid+",
+      "start": "40880000",
+      "original_A_B": [
+        4157769,
+        465261
+      ],
+      "output_stream_sha256": "5e7f7a0ab5faadf7f6975252a58418cc2c7c558aab0ac6d4ad5482757696a05b",
+      "new_A_B": null,
+      "veto": {
+        "endpoint_slope_limits": [
+          464811,
+          465464
+        ],
+        "slope_halfspaces_i_j_d_rhs": [
+          [
+            8156,
+            0,
+            8156,
+            3794621617
+          ],
+          [
+            8156,
+            8165,
+            -9,
+            -1223503
+          ],
+          [
+            8156,
+            8165,
+            -9,
+            -1223503
+          ]
+        ]
+      }
+    },
+    {
+      "lane": "tanh_abs",
+      "start": "40080000",
+      "original_A_B": [
+        1012979,
+        465260
+      ],
+      "output_stream_sha256": "bfd0d6c8f2bccf4a77eefefe59c1fc0332b975566626d7f562b5f29e781c3c30",
+      "new_A_B": null,
+      "veto": {
+        "endpoint_slope_limits": [
+          465067,
+          464952
+        ]
+      }
+    },
+    {
+      "lane": "tanh_abs",
+      "start": "40280000",
+      "original_A_B": [
+        615671,
+        348488
+      ],
+      "output_stream_sha256": "bfdcf871f46d8ada07c5bc88a0f0e6b99c8445130e2a6e777bb004c7ebffe703",
+      "new_A_B": null,
+      "veto": {
+        "endpoint_slope_limits": [
+          347851,
+          348714
+        ],
+        "slope_halfspaces_i_j_d_rhs": [
+          [
+            8138,
+            263,
+            7875,
+            2744310568
+          ],
+          [
+            8138,
+            8150,
+            -12,
+            -2952832
+          ],
+          [
+            8138,
+            8150,
+            -12,
+            -2952832
+          ]
+        ]
+      }
+    }
+  ],
+  "fixed_exact_c_calls": 24576,
+  "refit_successful_rows": 0
+}
