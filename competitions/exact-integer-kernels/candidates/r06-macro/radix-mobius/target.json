@@ -1,0 +1,600 @@
+{
+  "scope": "companion ELF from raw input to RNE result or handoff marker with restored original argument; no official C compilation or benchmarking",
+  "companion_mode": "3 function-specialized entries sharing tables in one ELF; hardware MULHU on RV32IM, explicit exact C11 limb high product on M0+",
+  "cold": "complete diagnostic exact-c closure genuinely runs on native host; target cost below uses archived #50 splice, no additional jump, no cold target size credit",
+  "target_full_diagnostic_code_tables_bytes": "UNKNOWN",
+  "llvm": [
+    20,
+    1,
+    8
+  ],
+  "opt": "O2 module + target",
+  "probe_c_sha256": "c18cffcab71dbedb679bf42e0214acb80122406930bbc9a097aa7c9d1c917c22",
+  "closed_diagnostic_source_sha256": "5b059f666c7ef1f278d93318537b743f90ef240dafdd3949d53ff7504fab69b9",
+  "archive_frozen_50_source_sha256": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+  "archive_zip_sha256": "23fca8599904704734047723a341e658d65b3854d9b1a923ad7e14457e43c1df",
+  "archive_raw_gzip_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+  "archive_static_zip_sha256": "afbbc984892b216edc5cbed46bb5ecb50228f97b14aeea25028e30b74a7dc461",
+  "trace_source_sha256": "be1bf1d01bd7e237d477ed48516e8caa291603ba90c35a48792a13e781f71421",
+  "edited_replay_functions_sha256": {
+    "rv32im": "6df973a962ab564c44c3d6e782f17490ee5ea3a71e212fcd7c3ae410b8f35fb8",
+    "thumbv6m": "9a24369822882f7f11d91874ed4b0f554dc337a899d0e3cb700f72513a26ad39"
+  },
+  "raw_target_trace_gzip_sha256": "7b52c3005f59416350c61de5587d3f5a4f7af5f199933b1dda7f1d39ff038246",
+  "raw_fields": [
+    "isa",
+    "fn",
+    "input",
+    "route",
+    "elf_result_or_marker",
+    "exact_c_result",
+    "retired",
+    "archived_50_retired_or_null"
+  ],
+  "paths": {
+    "rv32im": {
+      "companion_ir_sha256": "b465ba6ac3f96d0f1d41d55ef7097aca26b51e876dfe1ff0e1144f498f1ac266",
+      "elf_sha256": "19425c5c099046aafb96412f3fb5a33439ad4f228c09e1931f79f4ac22095b2c",
+      "asm_sha256": "09209603f9c5516cc03159dd2a965c1f07d8c923e9253a28a2b86f8ac76e0ada",
+      "probe_only_sections": {
+        ".text": 1716,
+        ".rodata.mb_cut": 128,
+        ".rodata.mb_log": 96,
+        ".rodata.mb_recip": 1024
+      },
+      "probe_only_total_bytes": 2964,
+      "relocations": {
+        "26": 9,
+        "27": 9
+      },
+      "lanes": {
+        "sigmoid": {
+          "grid_n": 8174,
+          "grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 6,
+              "mean": 6.0,
+              "p50": 6,
+              "p99": 6,
+              "max": 6,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "rne": {
+              "n": 770,
+              "min": 126,
+              "mean": 131.03896103896105,
+              "p50": 132,
+              "p99": 133,
+              "max": 133,
+              "instructions_for_max_first_word": "0x3eb17218"
+            },
+            "hit": {
+              "n": 1300,
+              "min": 134,
+              "mean": 139.0346153846154,
+              "p50": 140,
+              "p99": 141,
+              "max": 141,
+              "instructions_for_max_first_word": "0x3eb17219"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 407,
+            "hit_probe_mean": 139.03685503685503,
+            "hit_50_same_words_mean": 29.036855036855037,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 29.2328125,
+            "scope_probe_plus_replayed_50_on_miss_mean": 146.9171875,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9012580578544909,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.5710351195721272,
+              0.08153044871794847,
+              0.012420654296875
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                28.95308587820452,
+                20.406250000000565,
+                12.1595458984375
+              ],
+              "free_oracle": [
+                28.95308587820452,
+                20.406250000000565,
+                12.1595458984375
+              ],
+              "charge_all_and_splice_50": [
+                135.65677101179497,
+                40.72475961538664,
+                20.34088134765625
+              ],
+              "free_out_of_scope_and_splice_50": [
+                135.06431935892212,
+                35.493990384615536,
+                14.45806884765625
+              ],
+              "neutral_outside_inside_unit_cost": [
+                3.5215351424189474,
+                16.786658653846928,
+                11.608123779296875
+              ]
+            }
+          }
+        },
+        "tanh": {
+          "grid_n": 8274,
+          "grid_le_u32_sha256": "ba6662d00236a8723d405ee7b5a538228a75e0339d73314c5f8198e181b56e69",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 6,
+              "mean": 6.0,
+              "p50": 6,
+              "p99": 6,
+              "max": 6,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "rne": {
+              "n": 1329,
+              "min": 136,
+              "mean": 137.3709556057186,
+              "p50": 137,
+              "p99": 142,
+              "max": 145,
+              "instructions_for_max_first_word": "0x3e800000"
+            },
+            "hit": {
+              "n": 841,
+              "min": 147,
+              "mean": 148.3935790725327,
+              "p50": 148,
+              "p99": 153,
+              "max": 156,
+              "instructions_for_max_first_word": "0x3e800001"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 235,
+            "hit_probe_mean": 148.4808510638298,
+            "hit_50_same_words_mean": 25.204255319148935,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 25.796875,
+            "scope_probe_plus_replayed_50_on_miss_mean": 158.046875,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9012580578544909,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.335209473123918,
+              0.04707532051282038,
+              0.007171630859375
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                25.767992448925593,
+                14.307692307692118,
+                9.0625
+              ],
+              "free_oracle": [
+                25.767992448925593,
+                14.307692307692118,
+                9.0625
+              ],
+              "charge_all_and_splice_50": [
+                145.13234391432974,
+                36.49358974359043,
+                17.5283203125
+              ],
+              "free_out_of_scope_and_splice_50": [
+                144.539892261457,
+                31.26282051282115,
+                11.6455078125
+              ],
+              "neutral_outside_inside_unit_cost": [
+                3.4777004694096605,
+                11.12860576923137,
+                8.57818603515625
+              ]
+            }
+          }
+        },
+        "exp": {
+          "grid_n": 8174,
+          "grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 6,
+              "mean": 6.0,
+              "p50": 6,
+              "p99": 6,
+              "max": 6,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "hit": {
+              "n": 1348,
+              "min": 134,
+              "mean": 136.59050445103858,
+              "p50": 138,
+              "p99": 140,
+              "max": 140,
+              "instructions_for_max_first_word": "0x3eb17218"
+            },
+            "rne": {
+              "n": 722,
+              "min": 126,
+              "mean": 128.36288088642658,
+              "p50": 126,
+              "p99": 132,
+              "max": 132,
+              "instructions_for_max_first_word": "0x3eb17219"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 413,
+            "hit_probe_mean": 136.58111380145277,
+            "hit_50_same_words_mean": 33.280871670702176,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 33.8515625,
+            "scope_probe_plus_replayed_50_on_miss_mean": 146.053125,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9259257351595754,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.5903238369090977,
+              0.08273237179487154,
+              0.012603759765625
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                30.554133156358205,
+                24.929487179486713,
+                13.5087890625
+              ],
+              "free_oracle": [
+                30.554133156358205,
+                24.929487179486713,
+                13.5087890625
+              ],
+              "charge_all_and_splice_50": [
+                136.68605988683063,
+                44.54507211538597,
+                21.583038330078125
+              ],
+              "free_out_of_scope_and_splice_50": [
+                136.24161429778812,
+                39.31430288461437,
+                15.700225830078125
+              ],
+              "neutral_outside_inside_unit_cost": [
+                3.401402198053273,
+                20.717748397435678,
+                12.867156982421875
+              ]
+            }
+          }
+        }
+      }
+    },
+    "thumbv6m": {
+      "companion_ir_sha256": "c1d59232255defe625c6a251e301f0e70c9eb3d41fc9ebcb3b7e9e819caa34b7",
+      "elf_sha256": "e7a6a18c90baf62e4d7d151bb8fe16265c9fbcc3515e405e62481090b6a28772",
+      "asm_sha256": "fb5f0c2e78c67dd81e668d570f469e91f0b4c617cf72d08b0376653771e1f005",
+      "probe_only_sections": {
+        ".text": 1960,
+        ".rodata.mb_cut": 128,
+        ".rodata.mb_log": 96,
+        ".rodata.mb_recip": 1024
+      },
+      "probe_only_total_bytes": 3208,
+      "relocations": {
+        "2": 9
+      },
+      "lanes": {
+        "sigmoid": {
+          "grid_n": 8174,
+          "grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 11,
+              "mean": 11.0,
+              "p50": 11,
+              "p99": 11,
+              "max": 11,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "rne": {
+              "n": 770,
+              "min": 279,
+              "mean": 287.43636363636364,
+              "p50": 288,
+              "p99": 291,
+              "max": 291,
+              "instructions_for_max_first_word": "0xbe800001"
+            },
+            "hit": {
+              "n": 1300,
+              "min": 286,
+              "mean": 294.4330769230769,
+              "p50": 295,
+              "p99": 298,
+              "max": 298,
+              "instructions_for_max_first_word": "0xbe800000"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 407,
+            "hit_probe_mean": 294.4594594594595,
+            "hit_50_same_words_mean": 36.78869778869779,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 38.3171875,
+            "scope_probe_plus_replayed_50_on_miss_mean": 306.8671875,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9012580578544909,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.5710351195721272,
+              0.08153044871794847,
+              0.012420654296875
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                38.30230876804235,
+                29.180488782052027,
+                18.485015869140625
+              ],
+              "free_oracle": [
+                38.30230876804235,
+                29.180488782052027,
+                18.485015869140625
+              ],
+              "charge_all_and_splice_50": [
+                281.8663636522497,
+                73.19971955128113,
+                34.515289306640625
+              ],
+              "free_out_of_scope_and_splice_50": [
+                280.7802022886493,
+                63.609975961536115,
+                23.730133056640625
+              ],
+              "neutral_outside_inside_unit_cost": [
+                5.174184581492195,
+                24.39623397436,
+                17.75616455078125
+              ]
+            }
+          }
+        },
+        "tanh": {
+          "grid_n": 8274,
+          "grid_le_u32_sha256": "ba6662d00236a8723d405ee7b5a538228a75e0339d73314c5f8198e181b56e69",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 11,
+              "mean": 11.0,
+              "p50": 11,
+              "p99": 11,
+              "max": 11,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "rne": {
+              "n": 1329,
+              "min": 275,
+              "mean": 278.45748683220467,
+              "p50": 278,
+              "p99": 283,
+              "max": 288,
+              "instructions_for_max_first_word": "0x3e800000"
+            },
+            "hit": {
+              "n": 841,
+              "min": 285,
+              "mean": 288.4780023781213,
+              "p50": 288,
+              "p99": 293,
+              "max": 298,
+              "instructions_for_max_first_word": "0x3e800001"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 235,
+            "hit_probe_mean": 288.65531914893614,
+            "hit_50_same_words_mean": 35.62127659574468,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 36.640625,
+            "scope_probe_plus_replayed_50_on_miss_mean": 305.8296875,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9012580578544909,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.335209473123918,
+              0.04707532051282038,
+              0.007171630859375
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                36.98891738352177,
+                20.618589743588505,
+                14.51025390625
+              ],
+              "free_oracle": [
+                36.98891738352177,
+                20.618589743588505,
+                14.51025390625
+              ],
+              "charge_all_and_splice_50": [
+                280.18345979534007,
+                64.719751602568,
+                30.553009033203125
+              ],
+              "free_out_of_scope_and_splice_50": [
+                279.09729843174006,
+                55.13000801282059,
+                19.767852783203125
+              ],
+              "neutral_outside_inside_unit_cost": [
+                4.977255491086185,
+                16.049278846152966,
+                13.81414794921875
+              ]
+            }
+          }
+        },
+        "exp": {
+          "grid_n": 8174,
+          "grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c",
+          "routes": {
+            "scope": {
+              "n": 6104,
+              "min": 11,
+              "mean": 11.0,
+              "p50": 11,
+              "p99": 11,
+              "max": 11,
+              "instructions_for_max_first_word": "0x00000000"
+            },
+            "hit": {
+              "n": 1348,
+              "min": 285,
+              "mean": 291.2551928783383,
+              "p50": 291,
+              "p99": 297,
+              "max": 297,
+              "instructions_for_max_first_word": "0x3eb17218"
+            },
+            "rne": {
+              "n": 722,
+              "min": 278,
+              "mean": 283.93905817174516,
+              "p50": 283,
+              "p99": 290,
+              "max": 290,
+              "instructions_for_max_first_word": "0x3eb17219"
+            }
+          },
+          "pairing": {
+            "scope_pairs": 640,
+            "scope_hits": 413,
+            "hit_probe_mean": 291.2881355932203,
+            "hit_50_same_words_mean": 44.610169491525426,
+            "hit_faster_than_50": 0,
+            "scope_50_mean": 45.8125,
+            "scope_probe_plus_replayed_50_on_miss_mean": 305.7171875,
+            "unscored_weight_order": [
+              "typical",
+              "wide",
+              "uniform"
+            ],
+            "scope_distribution_mass": [
+              0.9259257351595754,
+              0.1282051282051278,
+              0.01953125
+            ],
+            "hit_distribution_mass_estimate": [
+              0.5903238369090977,
+              0.08273237179487154,
+              0.012603759765625
+            ],
+            "unscored_weighted_group_means": {
+              "baseline": [
+                43.09130533597559,
+                34.634615384617184,
+                20.2314453125
+              ],
+              "free_oracle": [
+                43.09130533597559,
+                34.634615384617184,
+                20.2314453125
+              ],
+              "charge_all_and_splice_50": [
+                285.19468530294756,
+                77.54547275640984,
+                36.092864990234375
+              ],
+              "free_out_of_scope_and_splice_50": [
+                284.37986838970266,
+                67.95572916666805,
+                25.307708740234375
+              ],
+              "neutral_outside_inside_unit_cost": [
+                4.256579146461091,
+                28.88942307692366,
+                19.356201171875
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "whole_pack_engineering_budget": {
+    "scope": "not official score: fixed unscored strata weighted by public Typical/Wide/Uniform distributions; no Hard or tail gain or loss",
+    "baseline_whole_fixed_code_tables_B": {
+      "rv32im": 18960,
+      "thumbv6m": 20500
+    },
+    "size_factor_IF_complete_entry_exactly_8192B_both_targets": 0.9299019025726784,
+    "size_factor_IF_impossible_0B_both_targets": 0.8767199215298841,
+    "shared_uniform_in_scope_retired_budget_for_proxy_0p90_IF_all_scope_words_hit_and_whole_8192B": 31.317757312143783,
+    "models": {
+      "free_oracle": {
+        "instructions_only_ratio": 1.0,
+        "conditional_ratio_IF_complete_entry_exactly_8192B_both_targets": 0.9299019025726784
+      },
+      "charge_all_and_splice_50": {
+        "instructions_only_ratio": 3.535839330778584,
+        "conditional_ratio_IF_complete_entry_exactly_8192B_both_targets": 3.287983720882311
+      },
+      "free_out_of_scope_and_splice_50": {
+        "instructions_only_ratio": 3.319439770923732,
+        "conditional_ratio_IF_complete_entry_exactly_8192B_both_targets": 3.086753358457394
+      }
+    }
+  },
+  "seconds": 12.191
+}

@@ -1,0 +1,78 @@
+{
+  "scope": "real GCC C11 entry.c with unmodified exact-c fallback; developer grid not full gate",
+  "compiler": "gcc (GCC) 13.1.0",
+  "host_native_compile_flags_no_sanitizer_for_size": [
+    "-std=c11",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ftrivial-auto-var-init=zero",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables"
+  ],
+  "host_UB_trap_flags": [
+    "-fsanitize=undefined",
+    "-fsanitize-undefined-trap-on-error",
+    "-ftrapv"
+  ],
+  "probe_sha256": "c18cffcab71dbedb679bf42e0214acb80122406930bbc9a097aa7c9d1c917c22",
+  "closed_entry_sha256": "5b059f666c7ef1f278d93318537b743f90ef240dafdd3949d53ff7504fab69b9",
+  "harness_sha256": "98c3a4cba6ebaf989ba93fd4195209768ec64fec2bc6d8d3d15796a35130697a",
+  "ref_sha256": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+  "archive_raw_sha256": "fb1f8c067fe333b8491d405648b77730a0cd67fd5aaa52cfb9fd280520654b3d",
+  "host_native_object_footprint_NOT_target": {
+    "with_fixed_exact_c": {
+      "sections": {
+        ".text": 7072,
+        ".rdata": 1280,
+        ".rdata$zzz": 32
+      },
+      "code_and_readonly_bytes": 8384
+    },
+    "fixed_exact_c_alone": {
+      "sections": {
+        ".text": 5952,
+        ".rdata": 32,
+        ".rdata$zzz": 32
+      },
+      "code_and_readonly_bytes": 6016
+    },
+    "finite_probe": {
+      "sections": {
+        ".text": 1040,
+        ".rdata": 1248,
+        ".rdata$zzz": 32
+      },
+      "code_and_readonly_bytes": 2320
+    }
+  },
+  "whole_fixed_target_code_and_table_bytes": "UNKNOWN",
+  "whole_8KiB_target_goal_established": false,
+  "scope_per_function": {
+    "sigmoid": {
+      "words": 333289,
+      "grid_le_u32_sha256": "36bf2943d573afb9b2a80abfd5994e6c5fad7470499eab27b572a340e0280037",
+      "accepted": 207342,
+      "called_actual_exact_c_fallback": 125947,
+      "mismatches": 0,
+      "model_grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c"
+    },
+    "tanh": {
+      "words": 333389,
+      "grid_le_u32_sha256": "c71a39287c0e9269f33aca56c6866f628cc8992d92b7963c456ba16bd76eaf1c",
+      "accepted": 125680,
+      "called_actual_exact_c_fallback": 207709,
+      "mismatches": 0,
+      "model_grid_le_u32_sha256": "ba6662d00236a8723d405ee7b5a538228a75e0339d73314c5f8198e181b56e69"
+    },
+    "exp": {
+      "words": 333289,
+      "grid_le_u32_sha256": "36bf2943d573afb9b2a80abfd5994e6c5fad7470499eab27b572a340e0280037",
+      "accepted": 206916,
+      "called_actual_exact_c_fallback": 126373,
+      "mismatches": 0,
+      "model_grid_le_u32_sha256": "5d4ff878ccea885af1854fd17916f230947dea34f784d4f719aa233d3152dd3c"
+    }
+  },
+  "seconds": 22.893
+}

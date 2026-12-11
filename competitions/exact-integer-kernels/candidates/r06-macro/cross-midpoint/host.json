@@ -1,0 +1,95 @@
+{
+  "scope": "GCC UB-trap: two labelled sets of caller-certified packets; actual full fixed exact-c called in a test wrapper on miss",
+  "source_sha256": "f976e04f76bd3d55f850f40202c45806ce298b0ef18bec5a37ce3c2b0dea7e52",
+  "reference_sha256": "3c18cfc155333a15fb5e3b8fffa041b793e5892f13f8b4b1c67d5424da0ca2df",
+  "compiler": "gcc (GCC) 13.1.0",
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ftrivial-auto-var-init=zero",
+    "-fsanitize=undefined",
+    "-fsanitize-undefined-trap-on-error",
+    "-ftrapv"
+  ],
+  "fixture_policy": "archived seedless words in natural central domain plus 33 equally stepped words/binade & 5 edges; candidates exact or perturbed +/-3/8 ULP; off-contract seam perturbations deleted without testing that packet",
+  "packet_count": 10824,
+  "accepted": 9455,
+  "actual_reference_fallback_calls": 1369,
+  "mismatches_on_contract": 0,
+  "routes": {
+    "sigmoid/oracle_rank/unchanged": 1729,
+    "sigmoid/inexact_rank/unchanged": 1099,
+    "sigmoid/inexact_rank/adjacent": 630,
+    "sigmoid/oracle_rank/ambiguous": 89,
+    "sigmoid/inexact_rank/ambiguous": 89,
+    "tanh/oracle_rank/unchanged": 1234,
+    "tanh/inexact_rank/adjacent": 423,
+    "tanh/inexact_rank/unchanged": 812,
+    "tanh/oracle_rank/ambiguous": 410,
+    "tanh/inexact_rank/ambiguous": 406,
+    "tanh/inexact_rank/seam": 93,
+    "tanh/oracle_rank/seam": 174,
+    "exp/oracle_rank/unchanged": 1764,
+    "exp/inexact_rank/unchanged": 1128,
+    "exp/inexact_rank/adjacent": 636,
+    "exp/oracle_rank/ambiguous": 54,
+    "exp/inexact_rank/ambiguous": 54
+  },
+  "guards": {
+    "sigmoid+": {
+      "rational_error": "167772169/8",
+      "integer_margin": 33554432
+    },
+    "sigmoid-": {
+      "rational_error": "234881033/8",
+      "integer_margin": 33554432
+    },
+    "tanh": {
+      "rational_error": "1241514001/8",
+      "integer_margin": 167772162
+    },
+    "exp+": {
+      "rational_error": "33554435/4",
+      "integer_margin": 16777216
+    },
+    "exp-": {
+      "rational_error": "4194304",
+      "integer_margin": 16777216
+    }
+  },
+  "out_of_contract_low_word_counterexample": {
+    "fn": "sigmoid",
+    "input": "3d000000",
+    "wrong_candidate": "3f01fff7",
+    "returned_without_rank_radius": "3f01fff7",
+    "exact_c": "3f01fff5",
+    "candidate_rank_offset": 2,
+    "exact_integer_center_det": -3521298051,
+    "aliased_signed_low_word": 773669245,
+    "integer_d": 2114448085,
+    "m": 2081412522,
+    "n": 1,
+    "true_candidate_distance_ulp_range_from_rational_bound": [
+      1.6656250953674316,
+      1.6656251549720764
+    ],
+    "even_exact_E_after_wrong_lift_is_strictly_inside_candidate_cell": true
+  },
+  "raw_packet_fields": [
+    "fn",
+    "w",
+    "scenario",
+    "candidate",
+    "m",
+    "n",
+    "accepted_or_zero",
+    "route",
+    "ideal_phase",
+    "ideal_d",
+    "ideal_dyadic_relation_result",
+    "exact_c"
+  ],
+  "packets_gzip_sha256": "814aafe0dfc5d562fa1e471f2e7c64e77d2da5a39762f0c338ee88765e5a48fd"
+}
