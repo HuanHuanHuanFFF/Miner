@@ -187,6 +187,13 @@ if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r03-90m/
   run_logged "$OUT_DIR/r05-public-portfolio.log" "$PYTHON" "$R05/public-portfolio/profile.py" \
     "$BASE" "$OUT_DIR/r05-public-portfolio.json"
 fi
+if [[ "$CANDIDATE_REL" == competitions/exact-integer-kernels/candidates/r05-resume/whole-cfg/repair/entry.c ]]; then
+  run_logged "$OUT_DIR/r05-family.log" "$PYTHON" "$R05/measurement/compare_family.py" \
+    "$ROOT" "$R05/measurement/family-plan.json" "$BASE" "$OUT_DIR/compare.json" \
+    "$OUT_DIR/family" "$SEED_VALUE"
+  run_logged "$OUT_DIR/r05-exp-hot-trace.log" "$PYTHON" "$R05/measurement/exp_hot_trace.py" \
+    "$OUT_DIR/family" "$BASE" "$OUT_DIR/r05-exp-hot-trace.json"
+fi
 
 cat "$OUT_DIR/compare.json"
 printf 'evidence_dir=%s\n' "$OUT_DIR"

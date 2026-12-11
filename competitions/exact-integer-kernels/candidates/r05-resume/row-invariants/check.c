@@ -24,8 +24,13 @@ int main(int argc, char **argv)
         return 0;
     }
     uint32_t dense=0, grid=0;
+#if AUDIT_TAIL
+    const uint32_t end=0x43000000u;
+#else
+    const uint32_t end=0x41000000u;
+#endif
     for (uint32_t s=0; s<=1; ++s) {
-        for (uint32_t a=0x3a800000u; a<0x41000000u; ++a) {
+        for (uint32_t a=0x3a800000u; a<end; ++a) {
             uint32_t w=a|(s<<31);
             uint32_t y=after_exp(w), v=before_exp(w);
             if (y != v) {
