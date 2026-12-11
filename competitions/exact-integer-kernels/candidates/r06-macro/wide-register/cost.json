@@ -1,0 +1,702 @@
+{
+  "status": "PASS",
+  "scope": "blind historical group/conditional proxy, no benchmark inputs or official score",
+  "bodies": "actual C-equivalent LLVM probe exit counts; no fixed frontend and no exact-c body on target",
+  "verified_probe_sha256": "8d61c661834ab3ba452b50850b96d81ad991641ef1059db1e319e2883bccfcfa",
+  "assumptions": {
+    "fallback": "charges full fallback-path probe plus historical #50 signed-binade mean; not precise conditional old/actual fallback counts and not #50 legality",
+    "wide_calibration": "historical signed-binade probe costs above one scaled to reproduce frozen Wide means",
+    "uniform_low_bins": "reuse e=-126 observations for e<-31 after checking prior e=-126,-100,-64,-31 agree",
+    "all_calls_charged_hard": "no hard savings, cheapest outside prefix plus one wrapper instruction",
+    "free_dispatch_hard": "Hard frozen; no actual success/fallback overlap assumed",
+    "free_select": "compares each observed accepted instruction count to its full-binade historical mean; not a true paired oracle or an information-theoretic bound",
+    "best_coupling": "use old conditional development min/mean/max, assign slow cases as favorably as possible against accepted new costs at fixed mean; observed min/max are not universal caps on all old inputs",
+    "layout": "whole isolated .text/.rodata charged as additive in full/clean; no target link gate"
+  },
+  "estimated": {
+    "48762547013": {
+      "scenarios": {
+        "all_calls_charged_historical_conditional_fallback": {
+          "rv32im": 40.14581689301488,
+          "thumbv6m": 55.29031121771115,
+          "overall": 47.113423884324504,
+          "ratio_to_frozen": 1.3878814811858606
+        },
+        "free_outside_dispatch_charge_reject_inside": {
+          "rv32im": 33.659315057824834,
+          "thumbv6m": 45.89789817559668,
+          "overall": 39.305111820021224,
+          "ratio_to_frozen": 1.1578618642721272
+        },
+        "free_per_word_choose_old_or_certified_mean": {
+          "rv32im": 28.443933655008042,
+          "thumbv6m": 40.49984507238076,
+          "overall": 33.94075582948769,
+          "ratio_to_frozen": 0.9998370440843709
+        },
+        "free_and_best_coupling_under_dev_binade_cost_support": {
+          "rv32im": 28.443463015552084,
+          "thumbv6m": 40.488421425303336,
+          "overall": 33.93568796073983,
+          "ratio_to_frozen": 0.9996877532749933
+        }
+      },
+      "lanes": {
+        "rv32im/exp/typical": {
+          "frozen_mean": 30.5525,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 6.554314265346738,
+          "old_charged_replaced_mean": 0.17637510930789446,
+          "oracle_mean": 30.5525,
+          "coupling_best_mean": 30.551988673555492,
+          "inherited_outer_guard_mean": 30.980306039270204,
+          "all_prefix_and_old_fallback_mean": 37.930439156038844
+        },
+        "rv32im/exp/wide": {
+          "frozen_mean": 24.919,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 32.66666666666666,
+          "old_charged_replaced_mean": 12.641481437060378,
+          "oracle_mean": 24.919,
+          "coupling_best_mean": 24.9161552639659,
+          "inherited_outer_guard_mean": 42.94418522960629,
+          "all_prefix_and_old_fallback_mean": 45.94418522960633
+        },
+        "rv32im/exp/uniform": {
+          "frozen_mean": 13.288,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 13.0625,
+          "old_charged_replaced_mean": 5.486029677503691,
+          "oracle_mean": 13.288,
+          "coupling_best_mean": 13.28757275390625,
+          "inherited_outer_guard_mean": 17.72384532249631,
+          "all_prefix_and_old_fallback_mean": 21.86447032249631
+        },
+        "rv32im/sigmoid/typical": {
+          "frozen_mean": 28.779,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 6.497026837884732,
+          "old_charged_replaced_mean": 0.2811952363891951,
+          "oracle_mean": 28.779,
+          "coupling_best_mean": 28.779,
+          "inherited_outer_guard_mean": 29.06464090992313,
+          "all_prefix_and_old_fallback_mean": 35.994831601495534
+        },
+        "rv32im/sigmoid/wide": {
+          "frozen_mean": 20.581,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 21.782051282051277,
+          "old_charged_replaced_mean": 11.08202083894067,
+          "oracle_mean": 20.581,
+          "coupling_best_mean": 20.581,
+          "inherited_outer_guard_mean": 29.281030443110616,
+          "all_prefix_and_old_fallback_mean": 32.28103044311061
+        },
+        "rv32im/sigmoid/uniform": {
+          "frozen_mean": 12.469,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 10.654296875,
+          "old_charged_replaced_mean": 5.048903337613805,
+          "oracle_mean": 12.469,
+          "coupling_best_mean": 12.469,
+          "inherited_outer_guard_mean": 14.933768537386197,
+          "all_prefix_and_old_fallback_mean": 19.074393537386197
+        },
+        "rv32im/tanh/typical": {
+          "frozen_mean": 25.677,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 6.762084484476111,
+          "old_charged_replaced_mean": 0.22261617638448256,
+          "oracle_mean": 25.677,
+          "coupling_best_mean": 25.676977274592144,
+          "inherited_outer_guard_mean": 26.28627761651922,
+          "all_prefix_and_old_fallback_mean": 33.21646830809163
+        },
+        "rv32im/tanh/wide": {
+          "frozen_mean": 14.246,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 18.820512820512818,
+          "old_charged_replaced_mean": 6.7699911908996615,
+          "oracle_mean": 14.246,
+          "coupling_best_mean": 14.24581361880223,
+          "inherited_outer_guard_mean": 24.29652162961316,
+          "all_prefix_and_old_fallback_mean": 27.296521629613153
+        },
+        "rv32im/tanh/uniform": {
+          "frozen_mean": 9.245,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 8.703125,
+          "old_charged_replaced_mean": 3.657270776943898,
+          "oracle_mean": 9.245,
+          "coupling_best_mean": 9.244969482421874,
+          "inherited_outer_guard_mean": 11.150229223056101,
+          "all_prefix_and_old_fallback_mean": 15.290854223056101
+        },
+        "thumbv6m/exp/typical": {
+          "frozen_mean": 42.9545,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 9.770271225891387,
+          "old_charged_replaced_mean": 0.24594858150700855,
+          "oracle_mean": 42.9545,
+          "coupling_best_mean": 42.9544796009691,
+          "inherited_outer_guard_mean": 43.55362296923142,
+          "all_prefix_and_old_fallback_mean": 53.47882264438438
+        },
+        "thumbv6m/exp/wide": {
+          "frozen_mean": 34.586,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 41.19765798505951,
+          "old_charged_replaced_mean": 17.620885579712514,
+          "oracle_mean": 34.586,
+          "coupling_best_mean": 34.57485052959092,
+          "inherited_outer_guard_mean": 55.162772405347035,
+          "all_prefix_and_old_fallback_mean": 59.16277240534703
+        },
+        "thumbv6m/exp/uniform": {
+          "frozen_mean": 19.96,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 16.90511195866142,
+          "old_charged_replaced_mean": 8.115371583953616,
+          "oracle_mean": 19.96,
+          "coupling_best_mean": 19.95835205078125,
+          "inherited_outer_guard_mean": 24.0388028747078,
+          "all_prefix_and_old_fallback_mean": 29.7497403747078
+        },
+        "thumbv6m/sigmoid/typical": {
+          "frozen_mean": 37.8565,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 10.554392368844471,
+          "old_charged_replaced_mean": 0.41655309954999076,
+          "oracle_mean": 37.85649992232254,
+          "coupling_best_mean": 37.855635008341544,
+          "inherited_outer_guard_mean": 38.1106881166738,
+          "all_prefix_and_old_fallback_mean": 48.994339269294485
+        },
+        "thumbv6m/sigmoid/wide": {
+          "frozen_mean": 29.418,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 27.829699172218845,
+          "old_charged_replaced_mean": 15.903877640030649,
+          "oracle_mean": 29.325834733649984,
+          "coupling_best_mean": 29.314832479737657,
+          "inherited_outer_guard_mean": 38.01048819885487,
+          "all_prefix_and_old_fallback_mean": 42.3438215321882
+        },
+        "thumbv6m/sigmoid/uniform": {
+          "frozen_mean": 18.76,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 14.966243233267715,
+          "old_charged_replaced_mean": 7.653093953770915,
+          "oracle_mean": 18.746328125,
+          "coupling_best_mean": 18.744710693359377,
+          "inherited_outer_guard_mean": 20.838774279496803,
+          "all_prefix_and_old_fallback_mean": 27.073149279496803
+        },
+        "thumbv6m/tanh/typical": {
+          "frozen_mean": 37.07,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 9.767181531673131,
+          "old_charged_replaced_mean": 0.3082723582726434,
+          "oracle_mean": 37.07,
+          "coupling_best_mean": 37.06386733437605,
+          "inherited_outer_guard_mean": 37.633623136041884,
+          "all_prefix_and_old_fallback_mean": 47.52890917340049
+        },
+        "thumbv6m/tanh/wide": {
+          "frozen_mean": 20.919,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 21.353725015142373,
+          "old_charged_replaced_mean": 9.42382018569309,
+          "oracle_mean": 20.919,
+          "coupling_best_mean": 20.883553733010004,
+          "inherited_outer_guard_mean": 29.848904829449246,
+          "all_prefix_and_old_fallback_mean": 33.84890482944924
+        },
+        "thumbv6m/tanh/uniform": {
+          "frozen_mean": 14.826,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 11.632012795275589,
+          "old_charged_replaced_mean": 5.15974222018024,
+          "oracle_mean": 14.826,
+          "coupling_best_mean": 14.821260653652988,
+          "inherited_outer_guard_mean": 16.58733307509535,
+          "all_prefix_and_old_fallback_mean": 22.29827057509535
+        }
+      }
+    },
+    "48756963948": {
+      "scenarios": {
+        "all_calls_charged_historical_conditional_fallback": {
+          "rv32im": 40.14641331082567,
+          "thumbv6m": 55.0940810185426,
+          "overall": 47.03009406274377,
+          "ratio_to_frozen": 1.3926264266264434
+        },
+        "free_outside_dispatch_charge_reject_inside": {
+          "rv32im": 33.65648377756333,
+          "thumbv6m": 45.69589331412971,
+          "overall": 39.21687254267315,
+          "ratio_to_frozen": 1.1612660820900205
+        },
+        "free_per_word_choose_old_or_certified_mean": {
+          "rv32im": 28.372817362921143,
+          "thumbv6m": 40.18262710915144,
+          "overall": 33.76528306012431,
+          "ratio_to_frozen": 0.9998369433264956
+        },
+        "free_and_best_coupling_under_dev_binade_cost_support": {
+          "rv32im": 28.372407360942088,
+          "thumbv6m": 40.17322096803059,
+          "overall": 33.761086924240225,
+          "ratio_to_frozen": 0.9997126899130515
+        }
+      },
+      "lanes": {
+        "rv32im/exp/typical": {
+          "frozen_mean": 30.6845,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 6.554314265346738,
+          "old_charged_replaced_mean": 0.17637510930789446,
+          "oracle_mean": 30.6845,
+          "coupling_best_mean": 30.683988673555493,
+          "inherited_outer_guard_mean": 31.112306039270205,
+          "all_prefix_and_old_fallback_mean": 38.06243915603884
+        },
+        "rv32im/exp/wide": {
+          "frozen_mean": 24.764,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 32.66666666666666,
+          "old_charged_replaced_mean": 12.563745472778029,
+          "oracle_mean": 24.764,
+          "coupling_best_mean": 24.76136062739796,
+          "inherited_outer_guard_mean": 42.86692119388864,
+          "all_prefix_and_old_fallback_mean": 45.86692119388867
+        },
+        "rv32im/exp/uniform": {
+          "frozen_mean": 13.778,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 13.0625,
+          "old_charged_replaced_mean": 5.486029677503691,
+          "oracle_mean": 13.778,
+          "coupling_best_mean": 13.77757275390625,
+          "inherited_outer_guard_mean": 18.213845322496308,
+          "all_prefix_and_old_fallback_mean": 22.35447032249631
+        },
+        "rv32im/sigmoid/typical": {
+          "frozen_mean": 29.2545,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 6.497026837884732,
+          "old_charged_replaced_mean": 0.2811952363891951,
+          "oracle_mean": 29.2545,
+          "coupling_best_mean": 29.2545,
+          "inherited_outer_guard_mean": 29.54014090992313,
+          "all_prefix_and_old_fallback_mean": 36.47033160149554
+        },
+        "rv32im/sigmoid/wide": {
+          "frozen_mean": 20.715,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 21.782051282051277,
+          "old_charged_replaced_mean": 11.15330523631301,
+          "oracle_mean": 20.715,
+          "coupling_best_mean": 20.715,
+          "inherited_outer_guard_mean": 29.34374604573827,
+          "all_prefix_and_old_fallback_mean": 32.343746045738264
+        },
+        "rv32im/sigmoid/uniform": {
+          "frozen_mean": 11.987,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 10.654296875,
+          "old_charged_replaced_mean": 5.048903337613805,
+          "oracle_mean": 11.987,
+          "coupling_best_mean": 11.987,
+          "inherited_outer_guard_mean": 14.451768537386197,
+          "all_prefix_and_old_fallback_mean": 18.592393537386197
+        },
+        "rv32im/tanh/typical": {
+          "frozen_mean": 25.491,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 6.762084484476111,
+          "old_charged_replaced_mean": 0.22261617638448256,
+          "oracle_mean": 25.491,
+          "coupling_best_mean": 25.490977274592144,
+          "inherited_outer_guard_mean": 26.10027761651922,
+          "all_prefix_and_old_fallback_mean": 33.03046830809163
+        },
+        "rv32im/tanh/wide": {
+          "frozen_mean": 13.763,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 18.820512820512818,
+          "old_charged_replaced_mean": 6.546093312796294,
+          "oracle_mean": 13.763,
+          "coupling_best_mean": 13.763,
+          "inherited_outer_guard_mean": 24.037419507716525,
+          "all_prefix_and_old_fallback_mean": 27.037419507716514
+        },
+        "rv32im/tanh/uniform": {
+          "frozen_mean": 8.988,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 8.703125,
+          "old_charged_replaced_mean": 3.657270776943898,
+          "oracle_mean": 8.988,
+          "coupling_best_mean": 8.987969482421875,
+          "inherited_outer_guard_mean": 10.893229223056101,
+          "all_prefix_and_old_fallback_mean": 15.033854223056101
+        },
+        "thumbv6m/exp/typical": {
+          "frozen_mean": 43.0,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 9.770271225891387,
+          "old_charged_replaced_mean": 0.24594858150700855,
+          "oracle_mean": 43.0,
+          "coupling_best_mean": 42.9999796009691,
+          "inherited_outer_guard_mean": 43.599122969231416,
+          "all_prefix_and_old_fallback_mean": 53.52432264438438
+        },
+        "thumbv6m/exp/wide": {
+          "frozen_mean": 34.321,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 41.19765798505951,
+          "old_charged_replaced_mean": 17.486947061642997,
+          "oracle_mean": 34.321,
+          "coupling_best_mean": 34.31088368034793,
+          "inherited_outer_guard_mean": 55.031710923416554,
+          "all_prefix_and_old_fallback_mean": 59.03171092341654
+        },
+        "thumbv6m/exp/uniform": {
+          "frozen_mean": 20.524,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 16.90511195866142,
+          "old_charged_replaced_mean": 8.115371583953616,
+          "oracle_mean": 20.524,
+          "coupling_best_mean": 20.52235205078125,
+          "inherited_outer_guard_mean": 24.602802874707802,
+          "all_prefix_and_old_fallback_mean": 30.313740374707802
+        },
+        "thumbv6m/sigmoid/typical": {
+          "frozen_mean": 38.22,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 10.554392368844471,
+          "old_charged_replaced_mean": 0.41655309954999076,
+          "oracle_mean": 38.21999992232254,
+          "coupling_best_mean": 38.219135008341546,
+          "inherited_outer_guard_mean": 38.4741881166738,
+          "all_prefix_and_old_fallback_mean": 49.35783926929449
+        },
+        "thumbv6m/sigmoid/wide": {
+          "frozen_mean": 29.409,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 27.829699172218845,
+          "old_charged_replaced_mean": 15.899051621266352,
+          "oracle_mean": 29.31692482643019,
+          "coupling_best_mean": 29.305936905460168,
+          "inherited_outer_guard_mean": 38.00631421761917,
+          "all_prefix_and_old_fallback_mean": 42.33964755095249
+        },
+        "thumbv6m/sigmoid/uniform": {
+          "frozen_mean": 18.144,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 14.966243233267715,
+          "old_charged_replaced_mean": 7.653093953770915,
+          "oracle_mean": 18.130328125,
+          "coupling_best_mean": 18.128710693359373,
+          "inherited_outer_guard_mean": 20.2227742794968,
+          "all_prefix_and_old_fallback_mean": 26.4571492794968
+        },
+        "thumbv6m/tanh/typical": {
+          "frozen_mean": 36.657,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 9.767181531673131,
+          "old_charged_replaced_mean": 0.3082723582726434,
+          "oracle_mean": 36.657,
+          "coupling_best_mean": 36.650867334376045,
+          "inherited_outer_guard_mean": 37.22062313604188,
+          "all_prefix_and_old_fallback_mean": 47.11590917340048
+        },
+        "thumbv6m/tanh/wide": {
+          "frozen_mean": 19.967,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 21.353725015142373,
+          "old_charged_replaced_mean": 9.0035187657346,
+          "oracle_mean": 19.967,
+          "coupling_best_mean": 19.942267604912157,
+          "inherited_outer_guard_mean": 29.31720624940774,
+          "all_prefix_and_old_fallback_mean": 33.317206249407725
+        },
+        "thumbv6m/tanh/uniform": {
+          "frozen_mean": 14.45,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 11.632012795275589,
+          "old_charged_replaced_mean": 5.15974222018024,
+          "oracle_mean": 14.45,
+          "coupling_best_mean": 14.445260653652987,
+          "inherited_outer_guard_mean": 16.21133307509535,
+          "all_prefix_and_old_fallback_mean": 21.922270575095347
+        }
+      }
+    },
+    "48755072668": {
+      "scenarios": {
+        "all_calls_charged_historical_conditional_fallback": {
+          "rv32im": 40.199836249292645,
+          "thumbv6m": 55.28437646459064,
+          "overall": 47.14258033901827,
+          "ratio_to_frozen": 1.391689748472327
+        },
+        "free_outside_dispatch_charge_reject_inside": {
+          "rv32im": 33.72133316739215,
+          "thumbv6m": 45.90991385609878,
+          "overall": 39.34645474280727,
+          "ratio_to_frozen": 1.1615413774662204
+        },
+        "free_per_word_choose_old_or_certified_mean": {
+          "rv32im": 28.426798993466694,
+          "thumbv6m": 40.35384937150494,
+          "overall": 33.86931892873554,
+          "ratio_to_frozen": 0.9998515906828398
+        },
+        "free_and_best_coupling_under_dev_binade_cost_support": {
+          "rv32im": 28.42634367393425,
+          "thumbv6m": 40.342962314117756,
+          "overall": 33.86447861056906,
+          "ratio_to_frozen": 0.9997087003038408
+        }
+      },
+      "lanes": {
+        "rv32im/exp/typical": {
+          "frozen_mean": 30.536,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 6.554314265346738,
+          "old_charged_replaced_mean": 0.17637510930789446,
+          "oracle_mean": 30.536,
+          "coupling_best_mean": 30.535488673555495,
+          "inherited_outer_guard_mean": 30.963806039270207,
+          "all_prefix_and_old_fallback_mean": 37.91393915603884
+        },
+        "rv32im/exp/wide": {
+          "frozen_mean": 24.45,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 32.66666666666666,
+          "old_charged_replaced_mean": 12.406267454812497,
+          "oracle_mean": 24.45,
+          "coupling_best_mean": 24.44777665396355,
+          "inherited_outer_guard_mean": 42.71039921185417,
+          "all_prefix_and_old_fallback_mean": 45.71039921185421
+        },
+        "rv32im/exp/uniform": {
+          "frozen_mean": 13.941,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 13.0625,
+          "old_charged_replaced_mean": 5.486029677503691,
+          "oracle_mean": 13.941,
+          "coupling_best_mean": 13.94057275390625,
+          "inherited_outer_guard_mean": 18.376845322496308,
+          "all_prefix_and_old_fallback_mean": 22.517470322496308
+        },
+        "rv32im/sigmoid/typical": {
+          "frozen_mean": 29.065,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 6.497026837884732,
+          "old_charged_replaced_mean": 0.2811952363891951,
+          "oracle_mean": 29.065,
+          "coupling_best_mean": 29.065,
+          "inherited_outer_guard_mean": 29.350640909923133,
+          "all_prefix_and_old_fallback_mean": 36.280831601495535
+        },
+        "rv32im/sigmoid/wide": {
+          "frozen_mean": 19.854,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 21.782051282051277,
+          "old_charged_replaced_mean": 10.695276384539975,
+          "oracle_mean": 19.854,
+          "coupling_best_mean": 19.854,
+          "inherited_outer_guard_mean": 28.940774897511307,
+          "all_prefix_and_old_fallback_mean": 31.940774897511297
+        },
+        "rv32im/sigmoid/uniform": {
+          "frozen_mean": 12.309,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 10.654296875,
+          "old_charged_replaced_mean": 5.048903337613805,
+          "oracle_mean": 12.309,
+          "coupling_best_mean": 12.309,
+          "inherited_outer_guard_mean": 14.773768537386196,
+          "all_prefix_and_old_fallback_mean": 18.914393537386196
+        },
+        "rv32im/tanh/typical": {
+          "frozen_mean": 25.6655,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 6.762084484476111,
+          "old_charged_replaced_mean": 0.22261617638448256,
+          "oracle_mean": 25.6655,
+          "coupling_best_mean": 25.665477274592146,
+          "inherited_outer_guard_mean": 26.274777616519223,
+          "all_prefix_and_old_fallback_mean": 33.20496830809163
+        },
+        "rv32im/tanh/wide": {
+          "frozen_mean": 14.491,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 18.820512820512818,
+          "old_charged_replaced_mean": 6.883562578343399,
+          "oracle_mean": 14.491,
+          "coupling_best_mean": 14.490547105234816,
+          "inherited_outer_guard_mean": 24.427950242169423,
+          "all_prefix_and_old_fallback_mean": 27.427950242169416
+        },
+        "rv32im/tanh/uniform": {
+          "frozen_mean": 9.236,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 8.703125,
+          "old_charged_replaced_mean": 3.657270776943898,
+          "oracle_mean": 9.236,
+          "coupling_best_mean": 9.235969482421876,
+          "inherited_outer_guard_mean": 11.141229223056103,
+          "all_prefix_and_old_fallback_mean": 15.281854223056103
+        },
+        "thumbv6m/exp/typical": {
+          "frozen_mean": 42.8905,
+          "domain_mass": 0.008311147205226693,
+          "certified_mass": 0.005893458504831074,
+          "probe_instructions_mean": 9.770271225891387,
+          "old_charged_replaced_mean": 0.24594858150700855,
+          "oracle_mean": 42.8905,
+          "coupling_best_mean": 42.8904796009691,
+          "inherited_outer_guard_mean": 43.48962296923142,
+          "all_prefix_and_old_fallback_mean": 53.41482264438438
+        },
+        "thumbv6m/exp/wide": {
+          "frozen_mean": 33.936,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6455683424187365,
+          "probe_instructions_mean": 41.19765798505951,
+          "old_charged_replaced_mean": 17.292357139164636,
+          "oracle_mean": 33.936,
+          "coupling_best_mean": 33.92738467295718,
+          "inherited_outer_guard_mean": 54.841300845894914,
+          "all_prefix_and_old_fallback_mean": 58.84130084589491
+        },
+        "thumbv6m/exp/uniform": {
+          "frozen_mean": 20.759,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47334830216535434,
+          "probe_instructions_mean": 16.90511195866142,
+          "old_charged_replaced_mean": 8.115371583953616,
+          "oracle_mean": 20.759,
+          "coupling_best_mean": 20.75735205078125,
+          "inherited_outer_guard_mean": 24.8378028747078,
+          "all_prefix_and_old_fallback_mean": 30.5487403747078
+        },
+        "thumbv6m/sigmoid/typical": {
+          "frozen_mean": 38.305,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.011425901424890108,
+          "probe_instructions_mean": 10.554392368844471,
+          "old_charged_replaced_mean": 0.41655309954999076,
+          "oracle_mean": 38.304999922322544,
+          "coupling_best_mean": 38.30413500834155,
+          "inherited_outer_guard_mean": 38.5591881166738,
+          "all_prefix_and_old_fallback_mean": 49.44283926929448
+        },
+        "thumbv6m/sigmoid/wide": {
+          "frozen_mean": 28.223,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6654552796285079,
+          "probe_instructions_mean": 27.829699172218845,
+          "old_charged_replaced_mean": 15.263089592994238,
+          "oracle_mean": 28.142797052799676,
+          "coupling_best_mean": 28.13369789511571,
+          "inherited_outer_guard_mean": 37.45627624589129,
+          "all_prefix_and_old_fallback_mean": 41.7896095792246
+        },
+        "thumbv6m/sigmoid/uniform": {
+          "frozen_mean": 18.593,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47637795275590555,
+          "probe_instructions_mean": 14.966243233267715,
+          "old_charged_replaced_mean": 7.653093953770915,
+          "oracle_mean": 18.579328125,
+          "coupling_best_mean": 18.577710693359375,
+          "inherited_outer_guard_mean": 20.671774279496802,
+          "all_prefix_and_old_fallback_mean": 26.906149279496802
+        },
+        "thumbv6m/tanh/typical": {
+          "frozen_mean": 37.0405,
+          "domain_mass": 0.011634884737932205,
+          "certified_mass": 0.007909618908701205,
+          "probe_instructions_mean": 9.767181531673131,
+          "old_charged_replaced_mean": 0.3082723582726434,
+          "oracle_mean": 37.0405,
+          "coupling_best_mean": 37.03436733437605,
+          "inherited_outer_guard_mean": 37.604123136041885,
+          "all_prefix_and_old_fallback_mean": 47.499409173400494
+        },
+        "thumbv6m/tanh/wide": {
+          "frozen_mean": 20.915,
+          "domain_mass": 0.6666666666666663,
+          "certified_mass": 0.6297193620028267,
+          "probe_instructions_mean": 21.353725015142373,
+          "old_charged_replaced_mean": 9.422054213340322,
+          "oracle_mean": 20.915,
+          "coupling_best_mean": 20.879598749278497,
+          "inherited_outer_guard_mean": 29.846670801802013,
+          "all_prefix_and_old_fallback_mean": 33.846670801802
+        },
+        "thumbv6m/tanh/uniform": {
+          "frozen_mean": 14.807,
+          "domain_mass": 0.4765625,
+          "certified_mass": 0.47093380905511817,
+          "probe_instructions_mean": 11.632012795275589,
+          "old_charged_replaced_mean": 5.15974222018024,
+          "oracle_mean": 14.807,
+          "coupling_best_mean": 14.802260653652988,
+          "inherited_outer_guard_mean": 16.56833307509535,
+          "all_prefix_and_old_fallback_mean": 22.27927057509535
+        }
+      }
+    }
+  }
+}
