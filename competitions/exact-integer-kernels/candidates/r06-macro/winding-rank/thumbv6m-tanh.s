@@ -1,0 +1,346 @@
+	.syntax unified
+	.eabi_attribute	67, "2.09"
+	.cpu	cortex-m0plus
+	.eabi_attribute	6, 12
+	.eabi_attribute	7, 77
+	.eabi_attribute	8, 0
+	.eabi_attribute	9, 1
+	.eabi_attribute	34, 0
+	.eabi_attribute	17, 1
+	.eabi_attribute	20, 1
+	.eabi_attribute	21, 0
+	.eabi_attribute	23, 3
+	.eabi_attribute	24, 1
+	.eabi_attribute	25, 1
+	.eabi_attribute	38, 1
+	.eabi_attribute	14, 0
+	.file	"<string>"
+	.text
+	.globl	front
+	.p2align	2
+	.type	front,%function
+	.code	16
+	.thumb_func
+front:
+	.fnstart
+	ldr	r2, .LCPI0_0
+	adds	r2, r0, r2
+	lsrs	r3, r2, #20
+	ldr	r2, .LCPI0_1
+	muls	r2, r3, r2
+	lsrs	r3, r2, #28
+	bne	.LBB0_3
+	lsrs	r2, r2, #20
+	lsls	r2, r2, #2
+	ldr	r3, .LCPI0_3
+	ldr	r2, [r3, r2]
+	muls	r0, r2, r0
+	adds	r0, r0, r1
+	lsls	r1, r0, #27
+	lsrs	r1, r1, #28
+	beq	.LBB0_6
+	asrs	r0, r0, #5
+	adds	r0, r0, r2
+	bx	lr
+.LBB0_3:
+	lsls	r1, r0, #1
+	lsrs	r2, r1, #24
+	cmp	r2, #115
+	blo	.LBB0_7
+	movs	r2, #255
+	lsls	r2, r2, #24
+	cmp	r1, r2
+	bhi	.LBB0_8
+	ldr	r1, .LCPI0_2
+	subs	r1, r1, #1
+	ands	r0, r1
+	movs	r1, #127
+	lsls	r1, r1, #23
+	adds	r0, r0, r1
+	bx	lr
+.LBB0_6:
+	ldr	r0, .LCPI0_2
+.LBB0_7:
+	bx	lr
+.LBB0_8:
+	movs	r1, #1
+	lsls	r1, r1, #22
+	orrs	r0, r1
+	bx	lr
+	.p2align	2
+.LCPI0_0:
+	.long	3330277376
+.LCPI0_1:
+	.long	2097664
+.LCPI0_2:
+	.long	2147483649
+.LCPI0_3:
+	.long	H
+.Lfunc_end0:
+	.size	front, .Lfunc_end0-front
+	.cantunwind
+	.fnend
+
+	.type	H,%object
+	.section	.rodata,"a",%progbits
+	.p2align	2, 0x0
+H:
+	.long	965214208
+	.long	3112697856
+	.long	966262784
+	.long	3113746432
+	.long	967311360
+	.long	3114795008
+	.long	968359936
+	.long	3115843584
+	.long	969408511
+	.long	3116892159
+	.long	970457087
+	.long	3117940735
+	.long	971505663
+	.long	3118989311
+	.long	972554239
+	.long	3120037887
+	.long	973602815
+	.long	3121086463
+	.long	974651391
+	.long	3122135039
+	.long	975699966
+	.long	3123183614
+	.long	976748542
+	.long	3124232190
+	.long	977797117
+	.long	3125280765
+	.long	978845692
+	.long	3126329340
+	.long	979894268
+	.long	3127377916
+	.long	980942843
+	.long	3128426491
+	.long	981991419
+	.long	3129475067
+	.long	983039995
+	.long	3130523643
+	.long	984088570
+	.long	3131572218
+	.long	985137144
+	.long	3132620792
+	.long	986185718
+	.long	3133669366
+	.long	987234291
+	.long	3134717939
+	.long	988282864
+	.long	3135766512
+	.long	989331436
+	.long	3136815084
+	.long	990380014
+	.long	3137863662
+	.long	991428590
+	.long	3138912238
+	.long	992477159
+	.long	3139960807
+	.long	993525728
+	.long	3141009376
+	.long	994574295
+	.long	3142057943
+	.long	995622860
+	.long	3143106508
+	.long	996671424
+	.long	3144155072
+	.long	997719986
+	.long	3145203634
+	.long	998768567
+	.long	3146252215
+	.long	999817144
+	.long	3147300792
+	.long	1000865695
+	.long	3148349343
+	.long	1001914240
+	.long	3149397888
+	.long	1002962780
+	.long	3150446428
+	.long	1004011314
+	.long	3151494962
+	.long	1005059841
+	.long	3152543489
+	.long	1006108361
+	.long	3153592009
+	.long	1007156956
+	.long	3154640604
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741856
+	.long	3221225504
+	.long	1073741857
+	.long	3221225505
+	.long	1073741855
+	.long	3221225503
+	.long	1073741855
+	.long	3221225503
+	.long	1073741855
+	.long	3221225503
+	.long	1073741855
+	.long	3221225503
+	.long	1073741855
+	.long	3221225503
+	.long	1073741854
+	.long	3221225502
+	.long	1073741854
+	.long	3221225502
+	.long	1073741859
+	.long	3221225507
+	.long	1073741853
+	.long	3221225501
+	.long	1073741853
+	.long	3221225501
+	.long	1073741852
+	.long	3221225500
+	.long	1073741852
+	.long	3221225500
+	.long	1073741851
+	.long	3221225499
+	.long	1073741850
+	.long	3221225498
+	.long	1073741850
+	.long	3221225498
+	.long	1073741868
+	.long	3221225516
+	.long	1073741847
+	.long	3221225495
+	.long	1073741845
+	.long	3221225493
+	.long	1073741844
+	.long	3221225492
+	.long	1073741842
+	.long	3221225490
+	.long	1073741841
+	.long	3221225489
+	.long	1073741839
+	.long	3221225487
+	.long	1073741838
+	.long	3221225486
+	.long	1073741848
+	.long	3221225496
+	.long	1073741844
+	.long	3221225492
+	.long	1073741840
+	.long	3221225488
+	.long	1073741837
+	.long	3221225485
+	.long	1073741834
+	.long	3221225482
+	.long	1073741832
+	.long	3221225480
+	.long	1073741830
+	.long	3221225478
+	.long	1073741829
+	.long	3221225477
+	.long	1073741831
+	.long	3221225479
+	.long	1073741828
+	.long	3221225476
+	.long	1073741827
+	.long	3221225475
+	.long	1073741826
+	.long	3221225474
+	.long	1073741825
+	.long	3221225473
+	.long	1073741825
+	.long	3221225473
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.long	1073741824
+	.long	3221225472
+	.size	H, 1024
+
+	.section	".note.GNU-stack","",%progbits
