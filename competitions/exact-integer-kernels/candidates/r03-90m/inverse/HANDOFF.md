@@ -1,0 +1,11 @@
+# Inverse/discrete role - current handoff
+
+No competitive candidate or fivefold evidence. No contest upload, Git mutation, or CI dispatch by this role. Parent is published #50, SHA256 `88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3`. Active from approximately 17:32 Beijing; shared deadline 19:00:44.
+
+- **Retained implementation:** `inverse_tail.c` covers the final 4,096 output transitions of positive sigmoid and tanh. All 8,194 exact-c boundary checks and 17,149,459 exhaustive parent comparisons pass. Tables total about 25 KiB with tiny typical coverage; target instruction counts UNKNOWN.
+- **Affine obstacle:** exact minimum pieces are 24,807 sigmoid+, 32,757 tanh+, 109,056 sigmoid-negative, and 73,581 exp-negative over the documented domains. Independent audits cover 218,103,808 words. Conventional tables exceed 64 KiB.
+- **Restricted product obstacle:** `SHIFTED_PRODUCT.md` is the preferred final proof. It handles two independently shifted/wrapped affine operands with zero or signed-power-of-two slopes. For both shifts at most 9, period-512 audits exclude 526/1,024 sigmoid cells and 1,012/1,023 fixed-binade tanh cells. The strict bound is 2B<=8,388,604<8,388,608. The one tanh output-binade crossing is omitted, with its failed initial probe preserved. The rounding role independently supplied/reviewed the reduced-modulus argument.
+- **Synthesis:** direct staircase search rejects 650,240 configurations; the centered-operand search rejects 158,720 configurations using 220,311 audited cuts. No broad implementation emerged. Earlier sparse-curvature, residue and limited-wrap bounds remain in `README.md` and `MODULAR_BOUND.md`.
+- **Next decision:** pursue genuinely different arithmetic/encoding or revise the target. These are stated-family obstructions, never arbitrary-program impossibility. No full official gate or target score is claimed.
+
+`evidence/` preserves compressed raw certificates and receipts. `evidence-manifest.json` binds source, reference and evidence bytes; `verify_evidence.py` checks the archive. Temporary output arrays reproduce from `dump_words.c` and the parent hash. The coordinator alone stages/pushes and records whole-round outcomes.

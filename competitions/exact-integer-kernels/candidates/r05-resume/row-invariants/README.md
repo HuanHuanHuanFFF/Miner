@@ -14,3 +14,5 @@
 [`range_tail_audit.py`](range_tail_audit.py) 独立核对深正规 `exp` 的尾表，真实流中按符号固定 `ror9(q)>>19` 的低四位为 8／2，所以原字节表达式在 `t_eps` 每行只取 `.t_aux`。诊断 [`typed-tail.c`](typed-tail.c) 用类型正确的下标后，`e=-10..6` 的 **285,212,672** 次 exp 对比与三函数固定网格均零差异。原有 `prune.c` 其他函数的寻址不能由此代证。
 
 随后将主体拼到 [`whole-cfg/repair/entry.c`](../whole-cfg/repair/entry.c)，对比时只增加正常指数的行精简、无延迟到达的深路径改动。修复父本的旧行无动态 `T` 指针，故实际表项从 **336 B** 缩到 **192 B**（不计代码）。[`repaired-entry.c`](repaired-entry.c) SHA-256 `c71b9f35c9880d2465dec056f50257d66b75a11cd0488bcc0ccf85169dc5a06a`，在该组合重新过 218,103,808 字的主机 UBSan trap 对比、三函数 196,608 次固定网格、独立 exact-c 28,340 字。仍不据此宣称全域／固定目标已通过。`repaired-build.json` 绑定父本和源精确哈希，复跑传 `--base ../whole-cfg/repair/entry.c --base-sha256 2df7ea36ee6d5b195b8d1fceca1a6d5a13c44d49e1519786fb8bb8f2f86f88fb`；独立审计选择 `--manifest repaired-build.json`。
+
+[固定目标实测](../measurement/FAMILY-48762547013.md)：整包 `40.1616978711`，同输入修复提取父本 `40.0905492040`、#50 `33.9462875779`。M0+ 热路径虽少一次数据读，却多一次栈读且未减少退休指令。不晋升。

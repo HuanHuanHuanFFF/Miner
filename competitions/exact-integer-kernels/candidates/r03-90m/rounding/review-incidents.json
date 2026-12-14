@@ -1,0 +1,20 @@
+{
+  "incidents": [
+    {
+      "step": "optional native -ftrapv review, initial load",
+      "status": "BUILD_SUCCEEDED_REVIEW_NOT_STARTED",
+      "observed_error": "FileNotFoundError: Could not find module 'D:\\CodingProject\\Bitget\\.runtime\\eik-r03-rounding\\u32-trap.dll' (or one of its dependencies). Try using the full path with constructor syntax.",
+      "source": "exec tool result text",
+      "diagnostic": "objdump imports KERNEL32.dll, msvcrt.dll and libgcc_s_seh-1.dll; the last is provided by the existing GCC installation",
+      "resolution": "Add the exact compiler runtime directory with os.add_dll_directory, then rerun the unchanged candidate source",
+      "numerical_result_for_initial_attempt": "UNKNOWN; no candidate calls were executed"
+    },
+    {
+      "step": "split32 source-emission preflight",
+      "status": "PRECHECK_FALSE_POSITIVE_RESOLVED",
+      "observed_error": "A literal-suffix check accidentally matched the word 'full' in a comment before source emission",
+      "resolution": "Require a leading numeric digit in the integer-literal regular expression",
+      "numerical_result_for_initial_attempt": "UNKNOWN; no candidate was emitted or executed"
+    }
+  ]
+}

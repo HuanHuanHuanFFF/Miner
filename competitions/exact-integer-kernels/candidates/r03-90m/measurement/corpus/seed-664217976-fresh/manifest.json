@@ -1,0 +1,176 @@
+{
+  "generator_files": {
+    "eik/__init__.py": {
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eik/config.py": {
+      "bytes": 5738,
+      "git_blob_sha1": "7ae5f532587370a9ceb1e89fd0c73b8d0b2befbf",
+      "sha256": "d42e77915c2ba537abcd751d055b3c941979d95425ecff0b7fa4a35b136cee46"
+    },
+    "eik/inputs.py": {
+      "bytes": 5572,
+      "git_blob_sha1": "251af90ef3bd1f44d9817b08f13ce0667b383dd9",
+      "sha256": "ce25cf5b1a1c573fa68010b3fdddf61a44d6d43c20ea48f4b744d0d61c3a218a"
+    },
+    "harness/hardscan.c": {
+      "bytes": 2460,
+      "git_blob_sha1": "34413d8db77b51fa5871e55796b40294e7f63060",
+      "sha256": "95d12bc0a15b025dce834851c495d3fdcd9d6cd5159fededea62039571f8ba94"
+    },
+    "reference/hard-exp.txt": {
+      "bytes": 16815,
+      "git_blob_sha1": "2a7c26e378701898c920f74d72db7c85f16c64a7",
+      "sha256": "e7b20bdb0546a80131fe789fd5dd3a6a1f84fccea166c1dc492c3f07d38d4280"
+    },
+    "reference/hard-sigmoid.txt": {
+      "bytes": 22097,
+      "git_blob_sha1": "e68a3ad697784a57f25c935e4cd92a4e225218e4",
+      "sha256": "7e5c72b6bcef70ed731acedb50f8f5f6c857b8bd2ec8707ef6fdb55c51a2eb9d"
+    },
+    "reference/hard-tanh.txt": {
+      "bytes": 7296,
+      "git_blob_sha1": "5230903fa8fa980cfb29b43030000dca3bca278e",
+      "sha256": "e345ec83c3405d7f05b7b01b18b0a489530e11ec868771060c50934d0f1ff040"
+    }
+  },
+  "hard_mode": "fresh",
+  "hard_pool_source": "fresh hardscan",
+  "hard_pools": {
+    "exp": {
+      "file": "hard-exp.txt",
+      "samples": 67108864,
+      "scan_seed": 8420275085430843936,
+      "sha256": "7a70aac3f5ba37c4cb0fabd2ae6fe09b0af467c3c6a6df6e8af74b81becca13b",
+      "source": "official hardscan.c",
+      "threshold_log2_ulps": -18,
+      "words": 398
+    },
+    "sigmoid": {
+      "file": "hard-sigmoid.txt",
+      "samples": 67108864,
+      "scan_seed": 6688722575683294361,
+      "sha256": "e1f6ce863f40698d0b7eea51b8d863b4875b19c341bee909e28ec0961abdb893",
+      "source": "official hardscan.c",
+      "threshold_log2_ulps": -18,
+      "words": 596
+    },
+    "tanh": {
+      "file": "hard-tanh.txt",
+      "samples": 67108864,
+      "scan_seed": 1846849568433238603,
+      "sha256": "bad3e9412c626e602fd27fdc1f23d8d60f2f679d831c006f2322cbfb338a3be9",
+      "source": "official hardscan.c",
+      "threshold_log2_ulps": -18,
+      "words": 192
+    }
+  },
+  "inputs_jsonl": {
+    "file": "input-sets.jsonl",
+    "sha256": "87a913e7a70b8cd456c97fe364326e50de7b224d716b392a2f4781f1b00ff865"
+  },
+  "inputs_sha256": "6c2fd53a155205bf43ecf890dcf6cdd85fa44e00913977f89ec76251407da026",
+  "kit_commit": "5a32428ad4aa23bce737d50a738ace24ddeeed2e",
+  "kit_url": "https://github.com/conjectures-io/exact-integer-kernels-miner",
+  "official_constants": {
+    "hard_samples": 67108864,
+    "hard_threshold_log2_ulps": -18,
+    "set_sizes": {
+      "hard": 300,
+      "typical": 2000,
+      "uniform": 1000,
+      "wide": 1000
+    },
+    "set_weights": {
+      "hard": 0.1,
+      "typical": 0.55,
+      "uniform": 0.05,
+      "wide": 0.3
+    },
+    "target_sample_words": 32768
+  },
+  "runtime": {
+    "byteorder": "little",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "schema": "eik-public-exploratory-corpus-1",
+  "seed": 664217976,
+  "sets": {
+    "exp/hard": {
+      "count": 300,
+      "sha256_words_le": "7ba972f1660502ebba707e9a8462d8daf2db9701a90962e746e7136044bbffd2"
+    },
+    "exp/typical": {
+      "count": 2000,
+      "sha256_words_le": "258d2e1ffaf08eaa19845581f3b5a7bceca6dfe60dacacb598f16d44f49a283c"
+    },
+    "exp/uniform": {
+      "count": 1000,
+      "sha256_words_le": "9e95d987262a24de1dcef7b88b66b86be635320e0ce6844e7f328561a746750b"
+    },
+    "exp/wide": {
+      "count": 1000,
+      "sha256_words_le": "ac479a65ccb372812b54a7a739d0c5be8c6ef3973030ce4add5362c59a114524"
+    },
+    "sigmoid/hard": {
+      "count": 300,
+      "sha256_words_le": "b83efaca513faacbe1116c9f9772c5f07402d78be287eb8982d1e36a41815823"
+    },
+    "sigmoid/typical": {
+      "count": 2000,
+      "sha256_words_le": "11fe2fee7de4eced1e982d5a3b6bdb07d9d321bfc95a4b0430898242f6d6ac14"
+    },
+    "sigmoid/uniform": {
+      "count": 1000,
+      "sha256_words_le": "3f672f5abf0777c197dd080104a3a3835aaed9f8aed4e7106bcb14bab6da9d22"
+    },
+    "sigmoid/wide": {
+      "count": 1000,
+      "sha256_words_le": "bcdf699366072ecd4e4e8376f681a8c17786598e3f87b90fe8d2c64591a40e61"
+    },
+    "tanh/hard": {
+      "count": 300,
+      "sha256_words_le": "ad503d7d8ad67b7e9fe95c13a4368f9e8454590468a457816842c84584a6b043"
+    },
+    "tanh/typical": {
+      "count": 2000,
+      "sha256_words_le": "373b8650c93d9c61112ccac2f557b8f04892333372a0485544581aeb54d1ba7f"
+    },
+    "tanh/uniform": {
+      "count": 1000,
+      "sha256_words_le": "78490b84bae9709c997c04eb89a81ac2e147dd1cd8b7730da843a22dc34a252b"
+    },
+    "tanh/wide": {
+      "count": 1000,
+      "sha256_words_le": "8e82a6dc07138435fdd3d84ae059557eaf038c0b4a0c219a268ba33e82b657ed"
+    }
+  },
+  "status": "generated",
+  "target_sample": {
+    "count": 32768,
+    "file": "target-sample.jsonl",
+    "sha256_jsonl": "487a76d3d91d1d12aaf721e8f40671cd5374ff4a6008923117c8e1d61be7409d",
+    "sha256_words_le": "6daec67f7fc4a19e2681abd7f673ce04a5050302b435bab9155770e393ca8fda"
+  },
+  "hardscan_build": {
+    "compiler": "gcc.exe (GCC) 13.1.0",
+    "target": "x86_64-w64-mingw32",
+    "command": [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "harness/hardscan.c",
+      "-lm",
+      "-o",
+      "temporary/hardscan.exe"
+    ],
+    "exit_code": 0,
+    "source_sha256": "95d12bc0a15b025dce834851c495d3fdcd9d6cd5159fededea62039571f8ba94",
+    "binary_sha256": "7aff5614a0b683ab369389a555cf8aec7ba3aec6a59a479207c03f3e9f043a60",
+    "binary_retained": false
+  }
+}

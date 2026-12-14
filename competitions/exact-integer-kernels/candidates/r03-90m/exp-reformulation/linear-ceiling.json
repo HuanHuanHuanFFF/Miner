@@ -1,0 +1,306 @@
+{
+  "scope": "one affine arithmetic correction per table cell; arbitrary nonuniform cells",
+  "not_a_bound_on": [
+    "quadratic/cubic kernels",
+    "factorizations",
+    "multi-level tables",
+    "arbitrary integer circuits"
+  ],
+  "assumptions": [
+    "cell uses an affine real expression before rounding",
+    "uniform per-cell absolute error bound in output ulps",
+    "input interval is contiguous in real x",
+    "data bytes per cell are an optimistic model, not a mandatory layout"
+  ],
+  "formula": "rows >= ceil(length/sqrt(16*epsilon/2^23)) - output_binade_boundaries",
+  "cases": [
+    {
+      "interval": [
+        -8.0,
+        8.0
+      ],
+      "max_error_ulp": 0.03125,
+      "max_cell_width": 0.000244140625,
+      "output_binade_boundaries": 23,
+      "minimum_rows": 65513,
+      "optimistic_bytes_at_4_per_row": 262052,
+      "binary32_conservative_minimum_rows": 64200,
+      "binary32_optimistic_bytes_at_4_per_row": 256800,
+      "input_binade_cuts": 305,
+      "conservative_max_input_spacing": 9.5367431640625e-07,
+      "bytes_at_5_per_row": 327565,
+      "bytes_at_8_per_row": 524104,
+      "fraction_of_64k_at_4_per_row": 3.99859619140625
+    },
+    {
+      "interval": [
+        -8.0,
+        8.0
+      ],
+      "max_error_ulp": 0.0625,
+      "max_cell_width": 0.00034526698300124393,
+      "output_binade_boundaries": 23,
+      "minimum_rows": 46318,
+      "optimistic_bytes_at_4_per_row": 185272,
+      "binary32_conservative_minimum_rows": 45507,
+      "binary32_optimistic_bytes_at_4_per_row": 182028,
+      "input_binade_cuts": 305,
+      "conservative_max_input_spacing": 9.5367431640625e-07,
+      "bytes_at_5_per_row": 231590,
+      "bytes_at_8_per_row": 370544,
+      "fraction_of_64k_at_4_per_row": 2.8270263671875
+    },
+    {
+      "interval": [
+        -8.0,
+        8.0
+      ],
+      "max_error_ulp": 0.125,
+      "max_cell_width": 0.00048828125,
+      "output_binade_boundaries": 23,
+      "minimum_rows": 32745,
+      "optimistic_bytes_at_4_per_row": 130980,
+      "binary32_conservative_minimum_rows": 32186,
+      "binary32_optimistic_bytes_at_4_per_row": 128744,
+      "input_binade_cuts": 305,
+      "conservative_max_input_spacing": 9.5367431640625e-07,
+      "bytes_at_5_per_row": 163725,
+      "bytes_at_8_per_row": 261960,
+      "fraction_of_64k_at_4_per_row": 1.99859619140625
+    },
+    {
+      "interval": [
+        -8.0,
+        8.0
+      ],
+      "max_error_ulp": 0.25,
+      "max_cell_width": 0.0006905339660024879,
+      "output_binade_boundaries": 23,
+      "minimum_rows": 23148,
+      "optimistic_bytes_at_4_per_row": 92592,
+      "binary32_conservative_minimum_rows": 22716,
+      "binary32_optimistic_bytes_at_4_per_row": 90864,
+      "input_binade_cuts": 305,
+      "conservative_max_input_spacing": 9.5367431640625e-07,
+      "bytes_at_5_per_row": 115740,
+      "bytes_at_8_per_row": 185184,
+      "fraction_of_64k_at_4_per_row": 1.412841796875
+    },
+    {
+      "interval": [
+        -4.0,
+        4.0
+      ],
+      "max_error_ulp": 0.03125,
+      "max_cell_width": 0.000244140625,
+      "output_binade_boundaries": 11,
+      "minimum_rows": 32757,
+      "optimistic_bytes_at_4_per_row": 131028,
+      "binary32_conservative_minimum_rows": 32200,
+      "binary32_optimistic_bytes_at_4_per_row": 128800,
+      "input_binade_cuts": 303,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 163785,
+      "bytes_at_8_per_row": 262056,
+      "fraction_of_64k_at_4_per_row": 1.99932861328125
+    },
+    {
+      "interval": [
+        -4.0,
+        4.0
+      ],
+      "max_error_ulp": 0.0625,
+      "max_cell_width": 0.00034526698300124393,
+      "output_binade_boundaries": 11,
+      "minimum_rows": 23160,
+      "optimistic_bytes_at_4_per_row": 92640,
+      "binary32_conservative_minimum_rows": 22730,
+      "binary32_optimistic_bytes_at_4_per_row": 90920,
+      "input_binade_cuts": 303,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 115800,
+      "bytes_at_8_per_row": 185280,
+      "fraction_of_64k_at_4_per_row": 1.41357421875
+    },
+    {
+      "interval": [
+        -4.0,
+        4.0
+      ],
+      "max_error_ulp": 0.125,
+      "max_cell_width": 0.00048828125,
+      "output_binade_boundaries": 11,
+      "minimum_rows": 16373,
+      "optimistic_bytes_at_4_per_row": 65492,
+      "binary32_conservative_minimum_rows": 16007,
+      "binary32_optimistic_bytes_at_4_per_row": 64028,
+      "input_binade_cuts": 303,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 81865,
+      "bytes_at_8_per_row": 130984,
+      "fraction_of_64k_at_4_per_row": 0.99932861328125
+    },
+    {
+      "interval": [
+        -4.0,
+        4.0
+      ],
+      "max_error_ulp": 0.25,
+      "max_cell_width": 0.0006905339660024879,
+      "output_binade_boundaries": 11,
+      "minimum_rows": 11575,
+      "optimistic_bytes_at_4_per_row": 46300,
+      "binary32_conservative_minimum_rows": 11240,
+      "binary32_optimistic_bytes_at_4_per_row": 44960,
+      "input_binade_cuts": 303,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 57875,
+      "bytes_at_8_per_row": 92600,
+      "fraction_of_64k_at_4_per_row": 0.70648193359375
+    },
+    {
+      "interval": [
+        -4.0,
+        0.0
+      ],
+      "max_error_ulp": 0.03125,
+      "max_cell_width": 0.000244140625,
+      "output_binade_boundaries": 6,
+      "minimum_rows": 16378,
+      "optimistic_bytes_at_4_per_row": 65512,
+      "binary32_conservative_minimum_rows": 16100,
+      "binary32_optimistic_bytes_at_4_per_row": 64400,
+      "input_binade_cuts": 151,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 81890,
+      "bytes_at_8_per_row": 131024,
+      "fraction_of_64k_at_4_per_row": 0.9996337890625
+    },
+    {
+      "interval": [
+        -4.0,
+        0.0
+      ],
+      "max_error_ulp": 0.0625,
+      "max_cell_width": 0.00034526698300124393,
+      "output_binade_boundaries": 6,
+      "minimum_rows": 11580,
+      "optimistic_bytes_at_4_per_row": 46320,
+      "binary32_conservative_minimum_rows": 11365,
+      "binary32_optimistic_bytes_at_4_per_row": 45460,
+      "input_binade_cuts": 151,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 57900,
+      "bytes_at_8_per_row": 92640,
+      "fraction_of_64k_at_4_per_row": 0.706787109375
+    },
+    {
+      "interval": [
+        -4.0,
+        0.0
+      ],
+      "max_error_ulp": 0.125,
+      "max_cell_width": 0.00048828125,
+      "output_binade_boundaries": 6,
+      "minimum_rows": 8186,
+      "optimistic_bytes_at_4_per_row": 32744,
+      "binary32_conservative_minimum_rows": 8004,
+      "binary32_optimistic_bytes_at_4_per_row": 32016,
+      "input_binade_cuts": 151,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 40930,
+      "bytes_at_8_per_row": 65488,
+      "fraction_of_64k_at_4_per_row": 0.4996337890625
+    },
+    {
+      "interval": [
+        -4.0,
+        0.0
+      ],
+      "max_error_ulp": 0.25,
+      "max_cell_width": 0.0006905339660024879,
+      "output_binade_boundaries": 6,
+      "minimum_rows": 5787,
+      "optimistic_bytes_at_4_per_row": 23148,
+      "binary32_conservative_minimum_rows": 5620,
+      "binary32_optimistic_bytes_at_4_per_row": 22480,
+      "input_binade_cuts": 151,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 28935,
+      "bytes_at_8_per_row": 46296,
+      "fraction_of_64k_at_4_per_row": 0.35321044921875
+    },
+    {
+      "interval": [
+        -4.0,
+        -1.0
+      ],
+      "max_error_ulp": 0.03125,
+      "max_cell_width": 0.000244140625,
+      "output_binade_boundaries": 4,
+      "minimum_rows": 12284,
+      "optimistic_bytes_at_4_per_row": 49136,
+      "binary32_conservative_minimum_rows": 12188,
+      "binary32_optimistic_bytes_at_4_per_row": 48752,
+      "input_binade_cuts": 1,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 61420,
+      "bytes_at_8_per_row": 98272,
+      "fraction_of_64k_at_4_per_row": 0.749755859375
+    },
+    {
+      "interval": [
+        -4.0,
+        -1.0
+      ],
+      "max_error_ulp": 0.0625,
+      "max_cell_width": 0.00034526698300124393,
+      "output_binade_boundaries": 4,
+      "minimum_rows": 8685,
+      "optimistic_bytes_at_4_per_row": 34740,
+      "binary32_conservative_minimum_rows": 8637,
+      "binary32_optimistic_bytes_at_4_per_row": 34548,
+      "input_binade_cuts": 1,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 43425,
+      "bytes_at_8_per_row": 69480,
+      "fraction_of_64k_at_4_per_row": 0.53009033203125
+    },
+    {
+      "interval": [
+        -4.0,
+        -1.0
+      ],
+      "max_error_ulp": 0.125,
+      "max_cell_width": 0.00048828125,
+      "output_binade_boundaries": 4,
+      "minimum_rows": 6140,
+      "optimistic_bytes_at_4_per_row": 24560,
+      "binary32_conservative_minimum_rows": 6116,
+      "binary32_optimistic_bytes_at_4_per_row": 24464,
+      "input_binade_cuts": 1,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 30700,
+      "bytes_at_8_per_row": 49120,
+      "fraction_of_64k_at_4_per_row": 0.374755859375
+    },
+    {
+      "interval": [
+        -4.0,
+        -1.0
+      ],
+      "max_error_ulp": 0.25,
+      "max_cell_width": 0.0006905339660024879,
+      "output_binade_boundaries": 4,
+      "minimum_rows": 4341,
+      "optimistic_bytes_at_4_per_row": 17364,
+      "binary32_conservative_minimum_rows": 4328,
+      "binary32_optimistic_bytes_at_4_per_row": 17312,
+      "input_binade_cuts": 1,
+      "conservative_max_input_spacing": 4.76837158203125e-07,
+      "bytes_at_5_per_row": 21705,
+      "bytes_at_8_per_row": 34728,
+      "fraction_of_64k_at_4_per_row": 0.26495361328125
+    }
+  ]
+}

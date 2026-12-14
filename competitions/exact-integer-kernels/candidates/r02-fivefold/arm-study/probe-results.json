@@ -1,0 +1,137 @@
+{
+  "seed": 6612026,
+  "identity": {
+    "sigmoid_from_rounded_tanh": {
+      "samples": 1000000,
+      "mismatches": 403672
+    },
+    "tanh_from_rounded_sigmoid": {
+      "samples": 1000000,
+      "mismatches": 501015
+    },
+    "sigmoid_via_tanh_q31": {
+      "mismatches": 29979,
+      "interval_fallback": 59607,
+      "outside_interval_disagreements": 0
+    },
+    "sigmoid_via_tanh_q35": {
+      "mismatches": 4234,
+      "interval_fallback": 8850,
+      "outside_interval_disagreements": 0
+    },
+    "sigmoid_via_tanh_q39": {
+      "mismatches": 448,
+      "interval_fallback": 884,
+      "outside_interval_disagreements": 0
+    },
+    "sigmoid_via_tanh_q43": {
+      "mismatches": 31,
+      "interval_fallback": 64,
+      "outside_interval_disagreements": 0
+    }
+  },
+  "quadratic_cells": [
+    {
+      "function": "tanh",
+      "cell_bits": 15,
+      "cells": 1536,
+      "table_bytes_3x32": 18432,
+      "max_sampled_error_ulp": 0.010474961251020432,
+      "p99_sampled_error_ulp": 0.00621681926771999
+    },
+    {
+      "function": "tanh",
+      "cell_bits": 16,
+      "cells": 768,
+      "table_bytes_3x32": 9216,
+      "max_sampled_error_ulp": 0.08338331431150436,
+      "p99_sampled_error_ulp": 0.04979202289134252
+    },
+    {
+      "function": "tanh",
+      "cell_bits": 17,
+      "cells": 384,
+      "table_bytes_3x32": 4608,
+      "max_sampled_error_ulp": 0.6604517437517643,
+      "p99_sampled_error_ulp": 0.39860655656084426
+    },
+    {
+      "function": "tanh",
+      "cell_bits": 18,
+      "cells": 192,
+      "table_bytes_3x32": 2304,
+      "max_sampled_error_ulp": 5.17928334698081,
+      "p99_sampled_error_ulp": 3.1858575948886343
+    },
+    {
+      "function": "sigmoid+",
+      "cell_bits": 15,
+      "cells": 1792,
+      "table_bytes_3x32": 21504,
+      "max_sampled_error_ulp": 0.005237480625510216,
+      "p99_sampled_error_ulp": 0.0029281885921955035
+    },
+    {
+      "function": "sigmoid+",
+      "cell_bits": 16,
+      "cells": 896,
+      "table_bytes_3x32": 10752,
+      "max_sampled_error_ulp": 0.04169165901839733,
+      "p99_sampled_error_ulp": 0.0234327633306384
+    },
+    {
+      "function": "sigmoid+",
+      "cell_bits": 17,
+      "cells": 448,
+      "table_bytes_3x32": 5376,
+      "max_sampled_error_ulp": 0.330225870013237,
+      "p99_sampled_error_ulp": 0.18754156552255072
+    },
+    {
+      "function": "sigmoid+",
+      "cell_bits": 18,
+      "cells": 224,
+      "table_bytes_3x32": 2688,
+      "max_sampled_error_ulp": 2.5896416753530502,
+      "p99_sampled_error_ulp": 1.4889316539280115
+    },
+    {
+      "function": "sigmoid-",
+      "cell_bits": 15,
+      "cells": 1792,
+      "table_bytes_3x32": 21504,
+      "max_sampled_error_ulp": 2.696077097207308,
+      "p99_sampled_error_ulp": 2.195318853370842
+    },
+    {
+      "function": "sigmoid-",
+      "cell_bits": 16,
+      "cells": 896,
+      "table_bytes_3x32": 10752,
+      "max_sampled_error_ulp": 21.823760582134128,
+      "p99_sampled_error_ulp": 17.56222680112347
+    },
+    {
+      "function": "sigmoid-",
+      "cell_bits": 17,
+      "cells": 448,
+      "table_bytes_3x32": 5376,
+      "max_sampled_error_ulp": 178.75989588163793,
+      "p99_sampled_error_ulp": 140.67875001434234
+    },
+    {
+      "function": "sigmoid-",
+      "cell_bits": 18,
+      "cells": 224,
+      "table_bytes_3x32": 2688,
+      "max_sampled_error_ulp": 1499.7034536208957,
+      "p99_sampled_error_ulp": 1130.3013192660171
+    }
+  ],
+  "limits": [
+    "binary64 transcendental reference only; not MPFR or official exact-c",
+    "sampled error values are not proof bounds",
+    "quadratic coefficients not yet quantized to integer C implementation",
+    "no full gate, target retired instruction count, or overall score"
+  ]
+}

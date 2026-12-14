@@ -1,0 +1,196 @@
+{
+  "seed": null,
+  "parent_sha256": "88617bb49e36a06cabd7d84ce6fe504ee337f8f41ad7c55bc72f696db94060c3",
+  "only_live_call": "t_eik_tanh -> t_lmid2 -> t_ev11 -> t_ev7 -> t_tw_low2(w, row)",
+  "discarded_static_call": "return after unconditional goto t_ev11; no label",
+  "alternate_t_ev7": "dominated by w*w == 5 modulo 2^32, impossible modulo 8",
+  "numerical_proof": "rational positive Taylor+geometric tail of exp(2x) then (E-1)/(E+1); enumerate full live domain; last below upper binade",
+  "coordinate": "eps = y - 64 - 128*tanh(abs(x))*2**(24-e)",
+  "global_eps_enclosure": [
+    1,
+    7
+  ],
+  "safe_g": "g = t_y - eps_min; (g & 127) >= eps_max - eps_min; return rank(g>>7)",
+  "known_call_words_both_signs": 29072,
+  "accepted_both_signs": 27598,
+  "unresolved_both_signs": 1474,
+  "new_rank_equals_old_guess_on_accepted_both_signs": 27386,
+  "global_constant_bias_interval_fit": [
+    -2,
+    -7
+  ],
+  "mass": {
+    "uniform": 6.768852472305298e-06,
+    "wide_uniform_exp_and_mantissa": 4.3320655822753904e-05,
+    "typical_norm_1": 7.422007312338132e-05,
+    "typical_norm_3": 2.4778911803232783e-05
+  },
+  "wrong_samples": [
+    {
+      "word": "3c800267",
+      "old_phase": 6,
+      "estimate": 16777081,
+      "truth": 16777080
+    },
+    {
+      "word": "3c800268",
+      "old_phase": 6,
+      "estimate": 16777083,
+      "truth": 16777082
+    },
+    {
+      "word": "3c800269",
+      "old_phase": 6,
+      "estimate": 16777085,
+      "truth": 16777084
+    },
+    {
+      "word": "3c80026a",
+      "old_phase": 6,
+      "estimate": 16777087,
+      "truth": 16777086
+    },
+    {
+      "word": "3c80026b",
+      "old_phase": 6,
+      "estimate": 16777089,
+      "truth": 16777088
+    },
+    {
+      "word": "3c80026c",
+      "old_phase": 6,
+      "estimate": 16777091,
+      "truth": 16777090
+    },
+    {
+      "word": "3c80026d",
+      "old_phase": 6,
+      "estimate": 16777093,
+      "truth": 16777092
+    },
+    {
+      "word": "3c80026e",
+      "old_phase": 6,
+      "estimate": 16777095,
+      "truth": 16777094
+    }
+  ],
+  "by_exponent": [
+    {
+      "e": -7,
+      "lo_word": "3c000000",
+      "length_per_sign": 171,
+      "row": [
+        34032641,
+        65510,
+        2804515,
+        171
+      ],
+      "eps_integer_enclosure": [
+        5,
+        7
+      ],
+      "eps_interval_extrema_approx": [
+        5.068722396395805,
+        6.05313448032789
+      ],
+      "estimate_wrong_per_sign": 0,
+      "wrong_even_when_phase_ge_16_per_sign": 0,
+      "constant_bias_feasible_interval": [
+        -25,
+        99
+      ],
+      "typical_mass_either_sign_norm_1": 1.2687838734943419e-07,
+      "typical_mass_either_sign_norm_3": 4.2293943087762936e-08,
+      "accepted_per_sign": 171,
+      "unresolved_per_sign": 0
+    },
+    {
+      "e": -6,
+      "lo_word": "3c800000",
+      "length_per_sign": 683,
+      "row": [
+        134649861,
+        262080,
+        11192071,
+        683
+      ],
+      "eps_integer_enclosure": [
+        5,
+        7
+      ],
+      "eps_interval_extrema_approx": [
+        5.535715074790375,
+        6.476545405277007
+      ],
+      "estimate_wrong_per_sign": 68,
+      "wrong_even_when_phase_ge_16_per_sign": 0,
+      "constant_bias_feasible_interval": [
+        -6,
+        -7
+      ],
+      "typical_mass_either_sign_norm_1": 1.0145626664955637e-06,
+      "typical_mass_either_sign_norm_3": 3.382242561725604e-07,
+      "accepted_per_sign": 607,
+      "unresolved_per_sign": 76
+    },
+    {
+      "e": -5,
+      "lo_word": "3d000000",
+      "length_per_sign": 2733,
+      "row": [
+        536594965,
+        1047864,
+        44730183,
+        2733
+      ],
+      "eps_integer_enclosure": [
+        4,
+        6
+      ],
+      "eps_interval_extrema_approx": [
+        4.606680704646924,
+        5.606200992245838
+      ],
+      "estimate_wrong_per_sign": 130,
+      "wrong_even_when_phase_ge_16_per_sign": 0,
+      "constant_bias_feasible_interval": [
+        -5,
+        -6
+      ],
+      "typical_mass_either_sign_norm_1": 8.118727389903185e-06,
+      "typical_mass_either_sign_norm_3": 2.7074176854238047e-06,
+      "accepted_per_sign": 2589,
+      "unresolved_per_sign": 144
+    },
+    {
+      "e": -4,
+      "lo_word": "3d800000",
+      "length_per_sign": 10949,
+      "row": [
+        2136263508,
+        4183408,
+        178686381,
+        10949
+      ],
+      "eps_integer_enclosure": [
+        1,
+        3
+      ],
+      "eps_interval_extrema_approx": [
+        1.7986326743208034,
+        2.904655408198555
+      ],
+      "estimate_wrong_per_sign": 247,
+      "wrong_even_when_phase_ge_16_per_sign": 0,
+      "constant_bias_feasible_interval": [
+        -2,
+        -3
+      ],
+      "typical_mass_either_sign_norm_1": 6.495990467963314e-05,
+      "typical_mass_either_sign_norm_3": 2.1690975918548655e-05,
+      "accepted_per_sign": 10432,
+      "unresolved_per_sign": 517
+    }
+  ]
+}

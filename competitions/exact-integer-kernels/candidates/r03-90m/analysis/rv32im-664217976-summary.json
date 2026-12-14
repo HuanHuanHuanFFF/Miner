@@ -1,0 +1,227 @@
+{
+  "arch": "rv32im",
+  "input_file": {
+    "file": "input-sets.jsonl",
+    "sha256": "87a913e7a70b8cd456c97fe364326e50de7b224d716b392a2f4781f1b00ff865"
+  },
+  "raw_results": {
+    "file": "rv32im-664217976.csv",
+    "sha256": "a8e8b8391f437eda09390025881dc2cac38c4ac2d7eeee937760c0a405dcb18b"
+  },
+  "parent_library": {
+    "file": "parent-0.dll",
+    "sha256": "12f5932ebeeb208b1bd2754951527ae07aa4db998809bf24d1011f7669b92eb2"
+  },
+  "results": [
+    {
+      "case": "quadratic",
+      "source": {
+        "file": "quadratic.c",
+        "sha256": "5a73b67c2fd837a3e708eb4b8cff54740bcdaf7d6cf006ca91816c3a8dba8e91"
+      },
+      "assembly": {
+        "file": "quadratic-rv32im.s",
+        "sha256": "4fe635d25e15738394ab14227bd6ab6b9a194af4ffccabe73510e93be29d6a9a"
+      },
+      "native_probe": {
+        "file": "quadratic-probe.dll",
+        "sha256": "96723c9f63d24120cabfb123802c622e1fc909d9baceb265c95a4c541b60a32f"
+      },
+      "groups": {
+        "typical": {
+          "samples": 2000,
+          "accepted": 875,
+          "mean_standalone_instructions": 22.3255,
+          "mean_standalone_with_ideal_fallback": 23.4505
+        },
+        "wide": {
+          "samples": 1000,
+          "accepted": 24,
+          "mean_standalone_instructions": 6.915,
+          "mean_standalone_with_ideal_fallback": 8.867
+        },
+        "hard": {
+          "samples": 300,
+          "accepted": 0,
+          "mean_standalone_instructions": 6.7,
+          "mean_standalone_with_ideal_fallback": 8.7
+        },
+        "uniform": {
+          "samples": 1000,
+          "accepted": 0,
+          "mean_standalone_instructions": 6.03,
+          "mean_standalone_with_ideal_fallback": 8.03
+        }
+      },
+      "standalone_weighted_geo_with_ideal_fallback": 15.035032592720173
+    },
+    {
+      "case": "wide",
+      "source": {
+        "file": "probe.c",
+        "sha256": "edbba3466f8b28c14e33f3e688dacbfa309a8c307dace67a2608856165536755"
+      },
+      "assembly": {
+        "file": "factor-rv32im.s",
+        "sha256": "0b41d3e521e5b08b3f15cc336d9a682b37558bdd8e2fb3fd1335f6e7230fd3e2"
+      },
+      "native_probe": {
+        "file": "wide-probe.dll",
+        "sha256": "bb2b2f0bdaafa1683ad85f182ce8deb0f2c9c42bd46e97727ddce49fe0982c65"
+      },
+      "groups": {
+        "typical": {
+          "samples": 2000,
+          "accepted": 1816,
+          "mean_standalone_instructions": 66.2225,
+          "mean_standalone_with_ideal_fallback": 66.4065
+        },
+        "wide": {
+          "samples": 1000,
+          "accepted": 172,
+          "mean_standalone_instructions": 19.915,
+          "mean_standalone_with_ideal_fallback": 21.571
+        },
+        "hard": {
+          "samples": 300,
+          "accepted": 0,
+          "mean_standalone_instructions": 14.726666666666667,
+          "mean_standalone_with_ideal_fallback": 16.726666666666667
+        },
+        "uniform": {
+          "samples": 1000,
+          "accepted": 23,
+          "mean_standalone_instructions": 10.6,
+          "mean_standalone_with_ideal_fallback": 12.554
+        }
+      },
+      "standalone_weighted_geo_with_ideal_fallback": 37.988920712505724
+    },
+    {
+      "case": "split32",
+      "source": {
+        "file": "split32.c",
+        "sha256": "ee51b073c297a03d0564141347374fd76803f96d0092628df10831f05e6bf947"
+      },
+      "assembly": {
+        "file": "factor-rv32im.s",
+        "sha256": "0b41d3e521e5b08b3f15cc336d9a682b37558bdd8e2fb3fd1335f6e7230fd3e2"
+      },
+      "native_probe": {
+        "file": "split32-probe.dll",
+        "sha256": "e3b29e728fd067ffe8c0cb5f792dbd93a1c83c846c931615020501378479c179"
+      },
+      "groups": {
+        "typical": {
+          "samples": 2000,
+          "accepted": 1786,
+          "mean_standalone_instructions": 81.5005,
+          "mean_standalone_with_ideal_fallback": 81.7145
+        },
+        "wide": {
+          "samples": 1000,
+          "accepted": 168,
+          "mean_standalone_instructions": 22.848,
+          "mean_standalone_with_ideal_fallback": 24.512
+        },
+        "hard": {
+          "samples": 300,
+          "accepted": 0,
+          "mean_standalone_instructions": 16.576666666666668,
+          "mean_standalone_with_ideal_fallback": 18.576666666666668
+        },
+        "uniform": {
+          "samples": 1000,
+          "accepted": 22,
+          "mean_standalone_instructions": 11.029,
+          "mean_standalone_with_ideal_fallback": 12.985
+        }
+      },
+      "standalone_weighted_geo_with_ideal_fallback": 44.7864893621045
+    },
+    {
+      "case": "fused",
+      "source": {
+        "file": "fused.c",
+        "sha256": "50998cb8103d86c6c4fc923a04d92038c65c18ce2253ca0195328ab986d20cf0"
+      },
+      "assembly": {
+        "file": "fused-rv32im.s",
+        "sha256": "1e0ff3fdebed5a06b178747b99d8fff41b8a2c54b6ede081258540f6808e4a51"
+      },
+      "native_probe": {
+        "file": "fused-probe.dll",
+        "sha256": "78303e684529d15e28dd7a94187b9f94db6a6caf12cacab8d772ed019be3123f"
+      },
+      "groups": {
+        "typical": {
+          "samples": 2000,
+          "accepted": 821,
+          "mean_standalone_instructions": 36.529,
+          "mean_standalone_with_ideal_fallback": 37.708
+        },
+        "wide": {
+          "samples": 1000,
+          "accepted": 19,
+          "mean_standalone_instructions": 7.676,
+          "mean_standalone_with_ideal_fallback": 9.638
+        },
+        "hard": {
+          "samples": 300,
+          "accepted": 0,
+          "mean_standalone_instructions": 7.1433333333333335,
+          "mean_standalone_with_ideal_fallback": 9.143333333333333
+        },
+        "uniform": {
+          "samples": 1000,
+          "accepted": 0,
+          "mean_standalone_instructions": 6.049,
+          "mean_standalone_with_ideal_fallback": 8.049
+        }
+      },
+      "standalone_weighted_geo_with_ideal_fallback": 20.120188833348905
+    },
+    {
+      "case": "unsigned",
+      "source": {
+        "file": "fused-unsigned.c",
+        "sha256": "c16a1e000b82e36e35f826a8490cbe9137f69304b9d49f915c5c7a2b1f71e52e"
+      },
+      "assembly": {
+        "file": "unsigned-rv32im.s",
+        "sha256": "ac189323e699b8a0c14101de77d8286e3dc2f9bf0c105f9853908a8db5ec0277"
+      },
+      "native_probe": {
+        "file": "unsigned-probe.dll",
+        "sha256": "ed17e6f651a8a7ed2b12f6c817edac0f8f65523e1bf009c6170a9ef7e921f9a4"
+      },
+      "groups": {
+        "typical": {
+          "samples": 2000,
+          "accepted": 746,
+          "mean_standalone_instructions": 28.785,
+          "mean_standalone_with_ideal_fallback": 30.039
+        },
+        "wide": {
+          "samples": 1000,
+          "accepted": 17,
+          "mean_standalone_instructions": 7.262,
+          "mean_standalone_with_ideal_fallback": 9.228
+        },
+        "hard": {
+          "samples": 300,
+          "accepted": 0,
+          "mean_standalone_instructions": 6.91,
+          "mean_standalone_with_ideal_fallback": 8.91
+        },
+        "uniform": {
+          "samples": 1000,
+          "accepted": 0,
+          "mean_standalone_instructions": 6.039,
+          "mean_standalone_with_ideal_fallback": 8.039
+        }
+      },
+      "standalone_weighted_geo_with_ideal_fallback": 17.478620645540175
+    }
+  ]
+}
