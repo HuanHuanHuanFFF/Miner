@@ -1,0 +1,12 @@
+import { fileURLToPath } from 'node:url';
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+import {keccakAsHex} from '@polkadot/util-crypto';
+import {writeFileSync} from 'node:fs';
+const cfg=await fetch('https://raw.githubusercontent.com/valory-xyz/mech-client/main/mech_client/configs/mechs.json').then(r=>r.json());
+const rpc=async(method,params)=>{const r=await fetch(cfg.gnosis.rpc_url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw Error('RPC HTTP '+r.status);return r.json();};
+const block=await rpc('eth_blockNumber',[]); const tag=block.result;
+const addresses=['0xc05e7412439bd7e91730a6880e18d5d5873f632c','0xb3c6319962484602b00d5587e965946890b82101','0x601024e27f1c67b28209e24272ced8a31fc8151f'];
+const calls=await Promise.all(addresses.map(async address=>({address,maxDeliveryRate:await rpc('eth_call',[{to:address,data:keccakAsHex('maxDeliveryRate()').slice(0,10)},tag])})));
+const fee=await rpc('eth_call',[{to:cfg.gnosis.mech_marketplace_contract,data:keccakAsHex('fee()').slice(0,10)},tag]);
+const result={checkedAt:new Date().toISOString(),chain:'gnosis',block,source:'Official mech-client configs; addresses sampled from official Mech client documentation.',samples:calls.map(x=>({...x,xDAIPerTask:x.maxDeliveryRate.result?Number(BigInt(x.maxDeliveryRate.result))/1e18:null})),marketplace:cfg.gnosis.mech_marketplace_contract,feeRaw:fee};writeFileSync('evidence/olas-mech-price-read-2026-10-07.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+const tree=await fetch('https://api.github.com/repos/valory-xyz/mech-client/git/trees/main?recursive=1',{headers:{'User-Agent':'Codex-Research'}}).then(r=>r.json());console.log('subgraphFiles',tree.tree.filter(x=>/subgraph|marketplace.*json/.test(x.path)).map(x=>x.path).slice(0,30));
